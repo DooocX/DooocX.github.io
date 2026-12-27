@@ -84,7 +84,7 @@
 
 ### 4.3 性能与可靠性
 
-- **一次加载**：每轮构建扫描一次作品目录，每个文件解析和渲染一次。列表与详情共用按日期排序后的作品数据
+- **一次加载**　每轮构建扫描一次作品目录。v1.2.1 起先过滤未发布或未到期的作品，公开作品只渲染一次。列表、详情、相邻导航和站内搜索共用这份数据。
 - **前端交互**：列表由 Hexo 预渲染，原生 JS 负责标题搜索和排序，分类页独立处理 Tab 切换
 - **iframe 懒加载**：详情页 B 站 iframe 添加 `loading="lazy"`，避免首屏强拉第三方资源
 - **空数据保护**：generator 对空目录、缺失 front-matter 字段做默认值兜底，避免构建失败
@@ -254,7 +254,8 @@ DooocX.github.io/
 
 ```
 title: string              # 必填，作品标题
-date: YYYY-MM-DD           # 必填，发布日期，用于排序与 prev/next
+date: YYYY-MM-DD           # 必填，可加 HH:mm:ss，按站点时区判断是否到期
+# published: false         # 可选，暂时隐藏作品
 cover: string              # 可选，封面图路径，缺省按 §5.3 回退
 duration: string           # 可选，显示用时长，如 "03:25"
 description: string        # 可选，卡片摘要

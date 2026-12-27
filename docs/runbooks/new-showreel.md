@@ -13,7 +13,8 @@
    ---
    title: 作品标题
    # seo_title: 作品搜索标题（可选，留空使用 title）
-   date: 2026-XX-XX
+   date: 2026-04-27 11:20:00     # 改为作品页发布时间，默认按上海时间
+   # published: false            # 暂不发布时取消注释
    cover: https://cdn.docxaudioblog.top/showreel/xxx-cover.png    # 16:9 封面
    duration: "2:35"                                                # 时长角标
    tools:                                                          # 工具标签
@@ -61,6 +62,8 @@
 - 若要修改扫描逻辑或路由结构，必须先更新 `specs/showreel-feature-v1.1.0/spec.md`
 
 ## 注意事项
+
+- `published: false` 或尚未到期的作品不会进入列表、详情、相邻导航和站内搜索。恢复发布或到期后重新运行 `hexo g`，检查后再部署。作品页的 `date` 与视频的 `video.upload_date` 分别管理。
 
 - Windows 下新建 md 后，generator 会自动归一化 CRLF/BOM，无需手动处理（见 `docs/troubleshooting.md#hexo-generator`）
 - 详情页顶部已内置对 fixed header 的避让 padding，无需在作品内容中额外处理

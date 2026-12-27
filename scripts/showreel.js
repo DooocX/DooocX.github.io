@@ -27,6 +27,8 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const yfm = require('hexo-front-matter');
+const { JSON_SCHEMA } = require('js-yaml');
+const moment = require('moment-timezone');
 
 const SHOWREEL_DIR = '_showreel';     // 相对 hexo.source_dir
 const ROUTE_BASE = 'showreel';        // URL 前缀与输出目录名
@@ -178,9 +180,18 @@ async function parseShowreelFile(hexo, filePath) {
   //   2) CRLF → LF（hexo-front-matter 的解析正则强依赖 \n，CRLF 会导致 front-matter 被
   //      当成正文，从而 title/video 等字段全部丢失）
   const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-  const parsed = yfm.parse(normalized);
+  // 保留日期原文，避免 YAML 先按构建机器的时区转换。
+  const parsed = yfm.parse(normalized, { schema: JSON_SCHEMA });
   // parsed 形如 { _content, title, date, cover, video, ... }
   const { _content = '', ...meta } = parsed;
+
+  // 在渲染正文、请求封面和计算相邻作品之前统一判断发布状态。
+  if (meta.published === false || meta.published === 'false') return null;
+  const date = meta.date == null
+    ? new Date(0)
+    : moment.tz(String(meta.date), moment.ISO_8601, true, hexo.config.timezone).toDate();
+  if (!Number.isFinite(date.getTime())) throw new Error('作品发布日期无效');
+  if (!hexo.config.future && date.getTime() > Date.now()) return null;
 
   // 渲染 Markdown 正文为 HTML（复用 Hexo 的渲染管线）
   let content = '';
@@ -211,7 +222,7 @@ async function parseShowreelFile(hexo, filePath) {
     title: meta.title != null ? String(meta.title) : slug,
     seo_title: meta.seo_title,
     share_image: meta.share_image,
-    date: meta.date ? new Date(meta.date) : new Date(0),
+    date,
     cover,
     duration: meta.duration || '',
     description: meta.description || '',
@@ -247,7 +258,7 @@ async function loadShowreelItems(hexo) {
   for (const file of files) {
     try {
       const item = await parseShowreelFile(hexo, path.join(dir, file));
-      items.push(item);
+      if (item) items.push(item);
     } catch (err) {
       hexo.log.warn(`[showreel] 解析失败，已跳过：${file} - ${err.message}`);
     }

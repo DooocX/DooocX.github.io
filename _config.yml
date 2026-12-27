@@ -51,7 +51,8 @@ filename_case: 0
 render_drafts: false
 post_asset_folder: false
 relative_link: false
-future: true
+# 仅生成已到发布时间的内容，时间以站点时区为准。
+future: false
 syntax_highlighter: highlight.js
 highlight:
   enable: false

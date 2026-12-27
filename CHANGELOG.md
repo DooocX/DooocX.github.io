@@ -21,7 +21,13 @@
 
 ---
 
-## [1.2.0] - 本地预览
+## [1.2.1] - 本地预览
+
+- 修复[未发布作品和未来内容提前展示](./docs/troubleshooting.md#4-未发布的作品仍出现在列表和搜索中)，完善[存储容错、系统主题跟随和键盘切换](./docs/troubleshooting.md#4-禁用存储后菜单和目录失效)。
+
+---
+
+## [1.2.0] - 2026-12-27 已部署至 GitHub Pages
 
 - 完成[移动端专项第二批](./specs/mobile-v1.2.0/spec.md#11-第二批验收记录)，优化作品、关于页、加载和触屏看图，新增本机 `/__mobile/` 预览。[横屏与搜索排查记录](./docs/troubleshooting.md#11-横屏视频或关闭键超出屏幕)
 - 完成[移动端专项检查第一批](./specs/mobile-v1.2.0/spec.md)，调整横屏搜索、侧栏、触控范围、列表和安全区。[移动端排查记录](./docs/troubleshooting.md#8-横屏搜索结果被键盘遮挡)
@@ -40,7 +46,7 @@
 
 ---
 
-## [1.1.4] - 本地验证，待发布
+## [1.1.4] - 随 v1.2.0 发布
 
 - 修复 SHOWREEL 无作品时的 404，并合并列表与详情的重复加载。[排查记录](./docs/troubleshooting.md#hexo-generator)
 - 将分享地址统一到 `docxaudioblog.top`，保留两个访问入口。[域名说明](./docs/troubleshooting.md#站点域名与分享)

@@ -71,6 +71,9 @@ function appearance() {
   const doc = frame.contentDocument;
   if (!doc) return;
   doc.documentElement.dataset.theme = theme;
+  for (const button of doc.querySelectorAll('#theme-toggle, #sidebar-theme-toggle')) {
+    button.setAttribute('aria-pressed', theme === 'dark');
+  }
   for (const icon of doc.querySelectorAll('.icon-sun, .icon-moon')) {
     icon.style.display = icon.classList.contains('icon-moon') === (theme === 'dark') ? 'inline' : 'none';
   }
@@ -115,6 +118,10 @@ function connect() {
   changes.disconnect();
   if (!doc?.body) return status('无法显示该页面', true);
   activeDocument = doc;
+  // 系统配色改变后仍以预览器选择的主题为准。
+  doc.defaultView.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    requestAnimationFrame(appearance);
+  });
   doc.defaultView.addEventListener('pagehide', watchNavigation, { once: true });
   doc.documentElement.style.scrollbarWidth = 'none';
   let path = doc.location.pathname.replace(/\/index\.html$/, '/');

@@ -123,13 +123,21 @@ body {
           left: 2px;
         }
       }
+      ul li.theme-toggle-slot {
+        padding: 0;
+      }
       .theme-toggle-btn {
-        min-height: @touch-target;
-        padding: 0 12px;
+        .flex-center();
+        width: @touch-target;
+        height: @touch-target;
+        padding: 0;
+        border: 0;
+        background: transparent;
         cursor: pointer;
-        display: flex;
-        align-items: center;
-        list-style: none;
+        &:focus-visible {
+          outline: auto;
+          border-radius: @border-radius-md;
+        }
         svg {
           width: 20px;
           height: 20px;
