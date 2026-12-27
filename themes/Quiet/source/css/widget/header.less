@@ -1,19 +1,57 @@
 @import (reference) "../public/_variables";
 @import (reference) "../public/_mixins";
 
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --header-base: @header-height-desktop;
+  --compact-base: @header-compact-desktop;
+  --banner-base: @header-height-banner;
+  --header-height: calc(var(--header-base) + var(--safe-top));
+  --header-compact: calc(var(--compact-base) + var(--safe-top));
+  --banner-height: calc(var(--banner-base) + var(--safe-top));
+  scroll-padding-top: calc(var(--header-compact) + @spacing-md);
+}
+
+.respond-below(@breakpoint-lg, {
+  :root {
+    --header-base: @header-height-tablet;
+    --compact-base: @header-compact-tablet;
+    --banner-base: @header-banner-tablet;
+  }
+});
+
+.respond-below(@breakpoint-sm, {
+  :root {
+    --header-base: @header-height-mobile;
+    --compact-base: @header-compact-mobile;
+    --banner-base: @header-banner-mobile;
+  }
+});
+
+body {
+  padding-inline: var(--safe-left) var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+}
+
 .header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: @z-header;
-  background: #ffffff;
+  background: @color-bg-white;
   .header-top {
     display: flex;
-    height: 100px;
+    height: var(--header-height);
     background: @color-bg-header;
     z-index: @z-header-scroll;
-    padding: 0 calc((100% - @max-width-content)/2);
+    box-sizing: border-box;
+    padding-top: var(--safe-top);
+    padding-left: max(var(--safe-left), calc((100% - @max-width-content) / 2));
+    padding-right: max(var(--safe-right), calc((100% - @max-width-content) / 2));
     .h-left {
       display: flex;
       flex-basis: 0;
@@ -43,6 +81,8 @@
       ul {
         display: flex;
         align-items: center;
+        margin: 0;
+        padding: 0;
         font-size: @font-size-base;
         font-weight: 400;
         text-transform: uppercase;
@@ -84,6 +124,7 @@
         }
       }
       .theme-toggle-btn {
+        min-height: @touch-target;
         padding: 0 12px;
         cursor: pointer;
         display: flex;
@@ -105,40 +146,44 @@
     }
   }
   .header-move1 {
-    height: 72px;
-    transition: all .8s ease-in-out;
+    height: var(--header-compact);
+    transition: height .3s ease, box-shadow .3s ease;
     box-shadow: @shadow-header;
   }
 
   .header-move2 {
-    height: 100px;
-    transition: all .8s ease-in-out;
+    height: var(--header-height);
+    transition: height .3s ease, box-shadow .3s ease;
   }
 }
 
-.respond-above(@breakpoint-sm, {
-  .header {
-    .header-top {
-      .h-right-close {
-        display: none;
-      }
-    }
+.h-right-close {
+  display: none;
+}
+
+.respond-below(@breakpoint-lg, {
+  .header .header-top .h-right ul li {
+    padding: 0 @spacing-sm;
   }
 });
 
-.respond-below(@breakpoint-sm, {
+.respond-below(@breakpoint-md, {
   .header {
     .header-top {
-      .h-right {
+      .h-right ul li:not(.site-search-slot) {
         display: none;
       }
       .h-right-close {
-        display: flex;
-        flex-basis: 0;
-        justify-content: flex-end;
-        align-items: center;
-        flex-grow: 1;
-        margin-right: 1em;
+        .flex-center();
+        align-self: center;
+        width: @touch-target;
+        height: @touch-target;
+        margin-right: @spacing-sm;
+        padding: 0;
+        border: none;
+        background: transparent;
+        font-size: @font-size-base;
+        cursor: pointer;
         svg {
           cursor: pointer;
           width: 2em;

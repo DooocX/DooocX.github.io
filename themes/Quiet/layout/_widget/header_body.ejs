@@ -1,9 +1,9 @@
 <div class="header-body-background">
     <div class="header-body-background-content">
         <span>
-            <img src="<%- icon %>" alt="Quiet">
+            <img src="<%- icon %>" alt="">
         </span>
 
-        <h2><%- message %></h2>
+        <h1 aria-label="<%= page.seoMeta?.title || message %>"><%= message %></h1>
     </div>
 </div>

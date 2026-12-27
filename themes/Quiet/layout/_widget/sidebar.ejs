@@ -1,6 +1,9 @@
-<div class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="主导航" inert>
   <div class="topo">
-    <h2><%= theme.author %></h2>
+    <% if (theme.sidebar_cover && theme.sidebar_cover.trim()) { %>
+      <img class="cover-image" src="<%= theme.sidebar_cover.trim() %>" alt="">
+    <% } %>
+    <strong class="sidebar-author"><%= theme.author %></strong>
   </div>
   <ul>
     <% for (const menu in theme.menus) { %>
@@ -9,7 +12,7 @@
     </li>
     <% } %>
   </ul>
-  <div class="sidebar-theme-toggle" id="sidebar-theme-toggle" style="margin-top:20px;text-align:right;padding-right:10px;cursor:pointer;" title="切换暗色模式">
+  <button type="button" class="sidebar-theme-toggle" id="sidebar-theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -24,7 +27,7 @@
     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
-  </div>
+  </button>
   <div class="my_foot">
     <% theme.bottomIcon.forEach(item => { %>
     <a href="<%= item.toUrl %>">
@@ -32,5 +35,5 @@
     </a>
     <% }) %>
   </div>
-</div>
+</nav>
 <div class="shelter" id="shelter"></div>

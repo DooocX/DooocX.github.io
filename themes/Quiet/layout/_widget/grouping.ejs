@@ -1,7 +1,7 @@
 <div class="grouping">
     <% keys.forEach(function(item){  %>
         <p class="grouping-year" data-year="<%= item %>">
-            <%= item %>
+            <time datetime="<%= item %>"><%= item %></time>
         </p>
         <% data[item].map(function(post){  %>
         <a class="grouping-item" data-date="<%= post.date.unix() %>" data-year="<%= item %>" data-title="<%- (post.title || "Untitled").replace(/[<>&"]/g,function(c){
@@ -10,7 +10,7 @@
             <span><%- (post.title || "Untitled").replace(/[<>&"]/g,function(c){
                     return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];
                 }) %></span>
-            <time><%= post.date.format('MM-DD') %></time>
+            <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= post.date.format('MM-DD') %></time>
         </a>
         <% }) %>
         <% }) %>

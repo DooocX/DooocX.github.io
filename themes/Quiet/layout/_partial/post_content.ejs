@@ -1,9 +1,13 @@
 <% var showToc = (page.toc !== false) && toc(page.content).length > 0; %>
 <div class="post-content" id="content">
+  <% if (reading.group) { %>
+    <%- partial('_partial/post_series', { reading }) %>
+  <% } %>
   <% if (showToc) { %>
-  <aside class="toc-sidebar toc-no-transition" id="toc-sidebar">
+  <nav class="toc-sidebar toc-no-transition" id="toc-sidebar" aria-label="文章目录">
     <div class="toc-sidebar-inner">
-      <button class="toc-toggle-btn" id="toc-toggle-btn" title="折叠/展开目录" type="button">
+      <button class="toc-toggle-btn" id="toc-toggle-btn" title="折叠/展开目录" type="button" aria-label="文章目录" aria-controls="toc-content">
+        <span class="toc-inline-label">文章目录</span>
         <svg class="toc-icon-collapse" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
@@ -11,31 +15,28 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <div class="toc-sidebar-content">
+      <div class="toc-sidebar-content" id="toc-content">
         <span class="toc-sidebar-title">文章目录</span>
         <%- toc(page.content, {list_number: false}) %>
       </div>
       <div class="toc-sidebar-collapsed-label">目录</div>
     </div>
-  </aside>
-  <script>
-    // 在浏览器解析阶段立即读取 localStorage 折叠状态，避免 JS 初始化后才加类导致的动画闪现
-    (function () {
-      var el = document.getElementById('toc-sidebar');
-      if (!el) return;
-      if (localStorage.getItem('tocCollapsed') === '1') {
-        el.classList.add('collapsed');
-      }
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          el.classList.remove('toc-no-transition');
-        });
-      });
-    })();
-  </script>
+  </nav>
   <% } %>
   <div id="article" class="post-content-info">
     <%- page.content %>
   </div>
+  <div class="post-share">
+    <button type="button" class="post-share-link" data-url="<%= full_url_for(page.path.replace(/\/index\.html$/, '/')) %>">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+      </svg>
+      复制文章链接
+    </button>
+  </div>
+  <%- partial('_partial/post_paging', { reading }) %>
+  <% if (reading.related.length) { %>
+    <%- partial('_partial/post_related', { posts: reading.related }) %>
+  <% } %>
   <%- partial('_partial/comment') %>
 </div>

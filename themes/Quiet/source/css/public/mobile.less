@@ -1,0 +1,109 @@
+@import (reference) "./_variables";
+@import (reference) "./_mixins";
+
+// 给小图标和胶囊按钮增加透明的可点区域，保留原有视觉尺寸。
+.expand-touch-area() {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-width: @touch-target;
+    min-height: @touch-target;
+  }
+}
+
+@media (max-width: @breakpoint-md), (pointer: coarse) {
+  .header-top .h-left a, .header-top .h-right a,
+  .archive-sort-btn, .showreel-sort-btn, .code-copy-btn, .post-header-tag a,
+  .post-header-info-author a, .home .change-page a {
+    .expand-touch-area();
+  }
+  .header .header-top .h-right ul .theme-toggle-btn {
+    box-sizing: border-box;
+    min-width: @touch-target;
+    justify-content: center;
+  }
+  .footer .contact, .my_foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    a {
+      .flex-center();
+      width: @touch-target;
+      height: @touch-target;
+      margin: 0;
+      img { width: @contact-icon-size; height: @contact-icon-size; }
+    }
+  }
+  .archive-toolbar, .archive-search-clear, .cat-tab-nav-btn,
+  .showreel-toolbar, .showreel-search-clear {
+    min-height: @touch-target;
+  }
+  .archive-search-toggle, .showreel-search-toggle, .goTop > span {
+    box-sizing: border-box;
+    width: @touch-target;
+    height: @touch-target;
+  }
+  .goTop { right: calc(var(--safe-right) + @spacing-lg); }
+  .goTop:not(.visible) { visibility: hidden; }
+  .toc-sidebar .toc-link, .post-series li a {
+    box-sizing: border-box;
+    min-height: @touch-target;
+    display: flex;
+    align-items: center;
+  }
+  .post-header-background-content {
+    .post-header-tag {
+      row-gap: @spacing-lg;
+      li a::after { width: calc(100% + @spacing-md); }
+    }
+    .post-header-info-author {
+      min-height: @touch-target;
+      flex-wrap: wrap;
+      row-gap: @spacing-lg;
+    }
+  }
+  [data-theme="light"] {
+    .home .main .post-block-content-info-excerpt,
+    .home .main .post-block-content-info-exhibition .post-tag,
+    .toc-sidebar .toc-link:not(.active):not(:hover),
+    .archive-sort-label, .archive-sort-btn:not(.active),
+    .showreel-sort-label, .showreel-sort-btn:not(.active),
+    .showreel-card-date, .showreel-card-desc, .showreel-search-empty,
+    .showreel-search-clear, .showreel-search-meta,
+    .cat-tab-nav-btn:not(.active) { color: @color-text-inline-code; }
+  }
+}
+
+// 800px 断点以上已切回横排导航，给横屏两侧的安全区留出空间。
+@media (pointer: coarse) and (max-width: @breakpoint-lg) {
+  .header .header-top .h-right ul li:not(.site-search-slot) {
+    padding-inline: @spacing-xs;
+  }
+}
+
+// 触屏上轻按给出反馈，避免滑动后保留鼠标悬停的上移效果。
+@media (hover: none), (pointer: coarse) {
+  .showreel-card:hover, .showreel-card:hover .showreel-card-cover img,
+  a.showreel-paging-item:hover, a.showreel-paging-item:hover .showreel-paging-cover,
+  .about .work-strip:hover, .about .skill-card:hover, .about .timeline__card:hover,
+  .about .work-strip:hover .work-strip__cover, .about .skill-card:hover .skill-card__logo img,
+  .about-hero__email:hover, .about-hero__avatar:hover, .work-modal__close:hover {
+    transform: none;
+  }
+  .home .main .post-block-content:hover,
+  .home .main .post-card-display:hover,
+  .categories-class-card:hover,
+  .tags-content-data a > span:hover { top: 0; }
+  .home .change-page {
+    .p-page a .previous:hover, .n-page a .next:hover { margin-top: 0; }
+  }
+  button:active, .header a:active, .sidebar a:active,
+  .home .main .post-block-content:active, .grouping a:active,
+  .categories-class-card:active, .search-result:active { opacity: .8; }
+}

@@ -1,5 +1,7 @@
 ---
 title: MarkDown语法示例
+seo_title: Markdown 常用语法与 Hexo 写作示例
+description: 通过标题、列表、代码块和图片示例了解 Markdown 排版，并查看 Hexo 新建文章、本地预览和生成静态页面的常用命令。
 comments: true
 categories: Markdown
 aubot: DocX
@@ -61,7 +63,7 @@ cover: 'https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg'
 
 ![RUNOOB 图标](https://static.jyshare.com/images/runoob-logo.png "RUNOOB")
 
-<img src="https://static.jyshare.com/images/runoob-logo.png" width="50%">  
+<img src="https://static.jyshare.com/images/runoob-logo.png" width="50%" alt="菜鸟教程 RUNOOB 标志">
 
 
 |  表头   | 表头  |
@@ -107,7 +109,10 @@ $ hexo deploy
 
 More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 
+### Markdown 图片语法示例
 
+```markdown
 ![GitHub Logo](/images/logo.png)
-Format: ![Alt Text](url)
+![Alt Text](url)
+```
 

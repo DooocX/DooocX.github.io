@@ -1,5 +1,7 @@
 ---
 title: 【Wwise】版本控制与工作流
+seo_title: Wwise 工程版本控制与团队工作流
+description: Wwise 工程中哪些文件要纳入版本控制？结合 Work Unit 的组织方式，介绍工程同步状态检查、文件管理与团队协作流程。
 comments: true
 categories: Wwise
 aubot: DocX
@@ -20,7 +22,7 @@ cover: 'https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/Wwise/Wwise%E7%89%88%E6%9
 所有 Wwise 工程文件（包括各个 Work Unit）都基于 XML。所以，用户可使用版本控制系统轻松管理这些文件。
 >XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储和传输数据的标记语言，具有结构化、可读性强和跨平台的特点。
 
-![](https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/Wwise/Git.png)
+![Git 官网展示的版本分支与合并示意图](https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/Wwise/Git.png)
 
 ### 一、哪些文件要进行版本控制？
 

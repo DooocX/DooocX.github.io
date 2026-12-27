@@ -1,0 +1,20 @@
+<% const number = value => String(value).padStart(2, '0'); %>
+<details class="post-series post-reading-width">
+  <summary>
+    <span><%= reading.group %></span>
+    <span class="post-series-count"><%= number(reading.index + 1) %> / <%= number(reading.chapters.length) %></span>
+  </summary>
+  <ol>
+    <% reading.chapters.forEach((chapter, i) => { %>
+      <li>
+        <span class="post-series-number"><%= number(i + 1) %></span>
+        <% if (i === reading.index) { %>
+          <span aria-current="page"><%= chapter.title %></span>
+          <span class="post-series-current">当前</span>
+        <% } else { %>
+          <a href="<%- url_for(chapter.path) %>"><%= chapter.title %></a>
+        <% } %>
+      </li>
+    <% }) %>
+  </ol>
+</details>

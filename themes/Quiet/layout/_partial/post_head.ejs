@@ -1,6 +1,6 @@
-<div class="post-header-background <%- theme.is_article_img?'post-header-img':'post-header-color'  %>"
-    style="background: url('<%- theme.is_article_img ? (page.cover || theme.default_cover) : null %>')" 
->
+<% const coverImage = theme.is_article_img ? partial('_partial/cover', { coverPost: page }).trim() : ''; %>
+<div class="post-header-background <%- coverImage ? 'post-header-img' : 'post-header-color' %>">
+    <%- coverImage %>
     <div class="post-header-background-content">
         <ul class="post-header-tag">
             <% if(page.tags && page.tags.data.length) { %>
@@ -15,7 +15,7 @@
         <h1<%- _needsIndent ? ' class="has-fullwidth-start"' : '' %>><%- page.title %></h1>
         <div class="post-header-info">
             <div class="post-header-info-author">
-                <% if(theme.is_article_img) { %>
+                <% if(coverImage) { %>
                     <svg t="1604839279282" class="icon" viewBox="0 0 1024 1024" version="1.1"
                         xmlns="http://www.w3.org/2000/svg" p-id="2901" width="20" height="20">
                         <path
@@ -34,10 +34,10 @@
                 <span class="post-header-info-author-text"> <a href="<%- page.aubot_link ? page.aubot_link : '../../about' %>"><%- page.aubot ? page.aubot : theme.author %></a></span>
                 <div class="post-header-info-author-categories">
                     <% page.categories.data.map((cat)=>{ %>
-                         <a href="../../<%- cat.path %>" target="_blank" ><%- cat.name %></a>
+                         <a href="<%- url_for(cat.path) %>" target="_blank" ><%- cat.name %></a>
                     <% }) %>
                 </div>
-                <p><%- date(page.date, "YYYY-MM-DD HH:mm:ss") %></p>
+                <p><time datetime="<%= page.date.format() %>"><%- date(page.date, "YYYY-MM-DD HH:mm:ss") %></time></p>
             </div>
             <%
               var plainText = strip_html(page.content);
@@ -46,8 +46,18 @@
               var totalWords = chineseCount + englishWords;
               var readingTime = Math.ceil(chineseCount / 300 + englishWords / 200);
               if (readingTime < 1) readingTime = 1;
+              const updated = page.seoMeta?.updated;
             %>
-            <p class="post-wordcount">约 <%= totalWords %> 字 · 预计 <%= readingTime %> 分钟</p>
+            <p class="post-wordcount">
+              约 <%= totalWords %> 字 · 预计 <%= readingTime %> 分钟
+              <% if (updated) { %>
+                <span class="post-updated"> · 更新于 <time datetime="<%= updated %>"><%= updated %></time></span>
+              <% } %>
+            </p>
+            <button class="post-resume" type="button" hidden>
+              <span class="post-resume-context"></span>
+              <span class="post-resume-action">继续阅读</span>
+            </button>
         </div>
     </div>
 </div>

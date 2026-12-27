@@ -22,6 +22,7 @@
         flex-shrink: 1;
         position: relative;
         min-height: 420px;
+        &:not(:has(.cover-image)) { min-height: auto; }
         margin: 20px;
         background-color: @color-bg-white;
         border-radius: @border-radius-lg;
@@ -98,6 +99,8 @@
     .post-block {
       padding: 0 calc((100% - @max-width-content)/2);
       margin-bottom: 50px;
+      // 无封面时让文字使用整张卡片，去掉图片与正文之间的留白。
+      &-content-info:first-child { padding: 0; }
       &-content {
         margin: 20px 0;
         text-decoration: none;
@@ -125,6 +128,8 @@
         }
         &-info {
           flex: 1;
+          min-width: 0;
+          overflow-wrap: anywhere;
           padding: 0 @spacing-xl;
           display: flex;
           flex-direction: column;
@@ -167,7 +172,7 @@
       }
       .respond-below(@breakpoint-xl, {
         &-content {
-          margin: 20px 100px;
+          margin: @spacing-md @spacing-xl;
           img {
             width: 380px;
             height: 214px;
@@ -184,7 +189,7 @@
       });
       .respond-below(@breakpoint-lg, {
         &-content {
-          margin: 20px 100px;
+          margin: @spacing-md @spacing-xl;
           flex-direction: column;
           align-items: center;
           img {
@@ -196,7 +201,7 @@
           }
           &-info {
             width: 100%;
-            padding-top: 30px;
+            padding: @spacing-lg 0 0;
             &-excerpt {
               margin: 10px 0;
               .text-line(2);
@@ -206,21 +211,26 @@
       });
       .respond-below(@breakpoint-md, {
         &-content {
-          margin: 20px 50px;
-          padding: 30px;
+          margin: @spacing-md @spacing-lg;
+          padding: @spacing-lg;
+          img { height: auto; aspect-ratio: 16 / 9; }
+          &-info {
+            padding: @spacing-md 0 0;
+            h2 { margin: 0; font-size: @font-size-xl; line-height: 1.5; }
+          }
+          &-info-exhibition-tags { flex-wrap: wrap; gap: @spacing-xs; }
         }
       });
       .respond-below(@breakpoint-sm, {
         &-content {
-          margin: 20px;
-          padding: 20px;
-          img {
-            height: 260px;
+          margin: @spacing-md @spacing-sm;
+          padding: @spacing-md;
+          &-info-excerpt {
+            font-size: @font-size-sm;
+            line-height: 1.7;
+            letter-spacing: normal;
           }
-          &-info {
-            width: 100%;
-            padding-top: 20px;
-          }
+          &:hover { top: 0; }
         }
       });
     }

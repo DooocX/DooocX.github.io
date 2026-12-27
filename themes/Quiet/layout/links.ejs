@@ -1,5 +1,5 @@
 <%- partial('_partial/header',{name:'links'}) %>
-<div class="links">
+<main class="links">
     <%- partial('_widget/header_body',{message:theme.headers.links.message,icon:theme.headers.links.icon}) %>
     <div class="links-content" id="content">
         <div class="links-content-data">
@@ -8,12 +8,12 @@
                     <a href="<%- each.link %>">
                         <div class="card">
                             <div class="user-link-image">
-                                <img src="<%- each.image %>" alt="Quiet">
+                                <img src="<%- each.image %>" alt="">
                             </div>
                             <div class="user-link-info">
-                                <h1>
+                                <h2>
                                     <%- each.title %>
-                                </h1>
+                                </h2>
                                 <span>
                                     <%- each.intro %>
                                 </span>
@@ -27,5 +27,5 @@
                 </div>
         </div>
     </div>
-</div>
+</main>
             

@@ -54,20 +54,15 @@
   }
 }
 
-.respond-below(@breakpoint-sm, {
-  .tags {
-    &-content {
-      &-data {
-        padding: @spacing-xl 20px;
-      }
-    }
-  }
-});
-
 .respond-below(@breakpoint-md, {
   .tags-content {
     &-data {
-      padding: @page-content-top-gap 50px;
+      padding: @page-content-top-gap @spacing-xl;
+      a { max-width: 100%; margin-right: @spacing-sm; }
+      a > span { overflow-wrap: anywhere; }
+      .respond-below(@breakpoint-sm, {
+        padding: @spacing-lg @spacing-md;
+      });
     }
   }
 });

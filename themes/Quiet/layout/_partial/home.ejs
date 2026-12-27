@@ -1,4 +1,13 @@
-<div class="home">
+<main class="home">
+  <%
+    // 无封面文章不占用首张图片的优先级。
+    let firstCover = true;
+    function homeCover(post) {
+      const image = partial('_partial/cover', { coverPost: post, priorityCover: firstCover, lazyCover: !firstCover });
+      if (image.trim()) firstCover = false;
+      return image;
+    }
+  %>
   <%- partial('_widget/header_body', { message: theme.headers.home.message, icon: theme.headers.home.icon }) %>
   <div class="main">
     <% if (theme.home_layout === 'block-card') { %>
@@ -8,10 +17,9 @@
           const categoryName = post.categories.data[0]
             ? post.categories.data[0].name
             : theme.author || 'Quiet';
-          const coverSrc = post.cover || theme.default_cover;
           %>
           <a href="<%- url_for(post.path) %>" class="post-block-content">
-            <img src="<%= coverSrc %>" alt="<%= post.title %>">
+            <%- homeCover(post) %>
             <div class="post-block-content-info">
               <h2><%= post.title %></h2>
               <span class="post-block-content-info-excerpt">
@@ -20,7 +28,7 @@
               <div class="post-block-content-info-exhibition">
                 <div class="post-block-content-info-exhibition-tags">
                   <span class="post-tag"><%= categoryName %></span>
-                  <span class="post-tag"><%- date(post.date, 'YYYY-MM-DD') %></span>
+                  <time class="post-tag" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
                 </div>
                 <div class="meat-type"></div>
               </div>
@@ -35,12 +43,11 @@
           const categoryName = post.categories.data[0]
             ? post.categories.data[0].name
             : theme.author || 'Quiet';
-          const coverSrc = post.cover || theme.default_cover;
           %>
           <div class="post-card-display">
             <a href="<%- url_for(post.path) %>">
               <h2 class="post-card-title"><%= post.title %></h2>
-              <img src="<%= coverSrc %>" alt="<%= post.title %>">
+              <%- homeCover(post) %>
             </a>
             <div class="post-card-meat">
               <div class="meat-info">
@@ -50,7 +57,7 @@
                   </a>
                 </div>
                 <div class="info-data">
-                  <%- date(post.date, 'YYYY-MM-DD') %>
+                  <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
                 </div>
               </div>
               <div class="meat-type"></div>
@@ -60,7 +67,8 @@
       </div>
     <% } %>
   </div>
-  <div class="change-page">
+  <% if (page.prev || page.next) { %>
+  <nav class="change-page" aria-label="文章列表分页">
     <% if (page.prev !== 0) { %>
       <div class="p-page">
         <a href="<%- url_for(page.prev_link) %>">
@@ -75,5 +83,8 @@
         </a>
       </div>
     <% } %>
-  </div>
-</div>
+  </nav>
+  <% } else { %>
+  <div class="change-page" aria-hidden="true"></div>
+  <% } %>
+</main>

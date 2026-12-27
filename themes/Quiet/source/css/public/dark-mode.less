@@ -1,3 +1,5 @@
+@import (reference) "./_variables";
+
 // ============================================================
 // 暗色模式覆盖样式
 // 使用 [data-theme="dark"] 选择器覆盖亮色主题颜色
@@ -59,7 +61,7 @@ body,
   .header-body-background {
     background: linear-gradient(to top, #0f1923, #0a1018) !important;
     &-content {
-      h2 {
+      h1 {
         color: #8a9bb0;
       }
       span {
@@ -132,8 +134,6 @@ body,
 
   // === 文章详情页头部 ===
   .post-header-background {
-    // 注意：不要把 background 用 !important 写在这里，
-    // 否则会盖掉 .post-header-img 的封面图（inline style 的 url()）。
     // 暗色背景只应用于无封面图的 .post-header-color。
     &:not(.post-header-img) {
       background: linear-gradient(0deg, #0f1923, #0a1018) !important;
@@ -170,6 +170,7 @@ body,
           }
         }
       }
+      .post-wordcount { color: inherit; }
     }
   }
 
@@ -184,19 +185,25 @@ body,
     background: #162030;
   }
 
-  // === 文章正文上下篇导航 ===
-  .post-paging {
-    background: rgba(22, 32, 48, 0.8);
-    a {
-      color: #e0e0e0;
-      .post-paging-last:hover,
-      .post-paging-next:hover {
-        box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
-      }
+  // === 文章正文排版（#article） ===
+  .post-share { border-color: fade(@color-bg-white, 12%); }
+  .post-share-link {
+    background: fade(@color-accent-dark, 10%);
+    color: lighten(@color-accent-dark, 15%);
+    &:hover { background: fade(@color-accent-dark, 18%); }
+  }
+  .post #article {
+    .post-caption { color: @color-muted-dark; }
+    blockquote {
+      border-color: @color-accent-dark;
+      background: fade(@color-accent-dark, 8%);
+      p { color: @color-reading-dark; }
+    }
+    :not(pre) > code {
+      color: @color-reading-dark;
+      background: fade(@color-bg-white, 8%);
     }
   }
-
-  // === 文章正文排版（#article） ===
   #article {
     h1, h2, h3, h4, h5, h6 {
       color: #e0e0e0;
@@ -306,7 +313,7 @@ body,
       color: #c8d0dc;
     }
     .card .user-link-info {
-      h1 {
+      h2 {
         color: #e0e0e0;
       }
       span {

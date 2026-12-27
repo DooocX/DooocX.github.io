@@ -2,7 +2,8 @@
 
 | 字段 | 值 |
 | --- | --- |
-| 版本 | v1.1.0 |
+| 首次发布 | v1.1.0 |
+| 实现核对 | v1.1.4，含空列表和单次构建修复 |
 | 状态 | ✅ 已完成 |
 | 创建日期 | 2026-04-24 |
 | 完成日期 | 2026-04-27 |
@@ -25,10 +26,10 @@
 
 ### 2.2 作品列表页 `/showreel`
 
-- 响应式混合布局：桌面端（≥768px）网格卡片（16:9 封面 + 标题 + 描述 + 工具标签 + 时长角标），移动端（<768px）左封面右信息的垂直列表
-- 按发布日期倒序排列，支持 hover 放大 / 点击跳转
+- 响应式混合布局：宽屏（>800px）网格卡片（16:9 封面 + 标题 + 描述 + 工具标签 + 时长角标），移动端（≤800px）左封面右信息的垂直列表
+- 默认按发布日期倒序，支持切换到最早发布、按标题搜索、悬停放大和点击跳转
 - 空状态友好占位（无作品时给出"敬请期待"提示）
-- B 站来源作品在封面右下角带 Bilibili 角标图标
+- B 站来源作品在封面右上角带 Bilibili 角标图标
 
 ### 2.3 作品详情页 `/showreel/<slug>/`
 
@@ -47,7 +48,7 @@
 ### 2.5 视觉与交互一致性
 
 - 全套组件兼容暗色模式（`[data-theme="dark"]`）
-- 首期以 B 站嵌入为主，架构预留 mp4 / YouTube 扩展能力
+- 已支持 B 站和 MP4，YouTube 尚未接入
 - 所有新页面共享现有 header / footer / sidebar / 回到顶部组件
 
 ## 3. 技术栈
@@ -78,13 +79,13 @@
 | 视频播放 | Partial 分支渲染（iframe / video） | 单一数据模型、多端渲染分离，后续扩展 CDN 仅需改 partial |
 | Tab 交互 | 原生 JS + CSS `.active` class + hash 记忆 | 零依赖、轻量、可 SSR 首屏直出；比 `:target` 方案更灵活 |
 | 邻接导航 | Generator 构建时计算 prev/next 注入 locals | 零运行时成本，避免客户端 JS 额外排序 |
-| 列表页响应式 | 纯 CSS 媒体查询（`@media (max-width: 767px)`） | 无需 JS 判断设备，与主题现有响应式风格一致 |
+| 列表页响应式 | 纯 CSS 媒体查询（`@breakpoint-md` 和 `@breakpoint-lg`） | 无需 JS 判断设备，与主题现有响应式风格一致 |
 | 图片懒加载 | 列表封面 `loading="lazy"` + 原生浏览器能力 | 与现有 `marked.lazyload` 策略对齐，零成本 |
 
 ### 4.3 性能与可靠性
 
-- **构建期 O(n)**：generator 一次性扫描目录，解析 front-matter 与正文，n 为作品数（预期 < 100），无性能瓶颈
-- **运行时零 JS 成本**：列表页为纯静态 HTML + CSS，Tab 切换只有极小 JS（< 1KB）
+- **一次加载**：每轮构建扫描一次作品目录，每个文件解析和渲染一次。列表与详情共用按日期排序后的作品数据
+- **前端交互**：列表由 Hexo 预渲染，原生 JS 负责标题搜索和排序，分类页独立处理 Tab 切换
 - **iframe 懒加载**：详情页 B 站 iframe 添加 `loading="lazy"`，避免首屏强拉第三方资源
 - **空数据保护**：generator 对空目录、缺失 front-matter 字段做默认值兜底，避免构建失败
 - **HTTPS 兼容**：B 站 iframe 使用 `//player.bilibili.com/...` 协议相对 URL
@@ -107,7 +108,7 @@
 ### 5.3 日志与兜底
 
 - Generator 在作品目录不存在或为空时，输出 `hexo.log.info` 提示并生成空状态列表页，不阻塞整站构建
-- front-matter 缺 `video.type` 时默认按 `bilibili` 处理；缺 `cover` 时使用主题 `default_cover` 兜底
+- front-matter 缺 `video.type` 时默认按 `bilibili` 处理；缺 `cover` 时优先读取 B 站封面缓存或请求 B 站接口，获取不到再回退到主题 `default_cover`
 - 详情页若视频字段完全缺失，显示占位提示而非报错
 
 ### 5.4 影响范围控制
@@ -141,7 +142,7 @@ flowchart LR
 - **生成层**：`scripts/showreel.js`（Hexo Generator）
 - **模板层**：`showreel.ejs`（列表）/ `showreel_post.ejs`（详情）/ `_partial/showreel_player.ejs`（播放器抽象）/ `_partial/showreel_paging.ejs`（邻接导航）
 - **样式层**：`pages/showreel.less`（列表）/ `pages/showreel_post.less`（详情）/ `pages/categories.less` 扩展（Tab）
-- **交互层**：`js/index.js` 新增 Tab 切换逻辑；`js/showreel.js` 可选（首期无需）
+- **交互层**：`js/index.js` 的 `initCategoriesTabs()` 和 `initShowreel()` 分别处理分类切换与作品排序、搜索
 - **配置层**：`themes/Quiet/_config.yml`（导航菜单 + SHOWREEL header 元信息）
 
 ## 7. 目录结构
@@ -154,8 +155,8 @@ DooocX.github.io/
 │                                    #       2) 使用 hexo-front-matter 解析元数据；
 │                                    #       3) 调用 hexo.render.render 渲染正文 HTML；
 │                                    #       4) 按 date desc 排序并计算 prev/next；
-│                                    #       5) 注册两个 generator：list（/showreel/）与 post（/showreel/<slug>/）；
-│                                    #       6) 字段兜底：cover 缺省用 theme.default_cover，video.type 默认 bilibili；
+│                                    #       5) 注册一个 showreel 生成器，返回列表页和每部作品的详情页；
+│                                    #       6) 字段兜底：cover 缺省按 §5.3 回退，video.type 默认 bilibili；
 │                                    #       7) 空目录时输出 info 日志并生成空态列表页。
 │
 ├── scaffolds/
@@ -176,7 +177,7 @@ DooocX.github.io/
     │
     ├── layout/
     │   ├── showreel.ejs             # [NEW] 列表页模板。
-    │   │                            #       复用 header/header_body，遍历 page.showreel_list 渲染卡片；
+    │   │                            #       复用 header/header_body，遍历 page.items 渲染卡片；
     │   │                            #       响应式容器 class 切换由 CSS 负责；空列表显示占位提示。
     │   │
     │   ├── showreel_post.ejs        # [NEW] 详情页模板。
@@ -212,8 +213,8 @@ DooocX.github.io/
         │   └── pages/
         │       ├── showreel.less            # [NEW] 列表页样式。
         │       │                            #       - 容器 max-width 与博客一致；
-        │       │                            #       - 桌面端 grid(3 列 @ ≥1024, 2 列 @ 768-1023)；
-        │       │                            #       - 移动端 <768px 转为 flex 垂直列表（左图右文）；
+        │       │                            #       - 桌面端 grid(3 列 >1000px，2 列 801–1000px)；
+        │       │                            #       - 移动端 ≤800px 转为 flex 垂直列表（左图右文）；
         │       │                            #       - 卡片 hover 放大 + 阴影 + 过渡动画；
         │       │                            #       - 16:9 封面容器 padding-top:56.25% 防 CLS；
         │       │                            #       - B 站角标、时长角标定位；
@@ -227,15 +228,15 @@ DooocX.github.io/
         │       │                            #       - 暗色模式适配。
         │       │
         │       └── categories.less          # [MODIFY] 追加 Tab 切换样式：
-        │                                    #          - .tab-nav 按钮布局与激活态下划线；
-        │                                    #          - .tab-panel 默认 display:none、.active 显示；
+        │                                    #          - .cat-tab-nav 按钮布局与激活态下划线；
+        │                                    #          - .cat-tab-panel 默认 display:none、.active 显示；
         │                                    #          - 平滑淡入过渡；
         │                                    #          - 吸收部分 tags.less 中标签云样式供 Tab2 使用，
         │                                    #            或在 Tab2 模板内直接引用原 .tags-content 类名。
         │
         └── js/
             └── index.js             # [MODIFY] 新增 Categories Tab 切换模块：
-                                     #           - DOMContentLoaded 后绑定 .tab-nav button 点击；
+                                     #           - DOMContentLoaded 后绑定 .cat-tab-nav-btn 点击；
                                      #           - 切换 .active 类、同步 location.hash；
                                      #           - 初始化时读取 hash 恢复 Tab；
                                      #           - 与现有暗色模式/进度条/代码复制模块并列，不相互影响。
@@ -243,7 +244,7 @@ DooocX.github.io/
 ├── CHANGELOG.md                     # [MODIFY] 新增 1.1.0 版本条目：
                                      #           - Added: SHOWREEL 作品展示模块（列表 + 详情 + 评论 + 邻接导航）
                                      #           - Changed: 导航栏 Categories/Tags 合并为 Tab 切换
-                                     #           - Unreleased 保留首页卡片封面优化 + 搜索功能两项。
+                                     #           - 后续规划见 docs/roadmap.md。
 └── PROJECT_STRUCTURE.md             # [MODIFY] 补充 _showreel 目录、新模板/样式/脚本的说明。
 ```
 
@@ -254,12 +255,12 @@ DooocX.github.io/
 ```
 title: string              # 必填，作品标题
 date: YYYY-MM-DD           # 必填，发布日期，用于排序与 prev/next
-cover: string              # 可选，封面图路径；缺省用 theme.default_cover
+cover: string              # 可选，封面图路径，缺省按 §5.3 回退
 duration: string           # 可选，显示用时长，如 "03:25"
-description: string        # 可选，卡片副标题/SEO 描述
+description: string        # 可选，卡片摘要
 tools: string[]            # 可选，工具标签数组
 video:
-  type: 'bilibili' | 'mp4' # 必填，默认 bilibili
+  type: 'bilibili' | 'mp4' # 可选，默认 bilibili
   bvid: string             # type=bilibili 时必填
   page: number             # type=bilibili 时可选，默认 1
   src: string              # type=mp4 时必填
@@ -268,12 +269,12 @@ video:
 ### 8.2 Generator 输出的页面 locals 结构
 
 ```
-showreel_list 页 locals:
+showreel 列表页 locals:
   - items: Array<{ title, date, cover, duration, description, tools, video, path }>
   - title: 'SHOWREEL'
 
 showreel_post 页 locals:
-  - title, date, cover, duration, tools, video
+  - title, date, cover, duration, description, tools, video
   - content: string         # 已渲染的 HTML 正文
   - prev: { title, path, cover } | null
   - next: { title, path, cover } | null
@@ -292,13 +293,13 @@ showreel_post 页 locals:
 
 ## 11. 单页分块
 
-### 11.1 列表页（桌面端 ≥1024px）
+### 11.1 列表页（桌面端 >1000px）
 
 - 横幅区（复用 header_body，ICON + 一句话）
 - 作品网格（3 列，16:9 封面 + 标题 + 描述 + 工具标签 + 时长右下角 + B 站角标右上角）
-- 空态区（无作品时显示占位插图 + 提示文案）
+- 空态区（无作品时显示「作品正在路上，敬请期待 ☕」，隐藏排序和搜索工具栏）
 
-### 11.2 列表页（移动端 <768px）
+### 11.2 列表页（移动端 ≤800px）
 
 - 横幅区（压缩高度）
 - 垂直列表卡片（左侧 40% 封面 16:9、右侧标题 + 描述 + 工具标签）
@@ -320,7 +321,7 @@ showreel_post 页 locals:
 
 ## 12. 交互细节
 
-- 列表卡片 hover：上浮 4px + 阴影加深 + 封面 scale(1.03)，0.3s ease
+- 列表卡片 hover：上浮 4px + 阴影加深 + 封面 scale(1.04)
 - Tab 切换：淡入淡出 0.2s，URL hash 同步
 - 播放器：iframe/video 响应式 16:9 容器，保证任何视口不变形
 - 邻接导航：hover 时封面轻微放大 + 文字主色变化
@@ -329,23 +330,24 @@ showreel_post 页 locals:
 
 ## 13. 实施清单（Implementation Checklist）
 
-> 按依赖顺序排列，实施时逐项推进。
+> 按 v1.1.4 源码核对。勾选表示对应代码和文件已落地，交互验收另见第 14 节。
 
-- [ ] **T1 · 导航配置更新**：修改 `themes/Quiet/_config.yml` 的 `menus` / `menus_title` / `headers`
-- [ ] **T2 · 内容骨架**：创建 `source/_showreel/.gitkeep` 与 `scaffolds/showreel.md`
-- [ ] **T3 · Generator 脚本**：新建 `scripts/showreel.js`，实现扫描 / 解析 / 渲染 / 排序 / 注册双 generator
-- [ ] **T4 · EJS 模板**：新建 `layout/showreel.ejs`、`layout/showreel_post.ejs`、`layout/_partial/showreel_player.ejs`、`layout/_partial/showreel_paging.ejs`
-- [ ] **T5 · Less 样式**：新建 `pages/showreel.less`、`pages/showreel_post.less`，在 `index.less` 追加 `@import`
-- [ ] **T6 · Categories Tab 改造**：改造 `layout/categories.ejs`，扩展 `pages/categories.less`，在 `js/index.js` 新增 Tab 切换模块
-- [ ] **T7 · 评论 Partial 抽取**：抽取 Giscus 逻辑为可复用 `_partial/comment.ejs`，供文章页与 showreel 详情页共用
-- [ ] **T8 · 示例与文档**：新增 1 篇示例作品 md、更新 `CHANGELOG.md` 与 `PROJECT_STRUCTURE.md`
+- [x] **T1 · 导航配置更新**：修改 `themes/Quiet/_config.yml` 的 `menus` / `menus_title` / `headers`
+- [x] **T2 · 内容骨架**：创建 `source/_showreel/.gitkeep` 与 `scaffolds/showreel.md`
+- [x] **T3 · Generator 脚本**：新建 `scripts/showreel.js`，实现扫描 / 解析 / 渲染 / 排序 / 单个生成器输出列表与详情
+- [x] **T4 · EJS 模板**：新建 `layout/showreel.ejs`、`layout/showreel_post.ejs`、`layout/_partial/showreel_player.ejs`、`layout/_partial/showreel_paging.ejs`
+- [x] **T5 · Less 样式**：新建 `pages/showreel.less`、`pages/showreel_post.less`，在 `index.less` 追加 `@import`
+- [x] **T6 · Categories Tab 改造**：改造 `layout/categories.ejs`，扩展 `pages/categories.less`，在 `js/index.js` 新增 Tab 切换模块
+- [x] **T7 · 评论 Partial 抽取**：抽取 Giscus 逻辑为可复用 `_partial/comment.ejs`，供文章页与 showreel 详情页共用
+- [x] **T8 · 示例与文档**：新增 1 篇示例作品 md、更新 `CHANGELOG.md` 与 `PROJECT_STRUCTURE.md`
 
 ## 14. 验收标准
 
 - 运行 `hexo clean && hexo g` 构建无报错，生成 `/showreel/index.html` 与各作品详情页
+- 目录缺失或没有有效作品时仅生成列表页，显示「敬请期待」；有作品时每轮只加载一次，生成一张列表页和每部作品各一张详情页
 - 顶部导航 6 项顺序正确，移动端抽屉同步
 - `/categories` 页 Tab 切换流畅，`#tags` hash 可直达标签 Tab
-- 列表页在 1024px / 768px / 375px 三档宽度下布局正确
+- 列表页在 1024px / 900px / 768px / 375px 四档宽度下布局正确
 - 详情页 B 站 iframe 可播放、mp4 原生控件可用、Giscus 评论区加载且暗色模式跟随
 - 上一部/下一部邻接导航在首尾作品处正确隐藏对应方向
 - 现有 `/tags`、`/tags/xxx`、所有博客文章页面无回归

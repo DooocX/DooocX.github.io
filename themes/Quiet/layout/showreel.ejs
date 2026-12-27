@@ -1,6 +1,6 @@
 <%- partial('_partial/header', { name: 'showreel' }) %>
 
-<div class="showreel">
+<main class="showreel">
   <%- partial('_widget/header_body', {
     message: theme.headers.showreel.message,
     icon: theme.headers.showreel.icon
@@ -33,19 +33,21 @@
         <% page.items.forEach(function(item) { %>
           <li class="showreel-card" data-date="<%= new Date(item.date).getTime() %>">
             <a class="showreel-card-link" href="<%- url_for(item.path) %>">
-              <div class="showreel-card-cover">
-                <img src="<%- item.cover %>" alt="<%= item.title %>" loading="lazy" referrerpolicy="no-referrer">
-                <% if (item.duration) { %>
-                  <span class="showreel-card-duration"><%= item.duration %></span>
-                <% } %>
-                <% if (item.video && item.video.type === 'bilibili') { %>
-                  <span class="showreel-card-source" title="来自 Bilibili">
-                    <img src="/image/icon-bilibili.svg" alt="bilibili">
-                  </span>
-                <% } %>
-              </div>
+              <% if (item.cover) { %>
+                <div class="showreel-card-cover">
+                  <img src="<%= item.cover %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <% if (item.duration) { %>
+                    <span class="showreel-card-duration"><%= item.duration %></span>
+                  <% } %>
+                  <% if (item.video && item.video.type === 'bilibili') { %>
+                    <span class="showreel-card-source" title="来自 Bilibili">
+                      <img src="/image/icon-bilibili.svg" alt="bilibili">
+                    </span>
+                  <% } %>
+                </div>
+              <% } %>
               <div class="showreel-card-info">
-                <h3 class="showreel-card-title"><%= item.title %></h3>
+                <h2 class="showreel-card-title"><%= item.title %></h2>
                 <% if (item.description) { %>
                   <p class="showreel-card-desc"><%= item.description %></p>
                 <% } %>
@@ -57,7 +59,8 @@
                       <% }) %>
                     </ul>
                   <% } %>
-                  <time class="showreel-card-date">
+                  <time class="showreel-card-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>">
+                    <% if (!item.cover && item.duration) { %><%= item.duration %> · <% } %>
                     <%- date(item.date, 'YYYY-MM-DD') %>
                   </time>
                 </div>
@@ -66,7 +69,7 @@
           </li>
         <% }) %>
       </ul>
-      <div class="showreel-search-empty" id="showreel-search-empty" hidden>
+      <div class="showreel-search-empty" id="showreel-search-empty" role="status" hidden>
         <p>未找到匹配作品</p>
       </div>
     <% } else { %>
@@ -75,4 +78,4 @@
       </div>
     <% } %>
   </div>
-</div>
+</main>

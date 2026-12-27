@@ -12,14 +12,17 @@
    ```yaml
    ---
    title: 作品标题
+   # seo_title: 作品搜索标题（可选，留空使用 title）
    date: 2026-XX-XX
    cover: https://cdn.docxaudioblog.top/showreel/xxx-cover.png    # 16:9 封面
    duration: "2:35"                                                # 时长角标
    tools:                                                          # 工具标签
      - Wwise
      - Unity
-   description: 一句话描述
+   description: 一句话描述，兼作作品列表简介和搜索摘要
+   # share_image: /images/covers/share.webp  # 可独立指定分享图
    video:
+     # upload_date: "2025-04-02T15:00:00+08:00"  # 改为视频实际首次发布时间
      type: bilibili        # bilibili | mp4
      bvid: BVxxxxxxxx      # type=bilibili 时必填
      # src: /video/xxx.mp4  # type=mp4 时必填
@@ -41,6 +44,8 @@
    见 `docs/runbooks/deploy.md`。
 
 ## 视频源说明
+
+本机使用 `hexo s` 后可查看[结构化数据](http://localhost:4000/__seo/#data)。作品需要标题、简介、视频缩略图、有效的 B 站编号或 MP4 地址，以及 `video.upload_date` 才输出 VideoObject。视频发布时间与作品页日期独立，缺少时仍保留播放器、分享和面包屑。可选时长采用 `MM:SS` 或 `HH:MM:SS`。
 
 | type | 必填字段 | 说明 |
 |---|---|---|

@@ -1,48 +1,72 @@
 <%
-var title = theme.title;
-if (page.title) {
-  title = page.title;
-}
+// 旧预览进程尚未加载生成脚本时，也默认不收录。
+const seo = page.seoMeta || { title: page.title || config.title, description: config.description };
 var isPost = (page.layout === 'post');
-var pageDescription = '';
-if (page.excerpt) {
-  pageDescription = strip_html(page.excerpt).substring(0, 200);
-} else {
-  pageDescription = theme.web_description;
-}
+const hasImages = isPost && /<img\b/i.test(page.content);
+// Hexo 已高亮的代码不需要再下载浏览器版 highlight.js。
+const needsHighlight = isPost && /<pre\b[^>]*>\s*<code\b(?![^>]*\bclass=["'][^"']*\bhljs\b)/i.test(page.content);
 var pageKeywords = theme.keyword;
 if (page.tags && page.tags.data.length) {
   pageKeywords = page.tags.data.map(function(item) { return item.name; }).join(',');
 }
 %>
-<title><%= title %> - <%- theme.suffix %></title>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title><%= seo.title %></title>
+<% if (!seo.indexable) { %>
+<meta name="robots" content="noindex, nofollow">
+<% } %>
+<% if (seo.canonical) { %>
+<link rel="canonical" href="<%= seo.canonical %>">
+<% } %>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link rel="shortcut icon" type="image/x-icon" href="<%- theme.icon %>">
-<meta name="keywords" content="<%- pageKeywords %>">
-<meta name="description" content="<%- pageDescription %>">
-<%# Open Graph %>
-<meta property="og:title" content="<%= title %>">
-<meta property="og:description" content="<%- pageDescription %>">
+<meta name="keywords" content="<%= pageKeywords %>">
+<meta name="description" content="<%= seo.description %>">
+<% if (seo.canonical) { %>
+<meta property="og:title" content="<%= seo.title %>">
+<meta property="og:description" content="<%= seo.description %>">
 <meta property="og:type" content="<%= isPost ? 'article' : 'website' %>">
-<meta property="og:url" content="<%- config.url %><%- url_for(page.path) %>">
-<meta property="og:site_name" content="<%= config.title %>">
-<%# Twitter Card %>
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="<%= title %>">
-<meta name="twitter:description" content="<%- pageDescription %>">
+<meta property="og:url" content="<%= seo.canonical %>">
+<meta property="og:site_name" content="<%= seo.brand %>">
+<meta property="og:locale" content="<%= config.language.replace('-', '_') %>">
+<% if (isPost) { %>
+<meta property="article:published_time" content="<%= page.date.format() %>">
+<% if (seo.updated) { %>
+<meta property="article:modified_time" content="<%= page.updated.format() %>">
+<% } %>
+<% } %>
+<meta name="twitter:card" content="<%= seo.image ? 'summary_large_image' : 'summary' %>">
+<meta name="twitter:title" content="<%= seo.title %>">
+<meta name="twitter:description" content="<%= seo.description %>">
+<% if (seo.image) { %>
+<meta property="og:image" content="<%= seo.image %>">
+<meta property="og:image:alt" content="<%= seo.title %>">
+<meta name="twitter:image" content="<%= seo.image %>">
+<meta name="twitter:image:alt" content="<%= seo.title %>">
+<% } %>
+<script type="application/ld+json"><%- seo.json %></script>
+<% } %>
 <%# CSS %>
+<% if (hasImages) { %>
+<%- css('css/plugin/fancybox.css') %>
+<%- css('css/widget/gallery.css') %>
+<% } %>
+<% if ((isPost || page.__showreel_post) && theme.giscus?.enable && page.comments !== false) { %>
+<%- css('css/plugin/giscus.css') %>
+<% } %>
 <%- css('css/index.css') %>
 <%# JS - 全局脚本（defer 非阻塞加载） %>
 <script defer src="<%- url_for('js/index.js') %>"></script>
+<script defer src="<%- url_for('js/search.js') %>"></script>
 <% if (isPost) { %>
 <%# JS - 仅文章详情页加载 %>
+<script defer src="<%- url_for('js/reading.js') %>"></script>
+<% } %>
+<% if (hasImages) { %>
 <script defer src="<%- url_for('js/fancybox.umd.js') %>"></script>
+<script defer src="<%- url_for('js/gallery.js') %>"></script>
+<% } %>
+<% if (needsHighlight) { %>
 <script defer src="<%- url_for('js/hljs.min.js') %>"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof hljs !== 'undefined') { hljs.highlightAll(); }
-  });
-</script>
 <% } %>

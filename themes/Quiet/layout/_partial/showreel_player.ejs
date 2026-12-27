@@ -18,21 +18,23 @@
   <% if (v.type === 'bilibili' && v.bvid) { %>
     <iframe
       class="showreel-player-iframe"
-      src="//player.bilibili.com/player.html?bvid=<%= v.bvid %>&page=<%= v.page || 1 %>&high_quality=1&danmaku=0"
+      src="https://player.bilibili.com/player.html?bvid=<%= v.bvid %>&page=<%= v.page || 1 %>&high_quality=1&danmaku=0&autoplay=0"
       title="<%= label %>"
       scrolling="no"
       frameborder="0"
       framespacing="0"
-      allowfullscreen="true"
+      allow="fullscreen"
+      allowfullscreen
       loading="lazy">
     </iframe>
   <% } else if (v.type === 'mp4' && v.src) { %>
     <video
       class="showreel-player-video"
+      aria-label="<%= label %>"
       src="<%= v.src %>"
       <% if (poster) { %>poster="<%= poster %>"<% } %>
       controls
-      preload="metadata"
+      preload="<%= poster ? 'none' : 'metadata' %>"
       playsinline>
       您的浏览器不支持 HTML5 video 标签。
     </video>

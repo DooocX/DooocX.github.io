@@ -1,6 +1,9 @@
-<%- partial('_partial/header',{name:'post'}) %>
-<div class="post">
-    <%- partial('_partial/post_head') %>
-    <%- partial('_partial/post_content') %>
-    <%- partial('_partial/post_paging') %>
-</div>
+<%# 已启动的预览服务重启前可能尚未注册新脚本，仍保留原文章翻页。 %>
+<% const reading = site.postReading?.(page) || { group: '', related: [], version: '' }; %>
+<%- partial('_partial/header', { name: 'post' }) %>
+<main>
+<article class="post" data-reading-version="<%= reading.version %>">
+  <%- partial('_partial/post_head') %>
+  <%- partial('_partial/post_content', { reading }) %>
+</article>
+</main>

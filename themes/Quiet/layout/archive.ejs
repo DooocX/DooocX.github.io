@@ -38,7 +38,7 @@
 <% } %>
 
 
-<div class="archive">
+<main class="archive">
     <% if(is_archive()){ %>
         <%- partial('_widget/header_body',{message:theme.headers.archives.message.replace('year', PageYear).replace('number', PageNum),icon:theme.headers.archives.icon}) %>
     <% }else if(is_category()){%>
@@ -75,7 +75,7 @@
             <p>未找到匹配文章</p>
         </div>
     </div>    
-</div>
+</main>
 
 
 

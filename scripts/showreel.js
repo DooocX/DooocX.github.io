@@ -15,7 +15,7 @@
  *     由本脚本独立 generator 手动扫描渲染，避免污染 site.posts。
  *   - 视频源通过 front-matter 的 video.type 字段抽象，
  *     模板层按类型分支渲染（bilibili / mp4）。
- *   - 空目录或无作品时跳过页面生成，不阻塞整站构建。
+ *   - 每轮构建只加载一次作品。无作品时保留列表页，由模板显示空状态。
  *   - 按日期倒序排列，同时为每个作品计算 prev / next，
  *     供详情页底部"上一部 / 下一部作品"导航使用。
  *   - B 站作品 front-matter 未显式填写 cover 时，构建期调用 B 站
@@ -209,6 +209,8 @@ async function parseShowreelFile(hexo, filePath) {
   return {
     slug,
     title: meta.title != null ? String(meta.title) : slug,
+    seo_title: meta.seo_title,
+    share_image: meta.share_image,
     date: meta.date ? new Date(meta.date) : new Date(0),
     cover,
     duration: meta.duration || '',
@@ -228,7 +230,7 @@ async function loadShowreelItems(hexo) {
   const dir = path.join(hexo.source_dir, SHOWREEL_DIR);
 
   if (!fs.existsSync(dir)) {
-    hexo.log.info('[showreel] source/_showreel/ 目录不存在，跳过 SHOWREEL 生成');
+    hexo.log.info('[showreel] source/_showreel/ 目录不存在，生成空列表页');
     return [];
   }
 
@@ -237,7 +239,7 @@ async function loadShowreelItems(hexo) {
     .filter(f => f.endsWith('.md') && !f.startsWith('.') && !f.startsWith('_'));
 
   if (files.length === 0) {
-    hexo.log.info('[showreel] source/_showreel/ 目录为空，跳过 SHOWREEL 生成');
+    hexo.log.info('[showreel] 未找到作品文件，生成空列表页');
     return [];
   }
 
@@ -271,14 +273,15 @@ async function loadShowreelItems(hexo) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Generator：列表页
+// Hexo 每轮构建刷新 locals，列表、详情和全站搜索共享一次异步读取。
 // ─────────────────────────────────────────────────────────────
 
-hexo.extend.generator.register('showreel_list', async function (locals) {
-  const items = await loadShowreelItems(hexo);
-  if (items.length === 0) return []; // 空目录策略 B：跳过生成
+hexo.locals.set('showreelItems', () => loadShowreelItems(hexo));
 
-  return {
+hexo.extend.generator.register('showreel', async function (locals) {
+  const items = await locals.showreelItems;
+
+  const listPage = {
     path: `${ROUTE_BASE}/index.html`,
     layout: ['showreel'], // 对应 themes/Quiet/layout/showreel.ejs
     data: {
@@ -288,17 +291,8 @@ hexo.extend.generator.register('showreel_list', async function (locals) {
       items
     }
   };
-});
 
-// ─────────────────────────────────────────────────────────────
-// Generator：详情页
-// ─────────────────────────────────────────────────────────────
-
-hexo.extend.generator.register('showreel_post', async function (locals) {
-  const items = await loadShowreelItems(hexo);
-  if (items.length === 0) return [];
-
-  return items.map(item => ({
+  const detailPages = items.map(item => ({
     path: `${item.path}index.html`,
     layout: ['showreel_post'], // 对应 themes/Quiet/layout/showreel_post.ejs
     data: {
@@ -307,6 +301,8 @@ hexo.extend.generator.register('showreel_post', async function (locals) {
       ...item
     }
   }));
+
+  return [listPage, ...detailPages];
 });
 
 // ─────────────────────────────────────────────────────────────

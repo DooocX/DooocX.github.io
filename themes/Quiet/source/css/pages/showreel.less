@@ -194,6 +194,8 @@
 
   // ─── 卡片 ───
   &-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     background: @color-bg-white;
     border-radius: @border-radius-lg;
     overflow: hidden;
@@ -329,39 +331,57 @@
 
 // ─── 移动端：垂直列表（左封面右信息）───
 .respond-below(@breakpoint-md, {
-  .showreel-content { padding: @page-content-top-gap @spacing-md; }
+  .showreel-content { padding: @spacing-lg @spacing-md; }
   .showreel-list {
     grid-template-columns: 1fr;
     gap: @spacing-md;
   }
   .showreel-toolbar {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
     transform: none;
-    justify-content: flex-start;
+    justify-content: center;
+    height: auto;
+    flex-wrap: wrap;
     margin-bottom: @spacing-md;
   }
   .showreel-search {
+    // 面板占据工具栏的第二行，结果不会被绝对定位的浮层挡住。
+    display: contents;
     &-panel {
-      width: calc(100vw - @spacing-md * 2);
-      right: auto;
-      left: 50%;
-      transform: translateX(-50%);
+      position: static;
+      width: 100%;
+      box-shadow: none;
+      padding: @spacing-sm;
     }
+    &-meta:empty { display: none; }
+    &-empty { padding-top: @spacing-sm; }
+  }
+  .showreel-content:has(.showreel-search-empty:not([hidden])) .showreel-search-meta {
+    display: none;
   }
   .showreel-card {
+    &-meta { flex-wrap: wrap; }
+    &-tools { min-width: 0; }
+    &-tools li { padding-inline: @spacing-xs; }
     &-link {
       display: flex;
-      align-items: stretch;
+      align-items: center;
+      gap: @spacing-sm + @spacing-xs;
+      padding: @spacing-sm + @spacing-xs;
     }
     &-cover {
+      border-radius: @border-radius-md;
       flex: 0 0 40%;
-      // 40% 宽度的 16:9
-      padding-top: 22.5%;
-      align-self: stretch;
+      padding-top: 0;
+      aspect-ratio: 16 / 9;
+      align-self: center;
     }
     &-info {
       flex: 1;
-      padding: @spacing-sm @spacing-md;
+      padding: 0;
+      gap: @spacing-xs;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -371,8 +391,16 @@
       font-size: @font-size-base;
       margin-bottom: @spacing-xs;
     }
-    // 移动端隐藏描述节省空间（仅保留标题/工具/日期）
-    &-desc { display: none; }
+    &-desc { margin-bottom: @spacing-xs; }
+    &-duration { right: @spacing-xs; bottom: @spacing-xs; padding-inline: @spacing-xs; }
+    &-source { right: @spacing-xs; top: @spacing-xs; }
+  }
+});
+
+.respond-below(@breakpoint-sm, {
+  .showreel-card {
+    &-desc, &-source { display: none; }
+    &-cover { flex-basis: 38%; }
   }
 });
 

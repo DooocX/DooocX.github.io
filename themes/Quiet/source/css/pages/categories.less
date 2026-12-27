@@ -24,7 +24,7 @@
       height: 100px;
       padding: 20px 30px @spacing-xs 30px;
       border-radius: @border-radius-lg;
-      background-size: 100%;
+      .cover-image { .cover-backdrop(); }
       overflow: hidden;
       position: relative;
       top: 0;
@@ -89,9 +89,13 @@
 });
 
 .respond-below(@breakpoint-sm, {
+  .categories-class-card {
+    margin: @spacing-sm 0;
+    padding-inline: @spacing-md;
+  }
   .categories-content {
     &-data {
-      padding: @page-content-top-gap 20px;
+      padding: @spacing-lg @spacing-md;
     }
   }
 });

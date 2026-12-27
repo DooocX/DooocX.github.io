@@ -6,12 +6,14 @@ suffix: Audio-Blog
 author: DocX
 # 网站关键字
 keyword: Wwise,Game Audio,Unity,游戏音频,技术音频
-#false是否开启文章背景图显示(随机图片)
-is_article_img: true  
+# 文章详情页是否显示已配置的封面
+is_article_img: true
 # 网站描述
 web_description: 此网站为DocX个人博客与音频作品集记录
 # 首页文章布局 默认 'card' 可选择 'block-card'
 home_layout: block-card
+# 相关阅读：true 显示封面卡片，false 只显示标题和日期
+related_covers: true
 # 导航名称
 menus_title:
   home: HOME
@@ -107,7 +109,15 @@ linksList:
     image: 'https://cdn.jsdelivr.net/gh/duogongneng/MyBlogImg/imgIMG_7327.jpeg'
   }
 
-#默认的cover (默认缩略图) 在没有填写（这里可以替换（可以是api也可以是固定的图））
-# https://api.ixiaowai.cn/gqapi/gqapi.php
-# https://tuapi.eees.cc/api.php?type=302&category=fengjing
-default_cover: https://api.ixiaowai.cn/gqapi/gqapi.php
+# 封面优先级：文章 cover → 首个分类 → 通用封面。留空时不请求图片。
+# 可填上传后的 HTTPS 链接或站内路径，例如 /images/covers/wwise.webp。
+category_covers:
+  Wwise: ""
+  音效设计: ""
+  工具: ""
+  Reaper插件: ""
+  Markdown: ""
+default_cover: ""
+
+# 手机侧栏独立设置，留空保留原有纹理
+sidebar_cover: ""

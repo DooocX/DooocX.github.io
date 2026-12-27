@@ -19,6 +19,10 @@ specs/
 
 | 版本 | 功能 | 状态 | 文档 |
 | --- | --- | --- | --- |
+| v1.2.0 | 移动端专项检查两批（全站适配、作品集、关于页、性能、图片、本机预览） | 本地预览，浏览器模拟验证 | [mobile-v1.2.0/spec.md](./mobile-v1.2.0/spec.md) |
+| v1.2.0 | SEO 两批（搜索、分享、结构化数据、页面语义、收录控制） | 本地预览，收录关闭 | [seo-v1.2.0/spec.md](./seo-v1.2.0/spec.md) |
+| v1.2.0 | 全站搜索（文章与 SHOWREEL） | 本地预览 | [search-v1.2.0/spec.md](./search-v1.2.0/spec.md) |
+| v1.2.0 | 文章阅读体验第二批（相关阅读、系列导航、续读） | 本地预览已确认，尚未发布 | [reading-v1.2.0/spec.md](./reading-v1.2.0/spec.md) |
 | v1.1.0 | SHOWREEL 音效作品展示模块 + 导航栏 Categories/Tags Tab 合并 | ✅ 已完成 | [showreel-feature-v1.1.0/spec.md](./showreel-feature-v1.1.0/spec.md) |
 
 ## 状态图例

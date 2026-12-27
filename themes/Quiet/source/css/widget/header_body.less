@@ -3,7 +3,14 @@
 
 .header-body-background {
   .header-background();
+  box-sizing: border-box;
+  padding: var(--header-height) @spacing-md @spacing-xxl;
   &-content {
     .base-header-content-style();
+    h1 { margin-bottom: 0; }
+    .respond-below(@breakpoint-lg, {
+      span { height: @header-icon-row-mobile; }
+      h1 { font-size: @font-size-sm; }
+    });
   }
 }

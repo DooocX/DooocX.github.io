@@ -4,7 +4,7 @@
 // ============================================================
 // 文章目录 TOC
 // 大屏：正文左侧 sticky 浮动侧边栏，带折叠按钮
-// 窄屏：完全隐藏（≤1500px）
+// 窄屏：正文前的折叠目录
 // 正文严格居中不受影响
 // ============================================================
 
@@ -12,13 +12,12 @@
 // 作为 .post-content 的 absolute 子元素，占据正文左边整条垂直空间
 // top: 0; bottom: 0 让高度撑满 post-content，为内层 sticky 提供滚动空间
 .toc-sidebar {
-  display: none;
   position: absolute;
   top: 0;
   bottom: 0;
   right: 100%;
-  margin-right: 20px;
-  width: 240px;
+  margin-right: @toc-gap;
+  width: @toc-width;
   z-index: 5;
   pointer-events: none;  // 只在内层 inner 接收事件，避免空白区域拦截点击
   transition: width 0.3s ease;
@@ -34,9 +33,9 @@
 // === 内层 sticky 容器（跟随滚动） ===
 .toc-sidebar-inner {
   position: sticky;
-  top: 120px;
+  top: calc(var(--header-height) + @spacing-md);
   width: 100%;  // 跟随外层 width 变化
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - var(--header-height) - @spacing-xl);
   background: @color-bg-white;
   border-radius: @border-radius-lg;
   box-shadow: @shadow-card;
@@ -47,7 +46,7 @@
 
 // === TOC 内容滚动区 ===
 .toc-sidebar-content {
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - var(--header-height) - @spacing-xl);
   overflow-y: auto;
   padding: 18px 16px;
   box-sizing: border-box;
@@ -201,12 +200,39 @@
   }
 }
 
-// === 大屏 ≥ 1500px：显示侧边栏 TOC ===
-@media screen and (min-width: 1500px) {
-  .toc-sidebar {
-    display: block;
+// 与脚本共用同一个断点，宽屏保留侧栏，窄屏使用正文内目录。
+:root { --toc-min-width: @breakpoint-toc; }
+.toc-inline-label { display: none; }
+
+.respond-below((@breakpoint-toc - 1px), {
+  .toc-sidebar, .toc-sidebar.collapsed {
+    position: static;
+    width: auto;
+    margin: @spacing-md @spacing-md 0;
+    .toc-sidebar-inner {
+      position: static;
+      height: auto;
+      max-height: none;
+      box-shadow: none;
+      border: 1px solid @color-border;
+    }
+    .toc-toggle-btn {
+      position: static;
+      width: 100%;
+      height: @touch-target;
+      gap: @spacing-sm;
+      transform: none;
+      font-size: @font-size-sm;
+      .toc-icon-expand, .toc-icon-collapse { transform: rotate(90deg); }
+    }
+    .toc-inline-label { display: inline; }
+    .toc-sidebar-title, .toc-sidebar-collapsed-label { display: none; }
+    .toc-sidebar-content { max-height: 45vh; padding: 0 @spacing-md @spacing-md; }
+    .toc-link { padding-block: @spacing-sm; font-size: @font-size-sm; overflow-wrap: anywhere; }
   }
-}
+  .toc-sidebar + .post-content-info { margin-top: @spacing-md; }
+  .toc-sidebar .toc-sidebar-inner { background: @color-bg-light; }
+});
 
 // === 旧的 #post-toc 样式清理覆盖 ===
 .post #post-toc {

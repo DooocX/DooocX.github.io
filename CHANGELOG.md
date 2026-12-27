@@ -21,6 +21,34 @@
 
 ---
 
+## [1.2.0] - 本地预览
+
+- 完成[移动端专项第二批](./specs/mobile-v1.2.0/spec.md#11-第二批验收记录)，优化作品、关于页、加载和触屏看图，新增本机 `/__mobile/` 预览。[横屏与搜索排查记录](./docs/troubleshooting.md#11-横屏视频或关闭键超出屏幕)
+- 完成[移动端专项检查第一批](./specs/mobile-v1.2.0/spec.md)，调整横屏搜索、侧栏、触控范围、列表和安全区。[移动端排查记录](./docs/troubleshooting.md#8-横屏搜索结果被键盘遮挡)
+- 完成 [SEO 第二批](./specs/seo-v1.2.0/spec.md#9-第二批实施规格)，加入分享卡片、JSON-LD、本机预览和语义化页面结构。全站默认分享图留空，收录仍关闭。
+- 新增[SEO 第一批](./specs/seo-v1.2.0/spec.md)，区分页面标题、摘要和规范网址，生成 robots.txt。默认全站请求不收录，暂不发布站点地图。
+- 文章 SEO 字段与站内检索、续读标识分开处理。[搜索摘要排查记录](./docs/troubleshooting.md#3-搜索摘要干扰站内搜索)
+- 新增[全站搜索](./specs/search-v1.2.0/spec.md)，支持文章、作品和工具，首次打开时加载索引。修复[打开搜索时导航横移](./docs/troubleshooting.md#5-搜索弹窗导致导航横移)。
+- 文章页新增带可选封面的相关阅读、折叠系列目录、上下章和本地续读。[阅读体验规格](./specs/reading-v1.2.0/spec.md)
+- 修复打开章节链接时浏览器自动滚动覆盖续读位置的问题。[锚点与续读](./docs/troubleshooting.md#2-章节链接覆盖续读位置)
+
+- 文章页增加手填更新时间和文末文章链接复制。调整正文宽度、标题与列表间距、引用、代码语言、表格滚动和图注。[写作说明](./docs/runbooks/new-post.md)
+- 移除随机图请求，默认保留无封面样式。支持按文章、分类或全站配置图片，手机侧栏可单独配置。[封面用法](./docs/runbooks/new-post.md#注意事项)
+- 导航栏按窗口宽度调整高度，统一文章、About 和作品详情页的顶部留白。[导航适配](./docs/troubleshooting.md#响应式与移动端)
+- 优化手机首页卡片、归档与作品工具栏、分类与标签、About 弹窗和文章排版。窄屏可在正文前展开目录。[移动端排查记录](./docs/troubleshooting.md#响应式与移动端)
+- 修复文章头部的分类链接。[分类链接排查记录](./docs/troubleshooting.md#2-文章头部分类链接返回-404)
+
+---
+
+## [1.1.4] - 本地验证，待发布
+
+- 修复 SHOWREEL 无作品时的 404，并合并列表与详情的重复加载。[排查记录](./docs/troubleshooting.md#hexo-generator)
+- 将分享地址统一到 `docxaudioblog.top`，保留两个访问入口。[域名说明](./docs/troubleshooting.md#站点域名与分享)
+- 修复 FIRST 文章中图片语法示例触发的无效请求。[排查记录](./docs/troubleshooting.md#4-markdown-图片示例产生无效请求)
+- 同步 [SHOWREEL 规格及实施清单](./specs/showreel-feature-v1.1.0/spec.md)。
+
+---
+
 ## [1.1.3] - 2026-09-20
 
 ### 🎉 新增 (Added)

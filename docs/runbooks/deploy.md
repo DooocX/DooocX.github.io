@@ -11,6 +11,14 @@
 
 ---
 
+## 搜索引擎收录
+
+当前仍在装修 About 和 SHOWREEL，根配置 `seo.indexing` 保持 `false`。本地修改不会改变旧线上版本的收录状态。
+
+- **关闭期间**　HTML 输出 `noindex, nofollow`，不生成正式 `sitemap.xml`。robots.txt 不屏蔽网页，便于搜索引擎读取不收录指令。该指令无法限制访问，也不会立即清除已有搜索结果。参见 [Google 的 noindex 说明](https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=zh-cn)。
+- **决定开放后**　将 `seo.indexing` 设为布尔值 `true`，重启预览，执行 `hexo clean` 和 `hexo g`。抽查页面源码、`public/robots.txt` 与 `public/sitemap.xml`。网站地图使用正式域名，404 始终排除。
+- **部署与提交**　切换配置不会自动部署或提交站点地图。如需重新关闭收录，恢复 `false`，清理并重新生成产物，确认地图已移除。线上变更需要另行发布。
+
 ## 标准部署流程
 
 ```bash

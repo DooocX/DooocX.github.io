@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>移动端预览 · DocX</title>
+  <link rel="icon" href="/image/logo.png">
+  <link rel="stylesheet" href="/__mobile/preview.css">
+  <script defer src="/__mobile/preview.js"></script>
+</head>
+<body>
+  <header>
+    <img src="/image/logo.png" alt="" width="32" height="32">
+    <h1>移动端预览</h1>
+    <button id="reload" type="button" aria-label="刷新预览" title="刷新预览">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg>
+    </button>
+    <a href="/" target="_blank" rel="noopener" id="original">打开原页面</a>
+  </header>
+  <main>
+    <aside>
+      <label>页面<select id="page" disabled><option>正在读取页面…</option></select></label>
+      <label>设备<select id="device"></select></label>
+      <div class="dimensions">
+        <label>宽度<input type="number" id="width" min="240" max="4096" required></label>
+        <span>×</span>
+        <label>高度<input type="number" id="height" min="240" max="4096" required></label>
+      </div>
+      <fieldset>
+        <legend>方向</legend>
+        <div class="segments">
+          <button id="portrait">竖屏</button><button id="landscape">横屏</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>外观</legend>
+        <div class="segments">
+          <button id="light">浅色</button><button id="dark">深色</button>
+        </div>
+      </fieldset>
+      <p>仅在本机预览。触摸手势和系统键盘请在真机上复核。</p>
+    </aside>
+    <section aria-label="网页预览">
+      <div class="viewport">
+        <div class="screen"><iframe id="preview" title="网站预览" allowfullscreen></iframe></div>
+      </div>
+      <footer>
+        <span id="size"></span>
+        <output id="status" aria-live="polite">载入中…</output>
+        <button id="zoom" title="切换实际尺寸与自动适配"></button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

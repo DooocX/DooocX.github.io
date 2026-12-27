@@ -11,9 +11,18 @@ author: DocX
 language: zh-CN
 timezone: Asia/Shanghai
 
+# About 与 SHOWREEL 准备好后再决定是否开放收录。
+seo:
+  indexing: false
+  home_title: 'DocX 游戏音频博客 | Wwise 技术笔记与音效设计'
+  site_name: 'DocX 游戏音频博客'
+  # 只用于外部分享。留空时，无可用封面的页面使用文字卡片。
+  default_share_image: ""
+
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://DooocX.github.io
+# 生成绝对链接和分享地址，两个访问入口由各自的托管服务管理。
+url: https://docxaudioblog.top
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -47,7 +56,8 @@ syntax_highlighter: highlight.js
 highlight:
   enable: false
   line_number: false
-  auto_detect: true
+  # 未标语言的命令、路径和链接按纯文本显示，避免误标为其他语言。
+  auto_detect: false
   tab_replace: ''
   wrap: true
   hljs: true
@@ -85,7 +95,8 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: 'mtime'
+# 未手填 updated 时沿用发布日期，避免克隆仓库后出现虚假的更新时间。
+updated_option: 'date'
 
 # Pagination
 ## Set per_page to 0 to disable pagination

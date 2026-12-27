@@ -1,40 +1,71 @@
-// ============================================================
-// 代码块复制按钮
-// 绝对定位在 pre 元素右上角
-// ============================================================
-
 @import (reference) "./_variables";
 
-.code-copy-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 4px 10px;
-  border: none;
-  border-radius: @border-radius-sm;
-  background: rgba(255, 255, 255, 0.12);
-  color: #abb2bf;
-  font-size: @font-size-xs;
-  font-family: @font-family-base;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
-  z-index: 5;
-  line-height: 1.5;
-  white-space: nowrap;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.22);
+// Hexo 高亮代码的表格只用于布局，不套用数据表的边框、行距和悬停效果。
+#article figure.highlight {
+  margin: @spacing-lg 0;
+  table, tbody, tr, td.code {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    cursor: auto;
   }
+  td.gutter { display: none; }
+}
 
-  &.copied {
-    background: rgba(53, 205, 75, 0.3);
-    color: #35cd4b;
+#article pre {
+  margin: @spacing-lg 0;
+  border-radius: @border-radius-md;
+  background: @color-code-panel;
+  text-align: left;
+  &:after {
+    top: ((@code-toolbar-height - @code-dot-size) / 2);
+    left: @spacing-md;
+    width: @code-dot-size;
+    height: @code-dot-size;
+    box-shadow: @code-dot-step 0 @color-code-dot-yellow, (@code-dot-step * 2) 0 @color-code-dot-green;
+  }
+  code {
+    margin: 0;
+    padding: @code-toolbar-height @spacing-md @spacing-md;
+    color: @color-code-label;
+    font-family: @font-family-code;
+    line-height: 1.7;
+    tab-size: 2;
   }
 }
 
-#article pre code {
-  &:hover .code-copy-btn {
-    opacity: 1;
-  }
+#article figure.highlight pre { margin: 0; }
+
+.code-tools {
+  position: absolute;
+  inset: 0 @spacing-md auto auto;
+  display: flex;
+  align-items: center;
+  gap: @spacing-md;
+  height: @code-toolbar-height;
+  color: @color-code-label;
+  font: @font-size-xs @font-family-base;
+  user-select: none;
+}
+
+.code-copy-btn {
+  min-height: (@spacing-lg + @spacing-xs);
+  padding: @spacing-xs @spacing-sm;
+  border: none;
+  border-radius: @border-radius-sm;
+  background: fade(@color-bg-white, 12%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  &:hover { background: fade(@color-bg-white, 22%); }
+  &.copied { color: @color-code-dot-green; }
+}
+
+.copy-buffer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  opacity: 0;
 }

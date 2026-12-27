@@ -1,0 +1,12 @@
+<%
+  // 首页和文章页传入文章，分类卡片只传分类名。
+  const article = locals.coverPost;
+  const category = article ? article.categories.data[0]?.name : locals.coverCategory;
+  const byCategory = theme.category_covers || {};
+  const categoryCover = Object.prototype.hasOwnProperty.call(byCategory, category) && byCategory[category];
+  const src = [article?.cover, categoryCover, theme.default_cover]
+    .find(value => typeof value === 'string' && value.trim());
+%>
+<% if (src) { %>
+  <img class="cover-image" src="<%= src.trim() %>" alt="" decoding="async"<%- locals.priorityCover ? ' fetchpriority="high"' : locals.lazyCover ? ' loading="lazy"' : '' %>>
+<% } %>

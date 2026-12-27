@@ -1,0 +1,185 @@
+@import (reference) "../public/_variables";
+@import (reference) "../public/_mixins";
+
+.header .header-top .h-right ul li.site-search-slot { padding: 0; }
+#site-search-open, .search-close {
+  .flex-center();
+  width: @touch-target;
+  height: @touch-target;
+  padding: 0;
+  flex-shrink: 0;
+  color: @color-text-secondary;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  &:hover, &:focus-visible { color: @color-text-primary; }
+}
+[data-theme="dark"] #site-search-open {
+  color: @color-muted-dark;
+  &:hover, &:focus-visible { color: @color-reading-dark; }
+}
+
+// 原生对话框管理焦点。保留原滚动条沟槽，固定导航和正文不会左右跳动。
+html:has(#site-search[open]) { overflow: hidden; }
+html:has(#site-search[open].reserve-scrollbar) { scrollbar-gutter: stable; }
+
+.site-search {
+  --search-paper: @color-bg-white;
+  --search-ink: @color-text-primary;
+  --search-accent: @color-primary;
+  --search-muted: @color-text-inline-code;
+  --search-line: @color-border;
+  --search-hover: fade(@color-primary, 6%);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2 * (@spacing-md + max(var(--safe-left), var(--safe-right))));
+  max-width: @search-width;
+  height: 66vh;
+  height: calc(var(--search-viewport, 100dvh) * .66);
+  max-height: @search-height;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--search-ink);
+  border: 0;
+  font-family: @font-family-base;
+  &::backdrop {
+    background: @search-overlay;
+    -webkit-backdrop-filter: @search-glass;
+    backdrop-filter: @search-glass;
+  }
+}
+[data-theme="dark"] .site-search {
+  --search-paper: @search-bg-dark;
+  --search-ink: @color-reading-dark;
+  --search-accent: lighten(@color-accent-dark, 10%);
+  --search-muted: lighten(@color-muted-dark, 8%);
+  --search-line: @reading-rule-dark;
+  --search-hover: fade(@color-accent-dark, 10%);
+  &::backdrop { background: @search-overlay-dark; }
+}
+.search-box {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  border-radius: @border-radius-lg;
+  overflow: hidden;
+  background: var(--search-paper);
+  box-shadow: @search-shadow;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: @search-row-gap;
+  flex-shrink: 0;
+  min-height: @spacing-xxl;
+  padding: 0 @search-row-gap 0 @spacing-lg;
+  color: var(--search-muted);
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    height: @touch-target;
+    font: inherit;
+    font-size: @font-size-lg;
+    color: var(--search-ink);
+    caret-color: var(--search-accent);
+    outline: none;
+    &::placeholder { color: var(--search-muted); }
+  }
+  &:focus-within > svg { color: var(--search-accent); }
+}
+.search-close {
+  color: var(--search-muted);
+  span {
+    font-size: @font-size-xs;
+    padding: @spacing-xs @spacing-sm;
+    border: 1px solid var(--search-line);
+    border-radius: @border-radius-md;
+  }
+  svg { display: none; }
+  &:hover, &:focus-visible { color: var(--search-accent); }
+}
+.search-message:not(:empty) {
+  padding: @spacing-lg @spacing-md;
+  border-top: 1px solid var(--search-line);
+  color: var(--search-muted);
+  font-size: @font-size-sm;
+  text-align: center;
+}
+.search-retry {
+  align-self: center;
+  margin: 0 0 @spacing-md;
+  padding: 0 @spacing-md;
+  min-height: @touch-target;
+  border: 0;
+  background: transparent;
+  color: var(--search-accent);
+  cursor: pointer;
+}
+#search-results {
+  min-height: 0;
+  padding: 0 @spacing-sm @spacing-sm;
+  border-top: 1px solid var(--search-line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-label {
+  padding: @spacing-md @spacing-md @spacing-xs;
+  font-size: @font-size-xs;
+  color: var(--search-muted);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.search-result {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: @spacing-xs @search-row-gap;
+  padding: @search-row-gap @spacing-md;
+  text-align: left;
+  text-decoration: none;
+  line-height: 1.55;
+  color: var(--search-ink);
+  border-radius: @border-radius-md;
+  &:hover, &[aria-selected="true"] { background: var(--search-hover); }
+  &[aria-selected="true"] .search-title { color: var(--search-accent); }
+  mark {
+    background: transparent;
+    color: var(--search-accent);
+    font-weight: 600;
+  }
+}
+.search-title { font-size: @font-size-base; font-weight: 600; overflow-wrap: anywhere; }
+.search-date { color: var(--search-muted); font-size: @font-size-xs; font-variant-numeric: tabular-nums; }
+.search-excerpt {
+  grid-column: 1 / -1;
+  color: var(--search-muted);
+  overflow-wrap: anywhere;
+  font-size: @font-size-sm;
+  .text-line(2);
+}
+// 横屏手机也可能比导航断点宽。以可视区域为准，避免居中后落到键盘背后。
+@media (max-width: @breakpoint-md), (pointer: coarse) {
+  .site-search {
+    max-height: none;
+    margin: calc(var(--search-top, 0px) + var(--safe-top) + @spacing-md) auto 0;
+    height: calc(var(--search-viewport, 100dvh) - var(--safe-top) - var(--safe-bottom) - 2 * @spacing-md);
+  }
+  .search-field {
+    min-height: @header-compact-mobile;
+    padding: 0 @spacing-xs 0 @spacing-md;
+    gap: @spacing-sm;
+    input { font-size: @font-size-base; }
+  }
+  .search-close {
+    svg { display: block; }
+    span { display: none; }
+  }
+  .search-label { padding-inline: @spacing-sm; }
+  .search-result { padding-inline: @spacing-sm; gap: @spacing-xs @spacing-sm; }
+  .search-title { font-size: @font-size-md; }
+}

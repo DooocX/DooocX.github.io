@@ -87,12 +87,21 @@
 
 // === 页面头部背景 ===
 
+.cover-backdrop() {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
 .header-background() {
   width: 100%;
   display: flex;
   flex-shrink: 0;
   background: @color-bg-page;
-  height: @header-height-banner;
+  min-height: var(--banner-height);
 }
 
 .background-content() {
@@ -112,7 +121,7 @@
   align-items: center;
 }
 
-.header-title-h2() {
+.header-title-heading() {
   display: flex;
   margin-top: @spacing-xs;
   font-size: @font-size-base;
@@ -135,8 +144,8 @@
   justify-content: center;
   align-items: center;
   margin: 0 auto;
-  h2 {
-    .header-title-h2();
+  h1 {
+    .header-title-heading();
   }
   span {
     .header-title-span();

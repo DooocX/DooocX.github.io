@@ -1,5 +1,7 @@
 ---
 title: 【Wwise】101笔记
+seo_title: Wwise 101 学习笔记
+description: 整理 Wwise 101 中的音高、3D 声音设置与混音基础，记录音频流式加载、内存管理和处理器优化的要点。
 comments: true
 categories: Wwise
 aubot: DocX
@@ -13,7 +15,7 @@ date: 2025-1-24 14:26:36
 cover: 'https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E5%B9%BD%E7%81%B5%E7%BA%BF.jpg'
 ---
 
-![](https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/101.png)
+![Wwise 101 认证标志](https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/101.png)
 
 # [Wwise101](https://www.audiokinetic.com/zh/courses/wwise101/?source=wwise101&id=quick_start_from_silence_to_sound#read)笔记
 

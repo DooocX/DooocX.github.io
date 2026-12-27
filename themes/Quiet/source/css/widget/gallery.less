@@ -1,0 +1,26 @@
+@import (reference) "../public/_variables";
+
+.fancybox__container {
+  --fancybox-bg: fade(@search-neutral, 90%);
+  .fancybox__toolbar {
+    padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+    background: none;
+  }
+  .fancybox__slide {
+    padding: calc(var(--safe-top) + @touch-target) calc(var(--safe-right) + @spacing-sm)
+             calc(var(--safe-bottom) + @touch-target) calc(var(--safe-left) + @spacing-sm);
+  }
+  .carousel__button { min-width: @touch-target; min-height: @touch-target; }
+}
+.gallery-retry {
+  width: 100%;
+  min-height: @touch-target;
+  padding: @spacing-sm;
+  border: none;
+  border-radius: @border-radius-md;
+  background: var(--reading-panel);
+  color: var(--reading-muted);
+  font: inherit;
+  font-size: @font-size-sm;
+  cursor: pointer;
+}

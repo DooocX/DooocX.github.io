@@ -1,5 +1,7 @@
 ---
 title: 【Reaper插件】实时采集一切！Global Sampler
+seo_title: REAPER 回溯录音插件 Global Sampler 使用指南
+description: 在 REAPER 中安装和使用 Global Sampler，回溯采集刚刚播放的声音，把选中的声音片段拖回工程，留住临时试听时的灵感。
 comments: true
 categories: Reaper插件
 aubot: DocX

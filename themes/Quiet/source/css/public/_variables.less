@@ -57,6 +57,11 @@
 @color-code-dot-red: #fc625d;
 @color-code-dot-yellow: #fdbc40;
 @color-code-dot-green: #35cd4b;
+@color-code-panel: #292d3e;
+@color-code-label: #abb2bf;
+@color-reading-dark: #c8d0dc;
+@color-muted-dark: #8a9bb0;
+@color-accent-dark: #409eff;
 
 // 表格阴影
 @color-table-shadow: #d4d4d4;
@@ -103,8 +108,46 @@
 @max-width-paging: 980px;
 @max-width-grouping: 900px;
 @max-width-post-basis: 721px;
+@max-width-reading: 800px;
+@related-thumb-width: 34%;
+@related-thumb-max: 160px;
+@reading-gap: 12px;
+@link-title-margin: .67em;
+@reading-section-gap: 32px;
+@reading-rule-dark: fade(@color-bg-white, 12%);
+@search-width: 640px;
+@search-height: 560px;
+@search-row-gap: 12px;
+@search-bg-dark: #162130;
+@search-neutral: #000;
+@search-overlay: fade(@search-neutral, 4%);
+@search-overlay-dark: fade(@search-neutral, 12%);
+@search-glass: blur(9px) saturate(75%);
+@search-shadow: 0 @spacing-lg @spacing-xxl fade(@search-neutral, 14%);
+@reading-table-cell: 7em;
+@reading-line-height: 1.85;
+@code-dot-size: 12px;
+@code-dot-step: 20px;
+@code-toolbar-height: 44px;
 
+@header-height-desktop: 100px;
+@header-height-tablet: 80px;
+@header-height-mobile: 60px;
+@header-compact-desktop: 72px;
+@header-compact-tablet: 64px;
+@header-compact-mobile: 56px;
 @header-height-banner: 466px;
+@header-banner-tablet: 360px;
+@header-banner-mobile: 300px;
+@header-icon-row-mobile: 88px;
+@touch-target: 44px;
+@contact-icon-size: 30px;
+@sidebar-max-width: 360px;
+@toc-width: 240px;
+@toc-gap: 20px;
+@spacing-hero: 60px;
+@spacing-hero-bottom: 80px;
+@spacing-post-bottom: 96px;
 
 // === 圆角 ===
 
@@ -137,6 +180,8 @@
 @breakpoint-md: 800px;
 @breakpoint-lg: 1000px;
 @breakpoint-xl: 1300px;
+// 正文两侧各预留完整目录及边距，避免侧栏被视口裁切。
+@breakpoint-toc: (@max-width-content + 2 * (@toc-width + @toc-gap + @spacing-md));
 
 // === Z-index 层级 ===
 

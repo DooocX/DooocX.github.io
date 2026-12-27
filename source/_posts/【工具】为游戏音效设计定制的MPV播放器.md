@@ -1,5 +1,6 @@
 ---
 title: 【工具分享】游戏音效定制视频播放器
+seo_title: 为游戏音效设计定制的 mpv.net 视频播放器
 comments: true
 categories: 工具
 aubot: DocX

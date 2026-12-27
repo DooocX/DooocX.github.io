@@ -1,11 +1,11 @@
-<div class="header">
+<header class="header">
   <div class="header-top" id="header-top">
     <div class="h-left">
       <a href="<%= theme.menus.home %>">
-        <img src="<%- theme.logo %>" alt="<%= theme.title %>">
+        <img src="<%- theme.logo %>" alt="<%= config.seo?.site_name || config.title %> · 首页">
       </a>
     </div>
-    <div class="h-right">
+    <nav class="h-right" aria-label="主导航">
       <ul>
         <% for (const menu in theme.menus) { %>
           <% if (name === menu) { %>
@@ -20,6 +20,14 @@
             </li>
           <% } %>
         <% } %>
+        <li class="site-search-slot">
+          <button type="button" id="site-search-open" aria-label="全站搜索" title="全站搜索 (Ctrl / ⌘ + K)" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
+        </li>
         <li class="theme-toggle-btn" id="theme-toggle" title="切换暗色模式">
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -37,13 +45,13 @@
           </svg>
         </li>
       </ul>
-    </div>
-    <div class="h-right-close">
+    </nav>
+    <button class="h-right-close" type="button" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
         <path fill="none" d="M0 0h24v24H0z" />
         <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" fill="rgba(68,68,68,1)" />
       </svg>
-    </div>
+    </button>
   </div>
-</div>
+</header>
 <%- partial('_widget/sidebar') %>

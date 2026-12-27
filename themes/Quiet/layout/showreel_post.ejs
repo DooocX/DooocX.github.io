@@ -1,6 +1,6 @@
 <%- partial('_partial/header', { name: 'showreel' }) %>
 
-<div class="showreel-post">
+<main class="showreel-post">
   <%# ───────────── 视频播放器区块 ───────────── %>
   <div class="showreel-post-player-wrap">
     <%- partial('_partial/showreel_player', {
@@ -14,7 +14,7 @@
   <header class="showreel-post-header">
     <h1 class="showreel-post-title"><%= page.title %></h1>
     <div class="showreel-post-meta">
-      <time class="showreel-post-date"><%- date(page.date, 'YYYY-MM-DD') %></time>
+      <time class="showreel-post-date" datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%- date(page.date, 'YYYY-MM-DD') %></time>
       <% if (page.duration) { %>
         <span class="showreel-post-duration">· <%= page.duration %></span>
       <% } %>
@@ -40,4 +40,4 @@
 
   <%# ───────────── 邻接导航：上一部（更新） / 下一部（更早） ───────────── %>
   <%- partial('_partial/showreel_paging') %>
-</div>
+</main>

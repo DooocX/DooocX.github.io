@@ -1,0 +1,17 @@
+<% const showCovers = theme.related_covers !== false; %>
+<section class="post-related post-reading-width" aria-labelledby="related-heading">
+  <h2 id="related-heading">相关阅读</h2>
+  <div class="related-list <%- showCovers ? 'with-covers' : 'text-only' %>">
+    <% posts.forEach(post => { %>
+      <a class="related-card" href="<%- url_for(post.path) %>">
+        <% if (showCovers) { %>
+          <%- partial('_partial/cover', { coverPost: post, lazyCover: true }) %>
+        <% } %>
+        <span class="related-info">
+          <span class="related-title"><%= post.title %></span>
+          <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        </span>
+      </a>
+    <% }) %>
+  </div>
+</section>

@@ -1,6 +1,30 @@
 @import (reference) "../public/_variables";
 @import (reference) "../public/_mixins";
 
+.post-updated { white-space: nowrap; }
+
+.post-share {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: @spacing-md;
+  border-top: 1px solid @color-border;
+}
+
+.post-share-link {
+  .flex-center();
+  gap: @spacing-sm;
+  min-height: @touch-target;
+  padding: 0 @spacing-md;
+  border: none;
+  border-radius: @border-radius-md;
+  background: @color-bg-light;
+  color: @color-link;
+  font: inherit;
+  font-size: @font-size-sm;
+  cursor: pointer;
+  &:hover { background: fade(@color-primary, 9%); }
+}
+
 .post {
   &-header-background {
     position: relative;
@@ -11,7 +35,7 @@
     &-content {
       display: flex;
       margin: 0 auto;
-      padding: 140px @spacing-xl 96px;
+      padding: calc(var(--header-height) + @spacing-xl) @spacing-xl @spacing-post-bottom;
       flex-basis: @max-width-post-basis;
       width: @max-width-post-basis;
       max-width: 100%;
@@ -113,16 +137,10 @@
     }
   }
   &-header-img {
-    height: 100%;
-    background-size: cover;
+    .cover-image { .cover-backdrop(); }
     h1 {
       z-index: @z-content;
       color: @color-bg-white !important;
-    }
-    img {
-      display: flex;
-      width: 100%;
-      height: 100%;
     }
     &:before {
       position: absolute;
@@ -166,81 +184,14 @@
     .content-style();
     position: relative;
     z-index: @z-content;
+    &-info, .post-share, .post-reading-width {
+      width: calc(100% - @spacing-xl * 2);
+      max-width: @max-width-reading;
+      margin-inline: auto;
+    }
     &-info {
-      margin: 60px 80px;
-      font-size: 1.1rem;
-      transition: @transition-default;
-    }
-  }
-  &-paging {
-    display: flex;
-    margin: 0 auto 2em;
-    max-width: @max-width-paging;
-    background: @color-bg-paging;
-    a, a .post-paging-last {
-      display: flex;
-      flex-grow: 1;
-      flex-basis: 0;
-    }
-    p {
-      margin-right: 10px;
-      margin-left: 10px;
-      font-size: 90%;
-      line-height: 1.6;
-      font-size: @font-size-base;
-    }
-    a {
-      color: @color-text-primary;
-      font-size: @font-size-base;
-      text-decoration: none;
-      .post-paging-last {
-        height: 150px;
-        border-radius: @border-radius-lg;
-        background-size: 100% 100%;
-        opacity: .4;
-        cursor: pointer;
-        .transition(all, 0.5s);
-        align-content: flex-start;
-        justify-content: center;
-        flex-direction: column;
-        &:hover {
-          margin-top: -10px;
-          box-shadow: @shadow-post-hover;
-          opacity: .7;
-        }
-        span {
-          margin-right: 10px;
-          margin-left: 10px;
-          font-size: 90%;
-          line-height: 1.6;
-        }
-      }
-      .post-paging-next {
-        display: flex;
-        height: 150px;
-        border-radius: @border-radius-lg;
-        background-size: 100% 100%;
-        opacity: .4;
-        cursor: pointer;
-        .transition(all, 0.5s);
-        align-content: flex-end;
-        flex-grow: 1;
-        justify-content: center;
-        flex-direction: column;
-        align-items: flex-end;
-        flex-basis: 0;
-        &:hover {
-          margin-top: -10px;
-          box-shadow: @shadow-post-hover;
-          opacity: .7;
-        }
-        span {
-          margin-right: 10px;
-          margin-left: 10px;
-          font-size: 90%;
-          line-height: 1.6;
-        }
-      }
+      margin-block: @spacing-xl;
+      font-size: @font-size-lg;
     }
   }
 }
@@ -249,12 +200,12 @@
   .post {
     &-header-background {
       &-content {
-        padding: 116px @spacing-lg 72px;
+        padding: calc(var(--header-height) + @spacing-lg) @spacing-lg (@spacing-xxl + @spacing-sm);
       }
     }
     &-content {
-      &-info {
-        margin: 50px;
+      &-info, .post-share, .post-reading-width {
+        width: calc(100% - @spacing-lg * 2);
       }
     }
   }
@@ -264,12 +215,20 @@
   .post {
     &-header-background {
       &-content {
-        padding: 104px @spacing-md 56px;
+        padding: calc(var(--header-height) + @spacing-md) @spacing-md @spacing-xxl;
+        h1 { font-size: @font-size-h3; overflow-wrap: anywhere; }
+        .post-header-tag { gap: @spacing-sm; }
+        .post-header-tag li { margin-right: 0; }
+        .post-header-info-author { flex-wrap: wrap; row-gap: @spacing-sm; };
       }
     }
     &-content {
+      &-info, .post-share, .post-reading-width {
+        width: calc(100% - @spacing-md * 2);
+      }
       &-info {
-        margin: @spacing-xl 20px;
+        margin-block: @spacing-lg;
+        font-size: @font-size-base;
       }
     }
   }

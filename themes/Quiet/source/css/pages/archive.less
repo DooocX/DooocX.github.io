@@ -182,13 +182,23 @@
 
 .respond-below(@breakpoint-sm, {
   .archive-toolbar {
-    width: calc(100% - @spacing-md * 2);
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: @spacing-lg @spacing-md 0;
     flex-wrap: wrap;
+    height: auto;
+  }
+
+  .archive-toolbar + .archive-content-data .grouping {
+    padding-top: @spacing-sm;
   }
 
   .archive-search {
     &-panel {
-      width: calc(100vw - @spacing-md * 2);
+      top: calc(100% + @spacing-xs);
+      width: calc(100vw - var(--safe-left) - var(--safe-right) - @spacing-md * 2);
       right: auto;
       left: 50%;
       transform: translateX(-50%);

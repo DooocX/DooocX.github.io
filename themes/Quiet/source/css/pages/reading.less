@@ -1,0 +1,165 @@
+@import (reference) "../public/_variables";
+@import (reference) "../public/_mixins";
+
+// 阅读区与正文共用宽度。以下颜色仅用于文章阅读组件。
+.post {
+  --reading-ink: @color-text-primary;
+  --reading-muted: @color-text-inline-code;
+  --reading-accent: @color-primary;
+  --reading-panel: @color-bg-light;
+  --reading-line: @color-border;
+}
+[data-theme="dark"] .post {
+  --reading-ink: @color-reading-dark;
+  --reading-muted: @color-muted-dark;
+  --reading-accent: @color-accent-dark;
+  --reading-panel: fade(@color-bg-white, 4%);
+  --reading-line: @reading-rule-dark;
+}
+
+.post-reading-width {
+  color: var(--reading-ink);
+  font-size: @font-size-md;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  a {
+    color: inherit;
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--reading-accent); }
+  }
+}
+
+// 续读只在存在有效记录时出现。
+.post-resume:not([hidden]) {
+  position: relative;
+  z-index: @z-element;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: @spacing-sm;
+  max-width: 100%;
+  min-height: @touch-target;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--reading-muted);
+  font-size: @font-size-sm;
+  cursor: pointer;
+}
+.post-resume-context { .text-ellipsis(); }
+.post-resume-action { flex-shrink: 0; color: var(--reading-accent); font-weight: 600; }
+.post-resume:hover .post-resume-action { text-decoration: underline; }
+.post-header-img .post-resume:not([hidden]) {
+  color: @color-bg-white;
+  text-shadow: 0 1px @spacing-xs @color-text-primary;
+  .post-resume-action { color: inherit; text-decoration: underline; text-underline-offset: @spacing-xs; }
+}
+
+.post-series {
+  box-sizing: border-box;
+  margin-top: @spacing-lg;
+  border: 1px solid var(--reading-line);
+  border-radius: @border-radius-lg;
+  background: var(--reading-panel);
+  summary, li {
+    display: flex;
+    align-items: center;
+    gap: @reading-gap;
+    min-height: @touch-target;
+    padding: @spacing-xs @spacing-md;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &:after {
+      content: '';
+      flex-shrink: 0;
+      width: @spacing-sm;
+      height: @spacing-sm;
+      border: solid var(--reading-muted);
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+  }
+  &[open] summary:after { transform: rotate(225deg); }
+  ol { list-style: none; margin: 0; padding: @spacing-sm 0; border-top: 1px solid var(--reading-line); }
+  &-count, &-number, &-current {
+    flex-shrink: 0;
+    font-size: @font-size-sm;
+    font-variant-numeric: tabular-nums;
+    color: var(--reading-muted);
+  }
+  &-count, &-current { margin-left: auto; }
+  [aria-current], &-current { color: var(--reading-accent); font-weight: 600; }
+  a { flex: 1; padding-block: @spacing-sm; }
+}
+
+.post-paging {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: @spacing-lg;
+  padding-block: @spacing-lg;
+  border-top: 1px solid var(--reading-line);
+  &-next { grid-column: 2; text-align: right; }
+  span { color: var(--reading-muted); font-size: @font-size-sm; }
+  strong { display: block; font-weight: 500; margin-top: @spacing-xs; }
+}
+
+.post-related {
+  padding-block: @spacing-lg @reading-section-gap;
+  border-top: 1px solid var(--reading-line);
+  h2 { margin: 0 0 @spacing-md; font-size: @font-size-lg; }
+}
+.related-list.with-covers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: @spacing-md;
+  &:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .related-card:not(:has(.cover-image)) {
+    justify-content: center;
+    background: var(--reading-panel);
+    padding: @spacing-md;
+    align-items: flex-start;
+  }
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: @reading-gap;
+  border-radius: @border-radius-lg;
+  .cover-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: inherit;
+    background: var(--reading-panel);
+  }
+}
+.related-info {
+  display: flex;
+  flex-direction: column;
+  gap: @spacing-xs;
+  min-width: 0;
+  time { font-size: @font-size-xs; color: var(--reading-muted); flex-shrink: 0; }
+}
+.related-title { .text-line(2); text-wrap: balance; font-weight: 500; }
+.text-only .related-info { flex-direction: row; align-items: center; justify-content: space-between; padding-block: @reading-gap; }
+
+// 只有一篇推荐时使用横向卡片，避免单张图片铺满正文。
+.related-row() {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  .cover-image { width: @related-thumb-width; max-width: @related-thumb-max; flex-shrink: 0; }
+}
+.related-list .related-card:only-child { .related-row(); }
+.respond-below(@breakpoint-md, {
+  .related-list .related-card { .related-row(); }
+  .post-paging { gap: @spacing-md; }
+  .post-paging strong { .text-line(3); }
+  .post-series summary, .post-series li { gap: @spacing-sm; padding-inline: @reading-gap; }
+  .text-only .related-info { align-items: flex-start; flex-direction: column; }
+});

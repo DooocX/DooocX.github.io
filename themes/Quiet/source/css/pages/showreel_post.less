@@ -9,11 +9,10 @@
 
 // ─── 详情页容器 ───
 .showreel-post {
+  overflow-wrap: anywhere;
   max-width: @max-width-content;
   margin: 0 auto;
-  // 顶部额外加 50px 以避让 fixed header（@header.less .header-top height: 100px，
-  // 取一半即可让视频紧贴 header 下沿，避免顶部留白过大）
-  padding: calc(50px + @spacing-xxl) @spacing-xl @spacing-xxl;
+  padding: calc(var(--header-height) + @spacing-md) @spacing-xl @spacing-xxl;
 
   // 播放器外框
   &-player-wrap {
@@ -170,6 +169,7 @@
     margin: 0;
     font-size: @font-size-base;
     color: @color-text-primary;
+    overflow-wrap: anywhere;
     .text-line(1);
     transition: color 0.3s;
   }
@@ -186,7 +186,7 @@
 // ─── 平板：内容区收紧 ───
 .respond-below(@breakpoint-lg, {
   .showreel-post {
-    padding: calc(70px + @spacing-xl) @spacing-lg @spacing-xl;
+    padding: calc(var(--header-height) + @spacing-md) @spacing-lg @spacing-xl;
     &-content { padding: @spacing-lg; }
   }
   .showreel-paging { padding: 0 @spacing-lg; }
@@ -195,7 +195,7 @@
 // ─── 移动端：邻接导航堆叠 ───
 .respond-below(@breakpoint-md, {
   .showreel-post {
-    padding: calc(70px + @spacing-lg) @spacing-md @spacing-lg;
+    padding: calc(var(--header-height) + @spacing-md) @spacing-md @spacing-lg;
     &-title { font-size: @font-size-h3; }
     &-content { padding: @spacing-md; }
   }
@@ -203,8 +203,19 @@
     grid-template-columns: 1fr;
     padding: 0 @spacing-md;
     &-next { text-align: left; }
+    &-placeholder { display: none; }
+    &-title { .text-line(2); }
   }
 });
+
+// 横屏以可见高度约束外框，保持 16:9，给吸顶栏和手势区留出空间。
+@media (orientation: landscape) and (max-height: @breakpoint-sm) {
+  .showreel-post-player-wrap {
+    max-width: calc((100dvh - var(--header-height) - var(--safe-bottom) - @spacing-md * 3) * 16 / 9);
+    margin-inline: auto;
+    margin-bottom: @spacing-lg;
+  }
+}
 
 // ─── 暗色模式 ───
 [data-theme="dark"] {
