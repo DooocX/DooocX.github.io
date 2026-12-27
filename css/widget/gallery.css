@@ -1,0 +1,26 @@
+.fancybox__container {
+  --fancybox-bg: rgba(0, 0, 0, 0.9);
+}
+.fancybox__container .fancybox__toolbar {
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  background: none;
+}
+.fancybox__container .fancybox__slide {
+  padding: calc(var(--safe-top) + 44px) calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 44px) calc(var(--safe-left) + 8px);
+}
+.fancybox__container .carousel__button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.gallery-retry {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--reading-panel);
+  color: var(--reading-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}

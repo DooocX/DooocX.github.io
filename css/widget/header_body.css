@@ -3,7 +3,9 @@
   display: flex;
   flex-shrink: 0;
   background: linear-gradient(to top, #f1f5fb, #f9fcff);
-  height: 466px;
+  min-height: var(--banner-height);
+  box-sizing: border-box;
+  padding: var(--header-height) 16px 64px;
 }
 .header-body-background-content {
   display: flex;
@@ -12,7 +14,7 @@
   align-items: center;
   margin: 0 auto;
 }
-.header-body-background-content h2 {
+.header-body-background-content h1 {
   display: flex;
   margin-top: 4px;
   font-size: 16px;
@@ -34,4 +36,15 @@
 .header-body-background-content span img {
   width: 56px;
   height: 56px;
+}
+.header-body-background-content h1 {
+  margin-bottom: 0;
+}
+@media screen and (max-width: 1000px) {
+  .header-body-background-content span {
+    height: 88px;
+  }
+  .header-body-background-content h1 {
+    font-size: 14px;
+  }
 }

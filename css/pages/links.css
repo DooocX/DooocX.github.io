@@ -67,7 +67,8 @@
   padding-left: 10px;
   padding-top: 6px;
 }
-.links-content-data-item .card .user-link-info h1 {
+.links-content-data-item .card .user-link-info h2 {
+  margin-block: 0.67em;
   max-width: 170px;
   color: #3C4858;
   overflow: hidden;

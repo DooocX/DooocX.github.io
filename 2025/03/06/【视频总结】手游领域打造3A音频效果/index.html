@@ -2,50 +2,73 @@
 <html lang="zh-CN">
   <head>
     
-<title>【音效设计】手游领域打造3A音频效果 - Audio-Blog</title>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>如何在手游中打造 3A 音频效果</title>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="canonical" href="https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link rel="shortcut icon" type="image/x-icon" href="/image/favicon.ico">
 <meta name="keywords" content="音效设计,视频总结">
-<meta name="description" content="该文章总结于WwiseTour">
+<meta name="description" content="从 Wwise Tour 的《阴阳师》和《哈利波特》案例出发，梳理手游音频开发的分工、声音风格和沉浸感设计。">
 
-<meta property="og:title" content="【音效设计】手游领域打造3A音频效果">
-<meta property="og:description" content="该文章总结于WwiseTour">
+<meta property="og:title" content="如何在手游中打造 3A 音频效果">
+<meta property="og:description" content="从 Wwise Tour 的《阴阳师》和《哈利波特》案例出发，梳理手游音频开发的分工、声音风格和沉浸感设计。">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://DooocX.github.io/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/">
-<meta property="og:site_name" content="DocX的游戏音频博客">
+<meta property="og:url" content="https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/">
+<meta property="og:site_name" content="DocX 游戏音频博客">
+<meta property="og:locale" content="zh_CN">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="【音效设计】手游领域打造3A音频效果">
-<meta name="twitter:description" content="该文章总结于WwiseTour">
+<meta property="article:published_time" content="2025-03-06T17:53:36+08:00">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何在手游中打造 3A 音频效果">
+<meta name="twitter:description" content="从 Wwise Tour 的《阴阳师》和《哈利波特》案例出发，梳理手游音频开发的分工、声音风格和沉浸感设计。">
+
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E9%AD%94%E6%B3%95%E8%A7%89%E9%86%92.jpg">
+<meta property="og:image:alt" content="如何在手游中打造 3A 音频效果">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E9%AD%94%E6%B3%95%E8%A7%89%E9%86%92.jpg">
+<meta name="twitter:image:alt" content="如何在手游中打造 3A 音频效果">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"如何在手游中打造 3A 音频效果","url":"https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/","mainEntityOfPage":"https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/","description":"从 Wwise Tour 的《阴阳师》和《哈利波特》案例出发，梳理手游音频开发的分工、声音风格和沉浸感设计。","image":"https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E9%AD%94%E6%B3%95%E8%A7%89%E9%86%92.jpg","author":{"@type":"Person","name":"DocX","url":"https://docxaudioblog.top/about/"},"datePublished":"2025-03-06T17:53:36+08:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://docxaudioblog.top/"},{"@type":"ListItem","position":2,"name":"音效设计","item":"https://docxaudioblog.top/categories/%E9%9F%B3%E6%95%88%E8%AE%BE%E8%AE%A1/"},{"@type":"ListItem","position":3,"name":"如何在手游中打造 3A 音频效果","item":"https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/"}]}]}</script>
+
+
+
+
+
+<link rel="stylesheet" href="/css/plugin/giscus.css">
+
 
 
 <link rel="stylesheet" href="/css/index.css">
 
 
 <script defer src="/js/index.js"></script>
+<script defer src="/js/search.js"></script>
 
 
-<script defer src="/js/fancybox.umd.js"></script>
-<script defer src="/js/hljs.min.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof hljs !== 'undefined') { hljs.highlightAll(); }
-  });
-</script>
+<script defer src="/js/reading.js"></script>
+
+
 
 
   <meta name="generator" content="Hexo 7.3.0"></head>
   <body>
-    <div class="header">
+    
+
+<header class="header">
   <div class="header-top" id="header-top">
     <div class="h-left">
       <a href="/">
-        <img src="/image/logo.png" alt="DocX在做什么">
+        <img src="/image/logo.png" alt="DocX 游戏音频博客 · 首页">
       </a>
     </div>
-    <div class="h-right">
+    <nav class="h-right" aria-label="主导航">
       <ul>
         
           
@@ -90,6 +113,14 @@
             </li>
           
         
+        <li class="site-search-slot">
+          <button type="button" id="site-search-open" aria-label="全站搜索" title="全站搜索 (Ctrl / ⌘ + K)" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
+        </li>
         <li class="theme-toggle-btn" id="theme-toggle" title="切换暗色模式">
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -107,18 +138,19 @@
           </svg>
         </li>
       </ul>
-    </div>
-    <div class="h-right-close">
+    </nav>
+    <button class="h-right-close" type="button" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
         <path fill="none" d="M0 0h24v24H0z" />
         <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" fill="rgba(68,68,68,1)" />
       </svg>
-    </div>
+    </button>
   </div>
-</div>
-<div class="sidebar" id="sidebar">
+</header>
+<nav class="sidebar" id="sidebar" aria-label="主导航" inert>
   <div class="topo">
-    <h2>DocX</h2>
+    
+    <strong class="sidebar-author">DocX</strong>
   </div>
   <ul>
     
@@ -147,7 +179,7 @@
     </li>
     
   </ul>
-  <div class="sidebar-theme-toggle" id="sidebar-theme-toggle" style="margin-top:20px;text-align:right;padding-right:10px;cursor:pointer;" title="切换暗色模式">
+  <button type="button" class="sidebar-theme-toggle" id="sidebar-theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -162,7 +194,7 @@
     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
-  </div>
+  </button>
   <div class="my_foot">
     
     <a target="_blank" rel="noopener" href="https://github.com/DooocX">
@@ -178,14 +210,15 @@
     </a>
     
   </div>
-</div>
+</nav>
 <div class="shelter" id="shelter"></div>
 
 
-<div class="post">
-    <div class="post-header-background post-header-img"
-    style="background: url('https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E9%AD%94%E6%B3%95%E8%A7%89%E9%86%92.jpg')" 
->
+<main>
+<article class="post" data-reading-version="248e40e804a32430">
+  
+<div class="post-header-background post-header-img">
+    <img class="cover-image" src="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images/test/%E9%AD%94%E6%B3%95%E8%A7%89%E9%86%92.jpg" alt="" decoding="async">
     <div class="post-header-background-content">
         <ul class="post-header-tag">
             
@@ -213,18 +246,27 @@
                 <span class="post-header-info-author-text"> <a target="_blank" rel="noopener" href="https://space.bilibili.com/5292339?spm_id_from=333.1391.0.0">DocX</a></span>
                 <div class="post-header-info-author-categories">
                     
-                         <a href="../../categories/音效设计/" target="_blank" >音效设计</a>
+                         <a href="/categories/%E9%9F%B3%E6%95%88%E8%AE%BE%E8%AE%A1/" target="_blank" >音效设计</a>
                     
                 </div>
-                <p>2025-03-06 17:53:36</p>
+                <p><time datetime="2025-03-06T17:53:36+08:00">2025-03-06 17:53:36</time></p>
             </div>
             
-            <p class="post-wordcount">约 500 字 · 预计 2 分钟</p>
+            <p class="post-wordcount">
+              约 500 字 · 预计 2 分钟
+              
+            </p>
+            <button class="post-resume" type="button" hidden>
+              <span class="post-resume-context"></span>
+              <span class="post-resume-action">继续阅读</span>
+            </button>
         </div>
     </div>
 </div>
-    
+
+  
 <div class="post-content" id="content">
+  
   
   <div id="article" class="post-content-info">
     <p>手游领域打造3A音频效果<br>【高投入、高质量、高回报】<br>【网易团队-阴阳师到哈利波特】</p>
@@ -236,6 +278,33 @@
 <p>其他收获：<br>音频能力的拓展【立足于玩法，拓展至IP】<br>游戏音频并不是独立存在的<br>用户导向才是手游音频质量的回响<br>游戏应该是一种第九艺术，它应该存在内核所想传达的意义，它应该使人投入情感，它应该使人有所体悟。</p>
 
   </div>
+  <div class="post-share">
+    <button type="button" class="post-share-link" data-url="https://docxaudioblog.top/2025/03/06/%E3%80%90%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93%E3%80%91%E6%89%8B%E6%B8%B8%E9%A2%86%E5%9F%9F%E6%89%93%E9%80%A03A%E9%9F%B3%E9%A2%91%E6%95%88%E6%9E%9C/">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+      </svg>
+      复制文章链接
+    </button>
+  </div>
+  
+
+  <nav class="post-paging post-reading-width" aria-label="相邻文章">
+    
+      <a class="post-paging-prev" href="/2025/06/05/%E3%80%90Wwise%E3%80%91%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+        <span>上一篇</span>
+        <strong>【Wwise】版本控制与工作流</strong>
+      </a>
+    
+    
+      <a class="post-paging-next" href="/2025/01/24/%E3%80%90Wwise%E3%80%91101/">
+        <span>下一篇</span>
+        <strong>【Wwise】101笔记</strong>
+      </a>
+    
+  </nav>
+
+
+  
   
 
 
@@ -263,27 +332,10 @@
 
 </div>
 
-    <div class="post-paging">
-    
-    <a href="/2025/06/05/%E3%80%90Wwise%E3%80%91%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%B7%A5%E4%BD%9C%E6%B5%81/">
-        <div class="post-paging-last">
-            <span>上一篇</span>
-            <p>【Wwise】版本控制与工作流</p>
-        </div>
-    </a>
-    
+</article>
+</main>
 
-    
-    <a href="/2025/01/24/%E3%80%90Wwise%E3%80%91101/">
-        <div class="post-paging-next">
-            <span>下一篇</span>
-            <p>【Wwise】101笔记</p>
-        </div>
-    </a>
-    
-</div>
-</div>
-    <div class="footer">
+    <footer class="footer">
   <div class="Copyright">
     &copy;2026 By DocX.
     主题：<a class="footer-theme-link" target="_blank" rel="noopener" href="https://github.com/79e/hexo-theme-quiet">Quiet</a>
@@ -306,7 +358,7 @@
     </a>
     
   </div>
-</div>
+</footer>
 <div class="goTop" id="js-go_top">
   <span>
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -329,5 +381,26 @@
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
+    <dialog id="site-search" class="site-search" aria-label="全站搜索" data-index="/search.json">
+  <div class="search-box">
+    <div class="search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7.5"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+      <input id="site-search-input" type="text" inputmode="search" enterkeyhint="search" placeholder="搜索文章、作品或工具" aria-label="搜索文章、作品或工具" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" autocomplete="off" spellcheck="false" maxlength="120" autofocus>
+      <button type="button" class="search-close" aria-label="关闭搜索">
+        <span>Esc</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="search-message" role="status"></div>
+    <button class="search-retry" type="button" hidden>重新加载</button>
+    <div id="search-results" role="listbox" aria-label="搜索结果" hidden></div>
+  </div>
+</dialog>
+
   </body>
 </html>

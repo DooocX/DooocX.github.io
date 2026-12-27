@@ -54,13 +54,20 @@
   font-size: 15px;
   font-weight: 500;
 }
-@media screen and (max-width: 600px) {
-  .tags-content-data {
-    padding: 40px 20px;
-  }
-}
 @media screen and (max-width: 800px) {
   .tags-content-data {
-    padding: 40px 50px;
+    padding: 40px 40px;
+  }
+  .tags-content-data a {
+    max-width: 100%;
+    margin-right: 8px;
+  }
+  .tags-content-data a > span {
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (max-width: 800px) and screen and (max-width: 600px) {
+  .tags-content-data {
+    padding: 24px 16px;
   }
 }

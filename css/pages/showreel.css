@@ -161,6 +161,8 @@
   grid-template-columns: repeat(3, 1fr);
 }
 .showreel-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #ffffff;
   border-radius: 10px;
   overflow: hidden;
@@ -301,36 +303,66 @@
 }
 @media screen and (max-width: 800px) {
   .showreel-content {
-    padding: 40px 16px;
+    padding: 24px 16px;
   }
   .showreel-list {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   .showreel-toolbar {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
     transform: none;
-    justify-content: flex-start;
+    justify-content: center;
+    height: auto;
+    flex-wrap: wrap;
     margin-bottom: 16px;
   }
+  .showreel-search {
+    display: contents;
+  }
   .showreel-search-panel {
-    width: calc(100vw - 16px * 2);
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    padding: 8px;
+  }
+  .showreel-search-meta:empty {
+    display: none;
+  }
+  .showreel-search-empty {
+    padding-top: 8px;
+  }
+  .showreel-content:has(.showreel-search-empty:not([hidden])) .showreel-search-meta {
+    display: none;
+  }
+  .showreel-card-meta {
+    flex-wrap: wrap;
+  }
+  .showreel-card-tools {
+    min-width: 0;
+  }
+  .showreel-card-tools li {
+    padding-inline: 4px;
   }
   .showreel-card-link {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
   }
   .showreel-card-cover {
+    border-radius: 6px;
     flex: 0 0 40%;
-    padding-top: 22.5%;
-    align-self: stretch;
+    padding-top: 0;
+    aspect-ratio: 16 / 9;
+    align-self: center;
   }
   .showreel-card-info {
     flex: 1;
-    padding: 8px 16px;
+    padding: 0;
+    gap: 4px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -341,7 +373,25 @@
     margin-bottom: 4px;
   }
   .showreel-card-desc {
+    margin-bottom: 4px;
+  }
+  .showreel-card-duration {
+    right: 4px;
+    bottom: 4px;
+    padding-inline: 4px;
+  }
+  .showreel-card-source {
+    right: 4px;
+    top: 4px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .showreel-card-desc,
+  .showreel-card-source {
     display: none;
+  }
+  .showreel-card-cover {
+    flex-basis: 38%;
   }
 }
 [data-theme="dark"] .showreel-content {

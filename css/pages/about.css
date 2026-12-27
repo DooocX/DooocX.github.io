@@ -49,7 +49,7 @@
 .about-hero {
   width: 100%;
   background: linear-gradient(to top, #f1f5fb, #f9fcff);
-  padding: 160px 40px 80px;
+  padding: calc(var(--header-height) + 60px) 40px 80px;
   box-sizing: border-box;
 }
 .about-hero__inner {
@@ -302,11 +302,16 @@
   flex-shrink: 0;
   width: 42%;
   min-height: 160px;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
   background-color: #F8F9FB;
   transition: all 0.5s ease-in-out;
+}
+.about .work-strip__cover .cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 .about .work-strip__cover-placeholder {
   position: absolute;
@@ -527,6 +532,7 @@
   bottom: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -537,8 +543,7 @@
   visibility: hidden;
   pointer-events: none;
   overflow: hidden;
-  will-change: opacity, visibility;
-  transition: opacity 0.28s ease-in-out;
+  transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
 }
 .work-modal.is-open {
   opacity: 1;
@@ -549,24 +554,16 @@
   transform: translateY(0) scale(1);
   opacity: 1;
 }
-.work-modal.is-open .work-modal__backdrop {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  background: rgba(10, 10, 10, 0.55);
-}
 .work-modal__backdrop {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(10, 10, 10, 0);
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   cursor: pointer;
-  will-change: backdrop-filter, background-color;
-  transition: backdrop-filter 0.28s ease-in-out;
-  transition-property: backdrop-filter, -webkit-backdrop-filter, background-color;
 }
 .work-modal__panel {
   position: relative;
@@ -768,7 +765,7 @@
 }
 @media screen and (max-width: 1000px) {
   .about-hero {
-    padding: 140px 40px 60px;
+    padding: calc(var(--header-height) + 40px) 40px 60px;
   }
   .about-hero__name {
     font-size: 36px;
@@ -790,7 +787,7 @@
 }
 @media screen and (max-width: 800px) {
   .about-hero {
-    padding: 120px 24px 48px;
+    padding: calc(var(--header-height) + 40px) 24px 48px;
   }
   .about-hero__inner {
     flex-direction: column;
@@ -809,6 +806,13 @@
   }
   .about-hero__email {
     align-self: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+  }
+  .about-hero__meta {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .about-section {
     margin-left: 16px;
@@ -842,11 +846,22 @@
   .about .timeline__item {
     padding-left: 32px;
   }
+  .about .timeline__head {
+    gap: 4px 8px;
+  }
+  .about .timeline__card,
+  .about .work-strip__body {
+    overflow-wrap: anywhere;
+  }
+  .about .works-list {
+    gap: 16px;
+  }
+  .about .skill-card__name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .about .skill-cards {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  }
-  .work-modal__body {
-    padding: 16px 24px 24px;
   }
   .work-modal__cover {
     height: 180px;
@@ -857,7 +872,14 @@
     padding-bottom: 40px;
   }
   .about-hero {
-    padding: 100px 16px 40px;
+    padding: calc(var(--header-height) + 16px) 16px 24px;
+  }
+  .about-hero__inner {
+    gap: 16px;
+  }
+  .about-hero__avatar {
+    width: 88px;
+    height: 88px;
   }
   .about-hero__name {
     font-size: 28px;
@@ -889,7 +911,9 @@
     padding: 16px;
   }
   .about .work-strip__cover {
-    height: 150px;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    max-height: 152px;
   }
   .about .work-strip__body {
     padding: 8px 16px 16px;
@@ -898,7 +922,7 @@
     font-size: 18px;
   }
   .about .skill-cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .about .skill-card {
@@ -909,20 +933,34 @@
     width: 32px;
     height: 32px;
   }
-  .work-modal {
-    padding: 8px;
-  }
-  .work-modal__panel {
-    max-height: calc(100vh - 32px);
-  }
-  .work-modal__body {
-    padding: 16px;
-  }
   .work-modal__title {
     font-size: 24px;
   }
   .work-modal__cover {
     height: 150px;
+  }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .work-modal {
+    padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 8px);
+  }
+  .work-modal__panel {
+    max-height: 100%;
+    overflow-wrap: anywhere;
+  }
+  .work-modal__close {
+    position: sticky;
+    top: 8px;
+    width: 44px;
+    height: 44px;
+    margin: 0 8px -44px auto;
+  }
+  .work-modal__body {
+    padding: 16px 60px 24px 16px;
+  }
+  .work-modal__link {
+    box-sizing: border-box;
+    min-height: 44px;
   }
 }
 [data-theme="dark"] .about {
@@ -974,37 +1012,56 @@
 [data-theme="dark"] .about-section__subtitle {
   color: #8a9bb0;
 }
-[data-theme="dark"] .timeline::before {
-  background: rgba(255, 255, 255, 0.1);
-}
 [data-theme="dark"] .timeline__dot {
-  background: #409EFF;
+  background: #162030;
+  border-color: #409EFF;
   box-shadow: 0 0 0 4px rgba(64, 158, 255, 0.18);
 }
 [data-theme="dark"] .timeline__card {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.06);
-}
-[data-theme="dark"] .timeline__card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-[data-theme="dark"] .timeline__meta {
-  color: #8a9bb0;
-}
-[data-theme="dark"] .timeline__role {
-  color: #ffffff;
-}
-[data-theme="dark"] .timeline__org {
-  color: #7ab7ff;
-}
-[data-theme="dark"] .timeline__desc {
+  background: rgba(255, 255, 255, 0.04);
   color: #c8d0dc;
 }
-[data-theme="dark"] .timeline__tag {
-  background: rgba(64, 158, 255, 0.12);
+[data-theme="dark"] .timeline__card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .timeline__period {
   color: #7ab7ff;
-  border-color: rgba(64, 158, 255, 0.25);
+}
+[data-theme="dark"] .timeline__location {
+  color: #8a9bb0;
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"] .timeline__company {
+  color: #ffffff;
+}
+[data-theme="dark"] .timeline__role {
+  color: #8a9bb0;
+}
+[data-theme="dark"] .timeline__highlights li {
+  color: #c8d0dc;
+}
+[data-theme="dark"] .timeline__highlights li::before {
+  color: #409EFF;
+}
+[data-theme="dark"] .tag-pill {
+  color: #8a9bb0;
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"] .tag-pill:hover {
+  color: #ffffff;
+  background: #409EFF;
+}
+[data-theme="dark"] .tag-pill--soft {
+  color: #7ab7ff;
+  background: rgba(64, 158, 255, 0.12);
+}
+[data-theme="dark"] .tag-pill--soft:hover {
+  color: #ffffff;
+  background: #409EFF;
+}
+[data-theme="dark"] .about-content {
+  background: #162030;
 }
 [data-theme="dark"] .about-works .work-strip {
   background: #1a2a3a;

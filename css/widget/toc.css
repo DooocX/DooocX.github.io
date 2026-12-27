@@ -1,5 +1,4 @@
 .toc-sidebar {
-  display: none;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -17,9 +16,9 @@
 }
 .toc-sidebar-inner {
   position: sticky;
-  top: 120px;
+  top: calc(var(--header-height) + 16px);
   width: 100%;
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - var(--header-height) - 40px);
   background: #ffffff;
   border-radius: 10px;
   box-shadow: 0 20px 40px 0 rgba(50, 50, 50, 0.08);
@@ -28,7 +27,7 @@
   transition: max-height 0.3s ease, background 0.2s ease;
 }
 .toc-sidebar-content {
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - var(--header-height) - 40px);
   overflow-y: auto;
   padding: 18px 16px;
   box-sizing: border-box;
@@ -154,9 +153,68 @@
   background: rgba(0, 106, 255, 0.06);
   font-weight: 500;
 }
-@media screen and (min-width: 1500px) {
-  .toc-sidebar {
-    display: block;
+:root {
+  --toc-min-width: 1712px;
+}
+.toc-inline-label {
+  display: none;
+}
+@media screen and (max-width: 1711px) {
+  .toc-sidebar,
+  .toc-sidebar.collapsed {
+    position: static;
+    width: auto;
+    margin: 16px 16px 0;
+  }
+  .toc-sidebar .toc-sidebar-inner,
+  .toc-sidebar.collapsed .toc-sidebar-inner {
+    position: static;
+    height: auto;
+    max-height: none;
+    box-shadow: none;
+    border: 1px solid rgba(153, 169, 191, 0.1);
+  }
+  .toc-sidebar .toc-toggle-btn,
+  .toc-sidebar.collapsed .toc-toggle-btn {
+    position: static;
+    width: 100%;
+    height: 44px;
+    gap: 8px;
+    transform: none;
+    font-size: 14px;
+  }
+  .toc-sidebar .toc-toggle-btn .toc-icon-expand,
+  .toc-sidebar.collapsed .toc-toggle-btn .toc-icon-expand,
+  .toc-sidebar .toc-toggle-btn .toc-icon-collapse,
+  .toc-sidebar.collapsed .toc-toggle-btn .toc-icon-collapse {
+    transform: rotate(90deg);
+  }
+  .toc-sidebar .toc-inline-label,
+  .toc-sidebar.collapsed .toc-inline-label {
+    display: inline;
+  }
+  .toc-sidebar .toc-sidebar-title,
+  .toc-sidebar.collapsed .toc-sidebar-title,
+  .toc-sidebar .toc-sidebar-collapsed-label,
+  .toc-sidebar.collapsed .toc-sidebar-collapsed-label {
+    display: none;
+  }
+  .toc-sidebar .toc-sidebar-content,
+  .toc-sidebar.collapsed .toc-sidebar-content {
+    max-height: 45vh;
+    padding: 0 16px 16px;
+  }
+  .toc-sidebar .toc-link,
+  .toc-sidebar.collapsed .toc-link {
+    padding-block: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .toc-sidebar + .post-content-info {
+    margin-top: 16px;
+  }
+  .toc-sidebar .toc-sidebar-inner {
+    background: #F8F9FB;
   }
 }
 .post #post-toc {

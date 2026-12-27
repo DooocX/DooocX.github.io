@@ -32,6 +32,9 @@
   -webkit-transition: top 0.5s;
   -o-transition: top 0.5s;
 }
+.home .main .post-card-display:not(:has(.cover-image)) {
+  min-height: auto;
+}
 .home .main .post-card-display:hover {
   cursor: pointer;
   top: -15px;
@@ -96,6 +99,9 @@
   padding: 0 calc((100% - 1160px)/2);
   margin-bottom: 50px;
 }
+.home .main .post-block-content-info:first-child {
+  padding: 0;
+}
 .home .main .post-block-content {
   margin: 20px 0;
   text-decoration: none;
@@ -124,6 +130,8 @@
 }
 .home .main .post-block-content-info {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0 40px;
   display: flex;
   flex-direction: column;
@@ -177,7 +185,7 @@
 }
 @media screen and (max-width: 1300px) {
   .home .main .post-block-content {
-    margin: 20px 100px;
+    margin: 16px 40px;
   }
   .home .main .post-block-content img {
     width: 380px;
@@ -198,7 +206,7 @@
 }
 @media screen and (max-width: 1000px) {
   .home .main .post-block-content {
-    margin: 20px 100px;
+    margin: 16px 40px;
     flex-direction: column;
     align-items: center;
   }
@@ -211,7 +219,7 @@
   }
   .home .main .post-block-content-info {
     width: 100%;
-    padding-top: 30px;
+    padding: 24px 0 0;
   }
   .home .main .post-block-content-info-excerpt {
     margin: 10px 0;
@@ -226,21 +234,38 @@
 }
 @media screen and (max-width: 800px) {
   .home .main .post-block-content {
-    margin: 20px 50px;
-    padding: 30px;
+    margin: 16px 24px;
+    padding: 24px;
+  }
+  .home .main .post-block-content img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .home .main .post-block-content-info {
+    padding: 16px 0 0;
+  }
+  .home .main .post-block-content-info h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .home .main .post-block-content-info-exhibition-tags {
+    flex-wrap: wrap;
+    gap: 4px;
   }
 }
 @media screen and (max-width: 600px) {
   .home .main .post-block-content {
-    margin: 20px;
-    padding: 20px;
+    margin: 16px 8px;
+    padding: 16px;
   }
-  .home .main .post-block-content img {
-    height: 260px;
+  .home .main .post-block-content-info-excerpt {
+    font-size: 14px;
+    line-height: 1.7;
+    letter-spacing: normal;
   }
-  .home .main .post-block-content-info {
-    width: 100%;
-    padding-top: 20px;
+  .home .main .post-block-content:hover {
+    top: 0;
   }
 }
 .home .main .meat-type {

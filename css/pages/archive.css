@@ -159,11 +159,20 @@
 }
 @media screen and (max-width: 600px) {
   .archive-toolbar {
-    width: calc(100% - 16px * 2);
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 24px 16px 0;
     flex-wrap: wrap;
+    height: auto;
+  }
+  .archive-toolbar + .archive-content-data .grouping {
+    padding-top: 8px;
   }
   .archive-search-panel {
-    width: calc(100vw - 16px * 2);
+    top: calc(100% + 4px);
+    width: calc(100vw - var(--safe-left) - var(--safe-right) - 16px * 2);
     right: auto;
     left: 50%;
     transform: translateX(-50%);

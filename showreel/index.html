@@ -2,41 +2,56 @@
 <html lang="zh-CN">
   <head>
     
-<title>SHOWREEL - Audio-Blog</title>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>SHOWREEL · 游戏音频作品集</title>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="canonical" href="https://docxaudioblog.top/showreel/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link rel="shortcut icon" type="image/x-icon" href="/image/favicon.ico">
 <meta name="keywords" content="Wwise,Game Audio,Unity,游戏音频,技术音频">
-<meta name="description" content="此网站为DocX个人博客与音频作品集记录">
+<meta name="description" content="观看 DocX 的游戏音频作品，了解每部作品的声音设计思路、制作过程和使用的工具。">
 
-<meta property="og:title" content="SHOWREEL">
-<meta property="og:description" content="此网站为DocX个人博客与音频作品集记录">
+<meta property="og:title" content="SHOWREEL · 游戏音频作品集">
+<meta property="og:description" content="观看 DocX 的游戏音频作品，了解每部作品的声音设计思路、制作过程和使用的工具。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://DooocX.github.io/showreel/index.html">
-<meta property="og:site_name" content="DocX的游戏音频博客">
+<meta property="og:url" content="https://docxaudioblog.top/showreel/">
+<meta property="og:site_name" content="DocX 游戏音频博客">
+<meta property="og:locale" content="zh_CN">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SHOWREEL">
-<meta name="twitter:description" content="此网站为DocX个人博客与音频作品集记录">
+<meta name="twitter:title" content="SHOWREEL · 游戏音频作品集">
+<meta name="twitter:description" content="观看 DocX 的游戏音频作品，了解每部作品的声音设计思路、制作过程和使用的工具。">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://docxaudioblog.top/"},{"@type":"ListItem","position":2,"name":"SHOWREEL · 游戏音频作品集","item":"https://docxaudioblog.top/showreel/"}]}]}</script>
+
+
+
 
 
 <link rel="stylesheet" href="/css/index.css">
 
 
 <script defer src="/js/index.js"></script>
+<script defer src="/js/search.js"></script>
+
+
 
 
   <meta name="generator" content="Hexo 7.3.0"></head>
   <body>
-    <div class="header">
+    <header class="header">
   <div class="header-top" id="header-top">
     <div class="h-left">
       <a href="/">
-        <img src="/image/logo.png" alt="DocX在做什么">
+        <img src="/image/logo.png" alt="DocX 游戏音频博客 · 首页">
       </a>
     </div>
-    <div class="h-right">
+    <nav class="h-right" aria-label="主导航">
       <ul>
         
           
@@ -81,6 +96,14 @@
             </li>
           
         
+        <li class="site-search-slot">
+          <button type="button" id="site-search-open" aria-label="全站搜索" title="全站搜索 (Ctrl / ⌘ + K)" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
+        </li>
         <li class="theme-toggle-btn" id="theme-toggle" title="切换暗色模式">
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -98,18 +121,19 @@
           </svg>
         </li>
       </ul>
-    </div>
-    <div class="h-right-close">
+    </nav>
+    <button class="h-right-close" type="button" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
         <path fill="none" d="M0 0h24v24H0z" />
         <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" fill="rgba(68,68,68,1)" />
       </svg>
-    </div>
+    </button>
   </div>
-</div>
-<div class="sidebar" id="sidebar">
+</header>
+<nav class="sidebar" id="sidebar" aria-label="主导航" inert>
   <div class="topo">
-    <h2>DocX</h2>
+    
+    <strong class="sidebar-author">DocX</strong>
   </div>
   <ul>
     
@@ -138,7 +162,7 @@
     </li>
     
   </ul>
-  <div class="sidebar-theme-toggle" id="sidebar-theme-toggle" style="margin-top:20px;text-align:right;padding-right:10px;cursor:pointer;" title="切换暗色模式">
+  <button type="button" class="sidebar-theme-toggle" id="sidebar-theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -153,7 +177,7 @@
     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
-  </div>
+  </button>
   <div class="my_foot">
     
     <a target="_blank" rel="noopener" href="https://github.com/DooocX">
@@ -169,21 +193,22 @@
     </a>
     
   </div>
-</div>
+</nav>
 <div class="shelter" id="shelter"></div>
 
 
 
-<div class="showreel">
+<main class="showreel">
   <div class="header-body-background">
     <div class="header-body-background-content">
         <span>
-            <img src="/image/logo.png" alt="Quiet">
+            <img src="/image/logo.png" alt="">
         </span>
 
-        <h2>音效设计作品集 · Sound Design Showreel</h2>
+        <h1 aria-label="SHOWREEL · 游戏音频作品集">音效设计作品集 · Sound Design Showreel</h1>
     </div>
 </div>
+
 
   <div class="showreel-content" id="content">
     
@@ -212,19 +237,21 @@
         
           <li class="showreel-card" data-date="1777260000000">
             <a class="showreel-card-link" href="/showreel/welcome/">
-              <div class="showreel-card-cover">
-                <img src="https://i1.hdslb.com/bfs/archive/5242750857121e05146d5d5b13a47a2a6dd36e98.jpg" alt="博客必看" loading="lazy" referrerpolicy="no-referrer">
-                
-                  <span class="showreel-card-duration">03:25</span>
-                
-                
-                  <span class="showreel-card-source" title="来自 Bilibili">
-                    <img src="/image/icon-bilibili.svg" alt="bilibili">
-                  </span>
-                
-              </div>
+              
+                <div class="showreel-card-cover">
+                  <img src="https://i1.hdslb.com/bfs/archive/5242750857121e05146d5d5b13a47a2a6dd36e98.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  
+                    <span class="showreel-card-duration">03:25</span>
+                  
+                  
+                    <span class="showreel-card-source" title="来自 Bilibili">
+                      <img src="/image/icon-bilibili.svg" alt="bilibili">
+                    </span>
+                  
+                </div>
+              
               <div class="showreel-card-info">
-                <h3 class="showreel-card-title">博客必看</h3>
+                <h2 class="showreel-card-title">博客必看</h2>
                 
                   <p class="showreel-card-desc">写给每一位来访者 —— 介绍本博客与 SHOWREEL 模块。</p>
                 
@@ -240,7 +267,8 @@
                       
                     </ul>
                   
-                  <time class="showreel-card-date">
+                  <time class="showreel-card-date" datetime="2026-04-27">
+                    
                     2026-04-27
                   </time>
                 </div>
@@ -249,14 +277,14 @@
           </li>
         
       </ul>
-      <div class="showreel-search-empty" id="showreel-search-empty" hidden>
+      <div class="showreel-search-empty" id="showreel-search-empty" role="status" hidden>
         <p>未找到匹配作品</p>
       </div>
     
   </div>
-</div>
+</main>
 
-    <div class="footer">
+    <footer class="footer">
   <div class="Copyright">
     &copy;2026 By DocX.
     主题：<a class="footer-theme-link" target="_blank" rel="noopener" href="https://github.com/79e/hexo-theme-quiet">Quiet</a>
@@ -279,7 +307,7 @@
     </a>
     
   </div>
-</div>
+</footer>
 <div class="goTop" id="js-go_top">
   <span>
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -302,5 +330,26 @@
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
+    <dialog id="site-search" class="site-search" aria-label="全站搜索" data-index="/search.json">
+  <div class="search-box">
+    <div class="search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7.5"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+      <input id="site-search-input" type="text" inputmode="search" enterkeyhint="search" placeholder="搜索文章、作品或工具" aria-label="搜索文章、作品或工具" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" autocomplete="off" spellcheck="false" maxlength="120" autofocus>
+      <button type="button" class="search-close" aria-label="关闭搜索">
+        <span>Esc</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="search-message" role="status"></div>
+    <button class="search-retry" type="button" hidden>重新加载</button>
+    <div id="search-results" role="listbox" aria-label="搜索结果" hidden></div>
+  </div>
+</dialog>
+
   </body>
 </html>

@@ -42,7 +42,7 @@ body,
 [data-theme="dark"] .header-body-background {
   background: linear-gradient(to top, #0f1923, #0a1018) !important;
 }
-[data-theme="dark"] .header-body-background-content h2 {
+[data-theme="dark"] .header-body-background-content h1 {
   color: #8a9bb0;
 }
 [data-theme="dark"] .header-body-background-content span {
@@ -132,6 +132,9 @@ body,
   border-color: #409EFF;
   color: #409EFF;
 }
+[data-theme="dark"] .post-header-background-content .post-wordcount {
+  color: inherit;
+}
 [data-theme="dark"] .post-content,
 [data-theme="dark"] .about-content,
 [data-theme="dark"] .tags-content,
@@ -141,15 +144,29 @@ body,
 [data-theme="dark"] .tag-content {
   background: #162030;
 }
-[data-theme="dark"] .post-paging {
-  background: rgba(22, 32, 48, 0.8);
+[data-theme="dark"] .post-share {
+  border-color: rgba(255, 255, 255, 0.12);
 }
-[data-theme="dark"] .post-paging a {
-  color: #e0e0e0;
+[data-theme="dark"] .post-share-link {
+  background: rgba(64, 158, 255, 0.1);
+  color: #8dc5ff;
 }
-[data-theme="dark"] .post-paging a .post-paging-last:hover,
-[data-theme="dark"] .post-paging a .post-paging-next:hover {
-  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+[data-theme="dark"] .post-share-link:hover {
+  background: rgba(64, 158, 255, 0.18);
+}
+[data-theme="dark"] .post #article .post-caption {
+  color: #8a9bb0;
+}
+[data-theme="dark"] .post #article blockquote {
+  border-color: #409eff;
+  background: rgba(64, 158, 255, 0.08);
+}
+[data-theme="dark"] .post #article blockquote p {
+  color: #c8d0dc;
+}
+[data-theme="dark"] .post #article :not(pre) > code {
+  color: #c8d0dc;
+  background: rgba(255, 255, 255, 0.08);
 }
 [data-theme="dark"] #article h1,
 [data-theme="dark"] #article h2,
@@ -248,7 +265,7 @@ body,
 [data-theme="dark"] .links-content-data-item a {
   color: #c8d0dc;
 }
-[data-theme="dark"] .links-content-data-item .card .user-link-info h1 {
+[data-theme="dark"] .links-content-data-item .card .user-link-info h2 {
   color: #e0e0e0;
 }
 [data-theme="dark"] .links-content-data-item .card .user-link-info span {

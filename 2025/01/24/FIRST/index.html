@@ -2,50 +2,83 @@
 <html lang="zh-CN">
   <head>
     
-<title>MarkDown语法示例 - Audio-Blog</title>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Markdown 常用语法与 Hexo 写作示例</title>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="canonical" href="https://docxaudioblog.top/2025/01/24/FIRST/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link rel="shortcut icon" type="image/x-icon" href="/image/favicon.ico">
 <meta name="keywords" content="Markdown">
-<meta name="description" content="整理了常见的MarkDown语法">
+<meta name="description" content="通过标题、列表、代码块和图片示例了解 Markdown 排版，并查看 Hexo 新建文章、本地预览和生成静态页面的常用命令。">
 
-<meta property="og:title" content="MarkDown语法示例">
-<meta property="og:description" content="整理了常见的MarkDown语法">
+<meta property="og:title" content="Markdown 常用语法与 Hexo 写作示例">
+<meta property="og:description" content="通过标题、列表、代码块和图片示例了解 Markdown 排版，并查看 Hexo 新建文章、本地预览和生成静态页面的常用命令。">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://DooocX.github.io/2025/01/24/FIRST/">
-<meta property="og:site_name" content="DocX的游戏音频博客">
+<meta property="og:url" content="https://docxaudioblog.top/2025/01/24/FIRST/">
+<meta property="og:site_name" content="DocX 游戏音频博客">
+<meta property="og:locale" content="zh_CN">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MarkDown语法示例">
-<meta name="twitter:description" content="整理了常见的MarkDown语法">
+<meta property="article:published_time" content="2025-01-24T11:23:36+08:00">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markdown 常用语法与 Hexo 写作示例">
+<meta name="twitter:description" content="通过标题、列表、代码块和图片示例了解 Markdown 排版，并查看 Hexo 新建文章、本地预览和生成静态页面的常用命令。">
+
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg">
+<meta property="og:image:alt" content="Markdown 常用语法与 Hexo 写作示例">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg">
+<meta name="twitter:image:alt" content="Markdown 常用语法与 Hexo 写作示例">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Markdown 常用语法与 Hexo 写作示例","url":"https://docxaudioblog.top/2025/01/24/FIRST/","mainEntityOfPage":"https://docxaudioblog.top/2025/01/24/FIRST/","description":"通过标题、列表、代码块和图片示例了解 Markdown 排版，并查看 Hexo 新建文章、本地预览和生成静态页面的常用命令。","image":"https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg","author":{"@type":"Person","name":"DocX","url":"https://docxaudioblog.top/about/"},"datePublished":"2025-01-24T11:23:36+08:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://docxaudioblog.top/"},{"@type":"ListItem","position":2,"name":"Markdown","item":"https://docxaudioblog.top/categories/Markdown/"},{"@type":"ListItem","position":3,"name":"Markdown 常用语法与 Hexo 写作示例","item":"https://docxaudioblog.top/2025/01/24/FIRST/"}]}]}</script>
+
+
+
+
+<link rel="stylesheet" href="/css/plugin/fancybox.css">
+
+
+<link rel="stylesheet" href="/css/widget/gallery.css">
+
+
+
+
+<link rel="stylesheet" href="/css/plugin/giscus.css">
+
 
 
 <link rel="stylesheet" href="/css/index.css">
 
 
 <script defer src="/js/index.js"></script>
+<script defer src="/js/search.js"></script>
+
+
+<script defer src="/js/reading.js"></script>
 
 
 <script defer src="/js/fancybox.umd.js"></script>
-<script defer src="/js/hljs.min.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof hljs !== 'undefined') { hljs.highlightAll(); }
-  });
-</script>
+<script defer src="/js/gallery.js"></script>
+
 
 
   <meta name="generator" content="Hexo 7.3.0"></head>
   <body>
-    <div class="header">
+    
+
+<header class="header">
   <div class="header-top" id="header-top">
     <div class="h-left">
       <a href="/">
-        <img src="/image/logo.png" alt="DocX在做什么">
+        <img src="/image/logo.png" alt="DocX 游戏音频博客 · 首页">
       </a>
     </div>
-    <div class="h-right">
+    <nav class="h-right" aria-label="主导航">
       <ul>
         
           
@@ -90,6 +123,14 @@
             </li>
           
         
+        <li class="site-search-slot">
+          <button type="button" id="site-search-open" aria-label="全站搜索" title="全站搜索 (Ctrl / ⌘ + K)" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
+        </li>
         <li class="theme-toggle-btn" id="theme-toggle" title="切换暗色模式">
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -107,18 +148,19 @@
           </svg>
         </li>
       </ul>
-    </div>
-    <div class="h-right-close">
+    </nav>
+    <button class="h-right-close" type="button" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
         <path fill="none" d="M0 0h24v24H0z" />
         <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" fill="rgba(68,68,68,1)" />
       </svg>
-    </div>
+    </button>
   </div>
-</div>
-<div class="sidebar" id="sidebar">
+</header>
+<nav class="sidebar" id="sidebar" aria-label="主导航" inert>
   <div class="topo">
-    <h2>DocX</h2>
+    
+    <strong class="sidebar-author">DocX</strong>
   </div>
   <ul>
     
@@ -147,7 +189,7 @@
     </li>
     
   </ul>
-  <div class="sidebar-theme-toggle" id="sidebar-theme-toggle" style="margin-top:20px;text-align:right;padding-right:10px;cursor:pointer;" title="切换暗色模式">
+  <button type="button" class="sidebar-theme-toggle" id="sidebar-theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -162,7 +204,7 @@
     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
-  </div>
+  </button>
   <div class="my_foot">
     
     <a target="_blank" rel="noopener" href="https://github.com/DooocX">
@@ -178,14 +220,15 @@
     </a>
     
   </div>
-</div>
+</nav>
 <div class="shelter" id="shelter"></div>
 
 
-<div class="post">
-    <div class="post-header-background post-header-img"
-    style="background: url('https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg')" 
->
+<main>
+<article class="post" data-reading-version="d34e6ed100b5d586">
+  
+<div class="post-header-background post-header-img">
+    <img class="cover-image" src="https://cdn.jsdelivr.net/gh/DooocX/DocX_Images@main/DeathStranding.jpg" alt="" decoding="async">
     <div class="post-header-background-content">
         <ul class="post-header-tag">
             
@@ -211,22 +254,32 @@
                 <span class="post-header-info-author-text"> <a target="_blank" rel="noopener" href="https://github.com/DooocX">DocX</a></span>
                 <div class="post-header-info-author-categories">
                     
-                         <a href="../../categories/Markdown/" target="_blank" >Markdown</a>
+                         <a href="/categories/Markdown/" target="_blank" >Markdown</a>
                     
                 </div>
-                <p>2025-01-24 11:23:36</p>
+                <p><time datetime="2025-01-24T11:23:36+08:00">2025-01-24 11:23:36</time></p>
             </div>
             
-            <p class="post-wordcount">约 179 字 · 预计 1 分钟</p>
+            <p class="post-wordcount">
+              约 188 字 · 预计 1 分钟
+              
+            </p>
+            <button class="post-resume" type="button" hidden>
+              <span class="post-resume-context"></span>
+              <span class="post-resume-action">继续阅读</span>
+            </button>
         </div>
     </div>
 </div>
-    
+
+  
 <div class="post-content" id="content">
   
-  <aside class="toc-sidebar toc-no-transition" id="toc-sidebar">
+  
+  <nav class="toc-sidebar toc-no-transition" id="toc-sidebar" aria-label="文章目录">
     <div class="toc-sidebar-inner">
-      <button class="toc-toggle-btn" id="toc-toggle-btn" title="折叠/展开目录" type="button">
+      <button class="toc-toggle-btn" id="toc-toggle-btn" title="折叠/展开目录" type="button" aria-label="文章目录" aria-controls="toc-content">
+        <span class="toc-inline-label">文章目录</span>
         <svg class="toc-icon-collapse" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
@@ -234,31 +287,16 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <div class="toc-sidebar-content">
+      <div class="toc-sidebar-content" id="toc-content">
         <span class="toc-sidebar-title">文章目录</span>
-        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%B8%80"><span class="toc-text">标题一</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%BA%8C"><span class="toc-text">标题二</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%B8%89"><span class="toc-text">标题三</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E5%9B%9B"><span class="toc-text">标题四</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%BA%94"><span class="toc-text">标题五</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Quick-Start"><span class="toc-text">Quick Start</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Create-a-new-post"><span class="toc-text">Create a new post</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Run-server"><span class="toc-text">Run server</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Generate-static-files"><span class="toc-text">Generate static files</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Deploy-to-remote-sites"><span class="toc-text">Deploy to remote sites</span></a></li></ol></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%B8%80"><span class="toc-text">标题一</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%BA%8C"><span class="toc-text">标题二</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%B8%89"><span class="toc-text">标题三</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E5%9B%9B"><span class="toc-text">标题四</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E6%A0%87%E9%A2%98%E4%BA%94"><span class="toc-text">标题五</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Quick-Start"><span class="toc-text">Quick Start</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Create-a-new-post"><span class="toc-text">Create a new post</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Run-server"><span class="toc-text">Run server</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Generate-static-files"><span class="toc-text">Generate static files</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Deploy-to-remote-sites"><span class="toc-text">Deploy to remote sites</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Markdown-%E5%9B%BE%E7%89%87%E8%AF%AD%E6%B3%95%E7%A4%BA%E4%BE%8B"><span class="toc-text">Markdown 图片语法示例</span></a></li></ol></li></ol></li></ol>
       </div>
       <div class="toc-sidebar-collapsed-label">目录</div>
     </div>
-  </aside>
-  <script>
-    // 在浏览器解析阶段立即读取 localStorage 折叠状态，避免 JS 初始化后才加类导致的动画闪现
-    (function () {
-      var el = document.getElementById('toc-sidebar');
-      if (!el) return;
-      if (localStorage.getItem('tocCollapsed') === '1') {
-        el.classList.add('collapsed');
-      }
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          el.classList.remove('toc-no-transition');
-        });
-      });
-    })();
-  </script>
+  </nav>
   
   <div id="article" class="post-content-info">
-    <h1 id="标题一"><a href="#标题一" class="headerlink" title="标题一"></a>标题一</h1><h2 id="标题二"><a href="#标题二" class="headerlink" title="标题二"></a>标题二</h2><h3 id="标题三"><a href="#标题三" class="headerlink" title="标题三"></a>标题三</h3><h4 id="标题四"><a href="#标题四" class="headerlink" title="标题四"></a>标题四</h4><h5 id="标题五"><a href="#标题五" class="headerlink" title="标题五"></a>标题五</h5><p><strong>这是加粗</strong></p>
+    <h2 data-md-heading="1" id="标题一"><a href="#标题一" class="headerlink" title="标题一"></a>标题一</h2><h3 data-md-heading="2" id="标题二"><a href="#标题二" class="headerlink" title="标题二"></a>标题二</h3><h4 data-md-heading="3" id="标题三"><a href="#标题三" class="headerlink" title="标题三"></a>标题三</h4><h5 data-md-heading="4" id="标题四"><a href="#标题四" class="headerlink" title="标题四"></a>标题四</h5><h6 data-md-heading="5" id="标题五"><a href="#标题五" class="headerlink" title="标题五"></a>标题五</h6><p><strong>这是加粗</strong></p>
 <p><em>这是斜体</em></p>
 <p><del>这是横线</del></p>
 <ul>
@@ -273,7 +311,7 @@
 <li>有序列表2</li>
 </ol>
 <p><code>内嵌代码</code></p>
-<figure class="highlight"><table><tr><td class="code"><pre><code class="hljs">代码块<br></code></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">代码块<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>引用<br>1</p>
@@ -290,7 +328,7 @@
 <p>这是一个链接 <a target="_blank" rel="noopener" href="https://www.runoob.com/">菜鸟教程</a><br><a target="_blank" rel="noopener" href="https://www.runoob.com/">https://www.runoob.com</a></p>
 <p><img src="https://static.jyshare.com/images/runoob-logo.png" alt="RUNOOB 图标" loading="lazy"></p>
 <p><img src="https://static.jyshare.com/images/runoob-logo.png" alt="RUNOOB 图标" title="RUNOOB" loading="lazy"></p>
-<img src="https://static.jyshare.com/images/runoob-logo.png" width="50%">  
+<img src="https://static.jyshare.com/images/runoob-logo.png" width="50%" alt="菜鸟教程 RUNOOB 标志">
 
 
 <table>
@@ -311,21 +349,44 @@
 </tbody></table>
 <p>使用 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> 重启电脑</p>
 <p>[^F]: 菜鸟教程 – 学的不仅是技术，更是梦想！！！</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo new <span class="hljs-string">&quot;My New Post&quot;</span><br></code></pre></td></tr></table></figure>
+<h3 data-md-heading="2" id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h3><h4 data-md-heading="3" id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h4><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo new <span class="hljs-string">&quot;My New Post&quot;</span><br></code></pre></td></tr></table></figure>
 
 <p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo server<br></code></pre></td></tr></table></figure>
+<h4 data-md-heading="3" id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h4><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo server<br></code></pre></td></tr></table></figure>
 
 <p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo generate<br></code></pre></td></tr></table></figure>
+<h4 data-md-heading="3" id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h4><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo generate<br></code></pre></td></tr></table></figure>
 
 <p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo deploy<br></code></pre></td></tr></table></figure>
+<h4 data-md-heading="3" id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h4><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">$ hexo deploy<br></code></pre></td></tr></table></figure>
 
 <p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
-<p><img src="/images/logo.png" alt="GitHub Logo" loading="lazy"><br>Format: <img src="/url" alt="Alt Text" loading="lazy"></p>
+<h4 data-md-heading="3" id="Markdown-图片语法示例"><a href="#Markdown-图片语法示例" class="headerlink" title="Markdown 图片语法示例"></a>Markdown 图片语法示例</h4><figure class="highlight markdown"><table><tr><td class="code"><pre><code class="hljs markdown">![<span class="hljs-string">GitHub Logo</span>](<span class="hljs-link">/images/logo.png</span>)<br>![<span class="hljs-string">Alt Text</span>](<span class="hljs-link">url</span>)<br></code></pre></td></tr></table></figure>
+
 
   </div>
+  <div class="post-share">
+    <button type="button" class="post-share-link" data-url="https://docxaudioblog.top/2025/01/24/FIRST/">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+      </svg>
+      复制文章链接
+    </button>
+  </div>
+  
+
+  <nav class="post-paging post-reading-width" aria-label="相邻文章">
+    
+      <a class="post-paging-prev" href="/2025/01/24/%E3%80%90Wwise%E3%80%91101/">
+        <span>上一篇</span>
+        <strong>【Wwise】101笔记</strong>
+      </a>
+    
+    
+  </nav>
+
+
+  
   
 
 
@@ -353,20 +414,10 @@
 
 </div>
 
-    <div class="post-paging">
-    
-    <a href="/2025/01/24/%E3%80%90Wwise%E3%80%91101/">
-        <div class="post-paging-last">
-            <span>上一篇</span>
-            <p>【Wwise】101笔记</p>
-        </div>
-    </a>
-    
+</article>
+</main>
 
-    
-</div>
-</div>
-    <div class="footer">
+    <footer class="footer">
   <div class="Copyright">
     &copy;2026 By DocX.
     主题：<a class="footer-theme-link" target="_blank" rel="noopener" href="https://github.com/79e/hexo-theme-quiet">Quiet</a>
@@ -389,7 +440,7 @@
     </a>
     
   </div>
-</div>
+</footer>
 <div class="goTop" id="js-go_top">
   <span>
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -412,5 +463,26 @@
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
+    <dialog id="site-search" class="site-search" aria-label="全站搜索" data-index="/search.json">
+  <div class="search-box">
+    <div class="search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7.5"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+      <input id="site-search-input" type="text" inputmode="search" enterkeyhint="search" placeholder="搜索文章、作品或工具" aria-label="搜索文章、作品或工具" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" autocomplete="off" spellcheck="false" maxlength="120" autofocus>
+      <button type="button" class="search-close" aria-label="关闭搜索">
+        <span>Esc</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="search-message" role="status"></div>
+    <button class="search-retry" type="button" hidden>重新加载</button>
+    <div id="search-results" role="listbox" aria-label="搜索结果" hidden></div>
+  </div>
+</dialog>
+
   </body>
 </html>

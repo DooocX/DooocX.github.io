@@ -21,6 +21,8 @@
 }
 .grouping a span {
   flex-grow: 1;
+  overflow-wrap: anywhere;
+  margin-right: 8px;
 }
 .grouping a time {
   white-space: nowrap;

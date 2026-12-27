@@ -4,7 +4,6 @@
  * - 导航栏滚动吸顶
  * - 移动端侧边栏开关
  * - 回到顶部按钮
- * - Fancybox 图片灯箱绑定
  * - TOC 滚动高亮 & 平滑跳转
  * - 代码块一键复制
  */
@@ -90,34 +89,33 @@
   }
 
   // === rAF 节流的滚动事件 ===
-  var ticking = false;
+  let ticking = false;
+  let headerHeight = 0;
+  let compactHeader, showTop;
+  const headerTopDom = document.getElementById('header-top');
+  const goTopDom = document.getElementById('js-go_top');
+
+  function syncHeader() {
+    const styles = getComputedStyle(document.documentElement);
+    // 滚动阈值只取导航本身的高度，安全区由 CSS 统一计算。
+    headerHeight = parseFloat(styles.getPropertyValue('--header-base'));
+    onScroll();
+  }
 
   function onScroll() {
     var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-    var headerTopDom = document.getElementById('header-top');
-    var goTopDom = document.getElementById('js-go_top');
-
-    // 导航栏滚动吸顶
-    if (headerTopDom) {
-      if (scrollTop > 100) {
-        headerTopDom.classList.remove('header-move2');
-        headerTopDom.classList.add('header-move1');
-      } else {
-        headerTopDom.classList.remove('header-move1');
-        headerTopDom.classList.add('header-move2');
-      }
+    // 仅在越过阈值时写入 DOM。
+    if (headerTopDom && compactHeader !== (scrollTop > headerHeight)) {
+      compactHeader = scrollTop > headerHeight;
+      headerTopDom.classList.toggle('header-move1', compactHeader);
+      headerTopDom.classList.toggle('header-move2', !compactHeader);
     }
 
     // 回到顶部按钮显隐
-    if (goTopDom) {
-      if (scrollTop > 500) {
-        goTopDom.classList.add('visible');
-      } else {
-        goTopDom.classList.remove('visible');
-      }
+    if (goTopDom && showTop !== (scrollTop > 500)) {
+      showTop = scrollTop > 500;
+      goTopDom.classList.toggle('visible', showTop);
     }
-
-
   }
 
   window.addEventListener('scroll', function () {
@@ -128,30 +126,41 @@
       });
       ticking = true;
     }
-  });
+  }, { passive: true });
 
   // === 移动端侧边栏 ===
   function initSidebar() {
-    var toggleBtn = document.querySelector('.h-right-close > svg');
+    var toggleBtn = document.querySelector('.h-right-close');
     var sidebar = document.getElementById('sidebar');
     var shelter = document.getElementById('shelter');
 
     if (!toggleBtn || !sidebar || !shelter) return;
 
-    toggleBtn.addEventListener('click', function () {
-      sidebar.classList.add('active');
-      shelter.classList.add('active');
-    });
+    function setOpen(open) {
+      sidebar.inert = !open;
+      sidebar.classList.toggle('active', open);
+      shelter.classList.toggle('active', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        sidebar.scrollTop = 0;
+        sidebar.querySelector('a').focus({ preventScroll: true });
+      } else {
+        toggleBtn.focus({ preventScroll: true });
+      }
+    }
 
-    shelter.addEventListener('click', function () {
-      sidebar.classList.remove('active');
-      shelter.classList.remove('active');
+    toggleBtn.addEventListener('click', function () { setOpen(true); });
+    shelter.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !sidebar.inert) setOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (!sidebar.inert && !toggleBtn.offsetWidth) setOpen(false);
     });
   }
 
   // === 回到顶部 ===
   function initGoTop() {
-    var goTopDom = document.getElementById('js-go_top');
     if (!goTopDom) return;
 
     goTopDom.addEventListener('click', function () {
@@ -162,78 +171,36 @@
     });
   }
 
-  // === Fancybox 图片灯箱绑定 ===
-  function initFancybox() {
-    if (typeof Fancybox === 'undefined') return;
-
-    var article = document.getElementById('article');
-    if (!article) return;
-
-    var images = article.querySelectorAll('img');
-    images.forEach(function (img) {
-      if (img.parentElement.classList.contains('fancybox')) return;
-      if (img.classList.contains('nofancybox')) return;
-
-      var link = document.createElement('a');
-      var src = img.getAttribute('data-src') || img.src;
-      link.href = src;
-      link.title = img.alt || '';
-      link.setAttribute('data-src', img.src);
-      link.classList.add('fancybox');
-      link.setAttribute('data-fancybox', 'fancybox-gallery-img');
-
-      img.parentNode.insertBefore(link, img);
-      link.appendChild(img);
-    });
-
-    Fancybox.bind('[data-fancybox="fancybox-gallery-img"]', {
-      dragToClose: true,
-      Toolbar: true,
-      closeButton: 'top',
-      Image: {
-        zoom: true,
-      },
-      on: {
-        initCarousel: function (fancybox) {
-          var slide = fancybox.Carousel.slides[fancybox.Carousel.page];
-          fancybox.$container.style.setProperty(
-            '--bg-image',
-            'url("' + slide.$thumb.src + '")'
-          );
-        },
-        'Carousel.change': function (fancybox, carousel, to) {
-          var slide = carousel.slides[to];
-          fancybox.$container.style.setProperty(
-            '--bg-image',
-            'url("' + slide.$thumb.src + '")'
-          );
-        },
-      },
-    });
-  }
-
   // === TOC 滚动高亮 & 平滑跳转 ===
   function initToc() {
     var tocSidebar = document.getElementById('toc-sidebar');
     if (!tocSidebar) return;
 
-    // --- 折叠/展开 ---
+    // 窄屏默认折叠，不覆盖用户在宽屏保存的侧栏偏好。
     var toggleBtn = document.getElementById('toc-toggle-btn');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        tocSidebar.classList.toggle('collapsed');
-        localStorage.setItem('tocCollapsed', tocSidebar.classList.contains('collapsed') ? '1' : '0');
-      });
+    var minWidth = getComputedStyle(tocSidebar).getPropertyValue('--toc-min-width').trim();
+    var wide = window.matchMedia('(min-width: ' + minWidth + ')');
 
-      // 折叠态下点击整个侧边栏也能展开
-      tocSidebar.addEventListener('click', function (e) {
-        if (tocSidebar.classList.contains('collapsed') && e.target !== toggleBtn && !toggleBtn.contains(e.target)) {
-          tocSidebar.classList.remove('collapsed');
-          localStorage.setItem('tocCollapsed', '0');
-        }
-      });
+    function setCollapsed(collapsed) {
+      tocSidebar.classList.toggle('collapsed', collapsed);
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
     }
+
+    function syncToc() {
+      setCollapsed(!wide.matches || localStorage.getItem('tocCollapsed') === '1');
+    }
+
+    syncToc();
+    wide.addEventListener('change', syncToc);
+    requestAnimationFrame(function () {
+      tocSidebar.classList.remove('toc-no-transition');
+    });
+    tocSidebar.addEventListener('click', function (event) {
+      var collapsed = tocSidebar.classList.contains('collapsed');
+      if (!toggleBtn.contains(event.target) && !(wide.matches && collapsed)) return;
+      setCollapsed(!collapsed);
+      if (wide.matches) localStorage.setItem('tocCollapsed', collapsed ? '0' : '1');
+    });
 
     var tocLinks = tocSidebar.querySelectorAll('.toc-link');
     if (!tocLinks.length) return;
@@ -245,8 +212,9 @@
         var targetId = decodeURIComponent(this.getAttribute('href').slice(1));
         var target = document.getElementById(targetId);
         if (target) {
-          var offset = target.getBoundingClientRect().top + window.pageYOffset - 90;
-          window.scrollTo({ top: offset, behavior: 'smooth' });
+          // 目录收起后再定位，由根元素的 scroll-padding 避让导航。
+          if (!wide.matches) setCollapsed(true);
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
     });
@@ -277,9 +245,9 @@
             currentActive = tocMap[id];
 
             // 自动滚动 TOC 侧边栏让高亮项可见
-            var inner = tocSidebar.querySelector('.toc-sidebar-inner');
-            if (inner) {
-              var linkTop = tocMap[id].offsetTop - inner.offsetTop;
+            var inner = tocSidebar.querySelector('.toc-sidebar-content');
+            if (inner && wide.matches && inner.clientHeight) {
+              var linkTop = tocMap[id].getBoundingClientRect().top - inner.getBoundingClientRect().top + inner.scrollTop;
               var innerHeight = inner.clientHeight;
               if (linkTop < inner.scrollTop || linkTop > inner.scrollTop + innerHeight - 40) {
                 inner.scrollTop = linkTop - innerHeight / 3;
@@ -289,7 +257,7 @@
         }
       });
     }, {
-      rootMargin: '-80px 0px -60% 0px',
+      rootMargin: '-' + getComputedStyle(document.documentElement).scrollPaddingTop + ' 0px -60% 0px',
       threshold: 0
     });
 
@@ -309,6 +277,7 @@
 
     var toast = document.createElement('div');
     toast.className = 'toast';
+    toast.setAttribute('role', 'status');
     toast.textContent = message;
     document.body.appendChild(toast);
 
@@ -363,57 +332,95 @@
     document.body.removeChild(textarea);
   }
 
-  // === 代码块一键复制 ===
-  function initCodeCopy() {
-    var article = document.getElementById('article');
-    if (!article) return;
+  // 本地预览和线上都使用构建时生成的正式地址。
+  function initPostReading() {
+    const article = document.querySelector('.post #article');
+    const share = document.querySelector('.post-share-link');
+    if (!article || !share) return;
 
-    var pres = article.querySelectorAll('pre');
-    pres.forEach(function (pre) {
-      var code = pre.querySelector('code');
-      if (!code) return;
+    share.addEventListener('click', async () => {
+      const ok = await copyText(share.dataset.url);
+      showToast(ok ? '文章链接已复制' : '复制失败，请检查浏览器权限');
+    });
 
-      code.style.position = 'relative';
+    article.querySelectorAll('img[title]').forEach(img => {
+      if (!img.title.trim()) return;
+      const caption = document.createElement('span');
+      caption.className = 'post-caption';
+      caption.textContent = img.title;
+      (img.closest('a') || img).after(caption);
+    });
 
-      var btn = document.createElement('button');
-      btn.className = 'code-copy-btn';
-      btn.textContent = '复制';
-      btn.setAttribute('type', 'button');
-
-      btn.addEventListener('click', function () {
-        var codeText = code.cloneNode(true);
-        var btnClone = codeText.querySelector('.code-copy-btn');
-        if (btnClone) btnClone.remove();
-        var text = codeText.textContent;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showCopied(btn);
-          }).catch(function () {
-            fallbackCopy(text, btn);
-          });
-        } else {
-          fallbackCopy(text, btn);
-        }
-      });
-
-      code.appendChild(btn);
+    // Hexo 高亮代码也使用 table，不能当作普通数据表格处理。
+    article.querySelectorAll('table').forEach(table => {
+      if (table.closest('.highlight, .post-table')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'post-table';
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('aria-label', '文章表格，可横向滚动');
+      table.before(wrapper);
+      wrapper.appendChild(table);
     });
   }
 
-  function fallbackCopy(text, btn) {
-    var textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-      document.execCommand('copy');
-      showCopied(btn);
-    } catch (e) {
-      // 复制失败静默处理
+  // 文章链接和代码块共享剪贴板降级逻辑。
+  async function copyText(text) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // 权限受限时尝试旧版浏览器的复制命令。
+      }
     }
-    document.body.removeChild(textarea);
+    const previous = document.activeElement;
+    const field = document.createElement('textarea');
+    field.className = 'copy-buffer';
+    field.value = text;
+    document.body.appendChild(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      previous?.focus({ preventScroll: true });
+    }
+  }
+
+  function initCodeCopy() {
+    const names = {
+      cs: 'C#', csharp: 'C#', cpp: 'C++', js: 'JavaScript', ts: 'TypeScript',
+      py: 'Python', python: 'Python', lua: 'Lua', ini: 'INI', bash: 'Bash',
+      markdown: 'Markdown', plaintext: '纯文本', text: '纯文本'
+    };
+    document.querySelectorAll('#article pre > code').forEach(code => {
+      const pre = code.parentElement;
+      // Hexo 已经高亮的代码保留原有标记，复制时用真实换行。
+      code.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+      if (!code.classList.contains('hljs') && typeof hljs !== 'undefined') {
+        hljs.highlightElement(code);
+      }
+
+      const lang = [...code.classList].find(c => c.startsWith('language-'))?.slice(9)
+        || [...(pre.closest('figure.highlight')?.classList || [])].find(c => c !== 'highlight');
+      const tools = document.createElement('span');
+      tools.className = 'code-tools';
+      const label = document.createElement('span');
+      label.textContent = names[lang] || lang || '纯文本';
+      const btn = document.createElement('button');
+      btn.className = 'code-copy-btn';
+      btn.type = 'button';
+      btn.textContent = '复制';
+      btn.addEventListener('click', async () => {
+        if (await copyText(code.textContent)) showCopied(btn);
+        else showToast('复制失败，请检查浏览器权限');
+      });
+      tools.append(label, btn);
+      pre.appendChild(tools);
+    });
   }
 
   function showCopied(btn) {
@@ -466,6 +473,19 @@
 
     var cards = Array.prototype.slice.call(list.querySelectorAll('.showreel-card'));
     if (cards.length === 0) return;
+
+    // 封面请求失败时让标题和标签占满卡片，保留时长。
+    list.querySelectorAll('.showreel-card-cover > img').forEach(img => {
+      const fallback = () => {
+        const cover = img.parentElement;
+        const date = cover.closest('.showreel-card').querySelector('time');
+        const duration = cover.querySelector('.showreel-card-duration');
+        if (duration) date.prepend(duration.textContent + ' · ');
+        cover.remove();
+      };
+      if (img.complete && !img.naturalWidth) fallback();
+      else img.addEventListener('error', fallback, { once: true });
+    });
 
     var STORAGE_KEY = 'showreelSortType';
 
@@ -667,7 +687,10 @@
         var p = document.createElement('p');
         p.className = 'grouping-year';
         p.setAttribute('data-year', year);
-        p.textContent = year;
+        var yearTime = document.createElement('time');
+        yearTime.dateTime = year;
+        yearTime.textContent = year;
+        p.appendChild(yearTime);
         grouping.appendChild(p);
         groups[year].forEach(function (item) {
           grouping.appendChild(item);
@@ -794,9 +817,11 @@
   // === 初始化 ===
   document.addEventListener('DOMContentLoaded', function () {
     initDarkMode();
+    syncHeader();
+    window.addEventListener('resize', () => requestAnimationFrame(syncHeader));
     initSidebar();
     initGoTop();
-    initFancybox();
+    initPostReading();
     initToc();
     initCodeCopy();
     initMailto();
