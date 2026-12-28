@@ -117,13 +117,23 @@ body {
   top: -12px;
   left: 2px;
 }
+.header .header-top .h-right ul li.theme-toggle-slot {
+  padding: 0;
+}
 .header .header-top .h-right .theme-toggle-btn {
-  min-height: 44px;
-  padding: 0 12px;
-  cursor: pointer;
   display: flex;
+  justify-content: center;
   align-items: center;
-  list-style: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.header .header-top .h-right .theme-toggle-btn:focus-visible {
+  outline: auto;
+  border-radius: 6px;
 }
 .header .header-top .h-right .theme-toggle-btn svg {
   width: 20px;

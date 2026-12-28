@@ -11,21 +11,28 @@
 (function () {
   'use strict';
 
+  // 禁用存储或空间已满时，偏好只在当前页面生效，不中断其他交互。
+  function readPreference(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  function savePreference(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* 保留当前界面状态 */ }
+  }
+
   // === 暗色模式 ===
   function initDarkMode() {
-    var html = document.documentElement;
-
-    function getTheme() {
-      var saved = localStorage.getItem('theme');
-      if (saved) return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    const html = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const saved = readPreference('theme');
+    let manual = saved === 'dark' || saved === 'light';
+    const toggleBtns = document.querySelectorAll('#theme-toggle, #sidebar-theme-toggle');
 
     function updateIcons(theme) {
-      var toggles = document.querySelectorAll('#theme-toggle, #sidebar-theme-toggle');
-      toggles.forEach(function (el) {
-        var sun = el.querySelector('.icon-sun');
-        var moon = el.querySelector('.icon-moon');
+      toggleBtns.forEach(function (el) {
+        el.setAttribute('aria-pressed', String(theme === 'dark'));
+        const sun = el.querySelector('.icon-sun');
+        const moon = el.querySelector('.icon-moon');
         if (sun && moon) {
           sun.style.display = theme === 'dark' ? 'none' : 'inline';
           moon.style.display = theme === 'dark' ? 'inline' : 'none';
@@ -46,21 +53,20 @@
 
     function setTheme(theme) {
       html.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
       updateIcons(theme);
       syncGiscus(theme);
     }
 
     function toggleTheme() {
-      var current = html.getAttribute('data-theme') || 'light';
-      setTheme(current === 'dark' ? 'light' : 'dark');
+      const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      manual = true;
+      setTheme(next);
+      savePreference('theme', next);
     }
 
-    // 初始化图标状态
-    updateIcons(getTheme());
+    setTheme(manual ? saved : system.matches ? 'dark' : 'light');
 
     // 绑定切换按钮
-    var toggleBtns = document.querySelectorAll('#theme-toggle, #sidebar-theme-toggle');
     toggleBtns.forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
@@ -69,11 +75,9 @@
       });
     });
 
-    // 监听系统主题变化
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!localStorage.getItem('theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
+    // 只有主动点击才保存偏好，系统切换不锁定后续主题。
+    system.addEventListener('change', function (e) {
+      if (!manual) setTheme(e.matches ? 'dark' : 'light');
     });
 
     // Giscus iframe 加载完成后同步主题
@@ -187,7 +191,7 @@
     }
 
     function syncToc() {
-      setCollapsed(!wide.matches || localStorage.getItem('tocCollapsed') === '1');
+      setCollapsed(!wide.matches || readPreference('tocCollapsed') === '1');
     }
 
     syncToc();
@@ -199,7 +203,7 @@
       var collapsed = tocSidebar.classList.contains('collapsed');
       if (!toggleBtn.contains(event.target) && !(wide.matches && collapsed)) return;
       setCollapsed(!collapsed);
-      if (wide.matches) localStorage.setItem('tocCollapsed', collapsed ? '0' : '1');
+      if (wide.matches) savePreference('tocCollapsed', collapsed ? '0' : '1');
     });
 
     var tocLinks = tocSidebar.querySelectorAll('.toc-link');
@@ -601,11 +605,11 @@
       });
 
       if (save) {
-        localStorage.setItem(STORAGE_KEY, sortType);
+        savePreference(STORAGE_KEY, sortType);
       }
     }
 
-    var savedSort = localStorage.getItem(STORAGE_KEY);
+    const savedSort = readPreference(STORAGE_KEY);
     var initialSort = savedSort === 'date_asc' ? 'date_asc' : 'date_desc';
     applySort(initialSort, false);
 
@@ -707,7 +711,7 @@
       });
 
       if (save) {
-        localStorage.setItem(STORAGE_KEY, sortType);
+        savePreference(STORAGE_KEY, sortType);
       }
     }
 
@@ -794,7 +798,7 @@
 
     // ─── 排序按钮 ───
     if (sortBtns.length) {
-      var savedSort = localStorage.getItem(STORAGE_KEY);
+      const savedSort = readPreference(STORAGE_KEY);
       var initialSort = savedSort === 'date_asc' ? 'date_asc' : 'date_desc';
 
       sortBtns.forEach(function (btn) {

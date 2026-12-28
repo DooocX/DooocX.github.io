@@ -1,0 +1,86 @@
+.audio-timeline {
+  --wave-rest: #a5b1c3;
+  position: relative;
+  min-height: 44px;
+}
+[data-theme="dark"] .audio-timeline {
+  --wave-rest: #8291a6;
+}
+.audio-player .audio-controls:has(.audio-wave) {
+  margin-top: 20px;
+}
+.audio-wave {
+  position: absolute;
+  inset: 0;
+  height: 34px;
+  margin: auto 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.audio-timeline.has-wave .audio-wave {
+  visibility: visible;
+}
+.audio-timeline.has-wave .audio-position {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  cursor: crosshair;
+}
+.audio-timeline.has-wave .audio-position::-webkit-slider-thumb {
+  opacity: 0;
+}
+.audio-timeline.has-wave .audio-position::-moz-range-thumb {
+  opacity: 0;
+}
+.audio-mark {
+  position: absolute;
+  top: -4px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--audio-muted);
+  opacity: 0.42;
+}
+.audio-mark.is-point {
+  width: 4px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  opacity: 1;
+}
+.audio-guide {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  width: 1px;
+  background: var(--audio-fg);
+  pointer-events: none;
+}
+.audio-tip {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 4px);
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--audio-icon);
+  background: var(--audio-fg);
+  font-size: 12px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.audio-tip .audio-tip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-tip .audio-tip-label:empty {
+  display: none;
+}
+.audio-tip .audio-tip-time {
+  flex-shrink: 0;
+}

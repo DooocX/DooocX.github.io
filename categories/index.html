@@ -104,21 +104,23 @@
             </svg>
           </button>
         </li>
-        <li class="theme-toggle-btn" id="theme-toggle" title="切换暗色模式">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+        <li class="theme-toggle-slot">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="切换暗色模式" aria-pressed="false" title="切换暗色模式">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </li>
       </ul>
     </nav>
@@ -228,6 +230,18 @@
             <div class="cat-tab-panel active" data-panel="categories" role="tabpanel">
                 <div class="categories-class">
                     
+                        <a class="categories-class-card" href="/categories/Reaper%E6%8F%92%E4%BB%B6/">
+                            
+
+
+                            <span class="categories-class-card-title">Reaper插件</span>
+                            <div class="categories-class-card-number">
+                                <span>
+                                    <span class="categories-length">1</span> 篇
+                                </span>
+                            </div>
+                        </a>
+                    
                         <a class="categories-class-card" href="/categories/Markdown/">
                             
 
@@ -248,18 +262,6 @@
                             <div class="categories-class-card-number">
                                 <span>
                                     <span class="categories-length">2</span> 篇
-                                </span>
-                            </div>
-                        </a>
-                    
-                        <a class="categories-class-card" href="/categories/Reaper%E6%8F%92%E4%BB%B6/">
-                            
-
-
-                            <span class="categories-class-card-title">Reaper插件</span>
-                            <div class="categories-class-card-number">
-                                <span>
-                                    <span class="categories-length">1</span> 篇
                                 </span>
                             </div>
                         </a>
@@ -295,6 +297,14 @@
             <div class="cat-tab-panel" data-panel="tags" role="tabpanel">
                 <div class="tags-content-data cat-tab-tags-inner">
                     
+                        <a href="/tags/%E9%9F%B3%E6%95%88%E6%8F%92%E4%BB%B6/" class="tag-音效插件" value="音效插件">
+                            <span># 音效插件 <i>1</i> </span>
+                        </a>
+                    
+                        <a href="/tags/Reaper/" class="tag-Reaper" value="Reaper">
+                            <span># Reaper <i>1</i> </span>
+                        </a>
+                    
                         <a href="/tags/Markdown/" class="tag-Markdown" value="Markdown">
                             <span># Markdown <i>1</i> </span>
                         </a>
@@ -307,16 +317,12 @@
                             <span># Wwise <i>2</i> </span>
                         </a>
                     
-                        <a href="/tags/%E9%9F%B3%E6%95%88%E6%8F%92%E4%BB%B6/" class="tag-音效插件" value="音效插件">
-                            <span># 音效插件 <i>1</i> </span>
-                        </a>
-                    
-                        <a href="/tags/Reaper/" class="tag-Reaper" value="Reaper">
-                            <span># Reaper <i>1</i> </span>
-                        </a>
-                    
                         <a href="/tags/%E9%9F%B3%E9%A2%91%E7%AD%96%E5%88%92/" class="tag-音频策划" value="音频策划">
                             <span># 音频策划 <i>2</i> </span>
+                        </a>
+                    
+                        <a href="/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" class="tag-版本控制" value="版本控制">
+                            <span># 版本控制 <i>1</i> </span>
                         </a>
                     
                         <a href="/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/" class="tag-工具链" value="工具链">
@@ -325,10 +331,6 @@
                     
                         <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" class="tag-工作流" value="工作流">
                             <span># 工作流 <i>1</i> </span>
-                        </a>
-                    
-                        <a href="/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" class="tag-版本控制" value="版本控制">
-                            <span># 版本控制 <i>1</i> </span>
                         </a>
                     
                         <a href="/tags/%E9%9F%B3%E6%95%88%E8%AE%BE%E8%AE%A1/" class="tag-音效设计" value="音效设计">
@@ -387,8 +389,10 @@
     <script>
       // 在 DOM 加载前立即设置主题，避免闪屏
       (function() {
-        var saved = localStorage.getItem('theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch { /* 禁用存储时跟随系统 */ }
+        const theme = saved === 'light' || saved === 'dark' ? saved
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
