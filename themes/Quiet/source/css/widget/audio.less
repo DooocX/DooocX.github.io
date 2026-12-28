@@ -1,0 +1,147 @@
+@import (reference) "../public/_variables";
+@import (reference) "../public/_mixins";
+
+.audio-player {
+  --audio-bg: @color-bg-light;
+  --audio-fg: @color-text-primary;
+  --audio-icon: @color-bg-white;
+  --audio-muted: @audio-muted;
+  --audio-rail: fade(@color-text-primary, 16%);
+  --audio-accent: @color-primary;
+  box-sizing: border-box;
+  margin: @spacing-lg 0;
+  padding: @spacing-md @spacing-lg;
+  border-radius: @border-radius-lg;
+  color: var(--audio-fg);
+  background: var(--audio-bg);
+  line-height: 1.5;
+  font-size: @font-size-sm;
+
+  .audio-controls[hidden], .audio-native-label[hidden], audio[hidden],
+  .audio-pause, .audio-retry, .audio-off { display: none; }
+  audio { width: 100%; }
+  .audio-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: @spacing-sm @spacing-md;
+  }
+  .audio-title { font-size: @font-size-base; font-weight: 600; overflow-wrap: anywhere; }
+  .audio-native-label { margin-top: @spacing-sm; color: var(--audio-muted); overflow-wrap: anywhere; }
+  .audio-versions:not([hidden]) {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    padding: @spacing-xs;
+    box-sizing: border-box;
+    border-radius: @border-radius-lg;
+    background: @color-bg-tag;
+  }
+  .audio-version {
+    min-width: @touch-target;
+    min-height: @touch-target;
+    padding: @spacing-xs @reading-gap;
+    font: inherit;
+    color: var(--audio-muted);
+    overflow-wrap: anywhere;
+    background: transparent;
+    border: none;
+    border-radius: @border-radius-md;
+    cursor: pointer;
+    &:hover { color: var(--audio-fg); }
+    &[aria-pressed="true"] {
+      color: var(--audio-fg);
+      font-weight: 600;
+      background: @color-bg-white;
+      box-shadow: @audio-choice-shadow;
+    }
+  }
+  .audio-status, .audio-description { color: var(--audio-muted); overflow-wrap: anywhere; }
+  .audio-status:empty { display: none; }
+  .audio-status:not(:empty) { margin-bottom: @spacing-xs; }
+  .audio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: @reading-gap;
+    margin: @spacing-sm 0;
+  }
+  .audio-time {
+    margin-left: auto;
+    color: var(--audio-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .audio-elapsed { color: var(--audio-fg); }
+  .audio-timeline { flex: 1 1 @audio-timeline-min; min-width: @touch-target; }
+  .audio-volume { display: flex; align-items: center; }
+  .audio-level { width: @audio-volume-width; --audio-accent: var(--audio-muted); }
+  .audio-position { width: 100%; touch-action: pan-y; }
+  .audio-play, .audio-mute {
+    .flex-center();
+    width: @touch-target;
+    height: @touch-target;
+    padding: 0;
+    border: none;
+    border-radius: @border-radius-xl;
+    background: transparent;
+    color: var(--audio-fg);
+    cursor: pointer;
+  }
+  .audio-play { background: var(--audio-fg); color: var(--audio-icon); }
+  .audio-play:hover, .audio-mute:hover { opacity: .82; }
+  :focus-visible { outline: 2px solid var(--audio-accent); outline-offset: @spacing-xs; }
+  [data-state="playing"] .audio-start, [data-state="error"] .audio-start,
+  [data-muted] .audio-on { display: none; }
+  [data-state="playing"] .audio-pause, [data-state="error"] .audio-retry,
+  [data-muted] .audio-off { display: block; }
+}
+
+// 整个滑块都能触控，细线只负责显示进度。
+.audio-thumb() {
+  width: @audio-thumb;
+  height: @audio-thumb;
+  border: none;
+  border-radius: @border-radius-xl;
+  background: var(--audio-accent);
+}
+.audio-range {
+  display: block;
+  box-sizing: border-box;
+  height: @touch-target;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  appearance: none;
+  background: linear-gradient(to right, var(--audio-accent) var(--fill, 0%), var(--audio-rail) var(--fill, 0%))
+    center / 100% @audio-rail no-repeat;
+  cursor: pointer;
+  &::-webkit-slider-thumb { appearance: none; .audio-thumb(); }
+  &::-moz-range-thumb { .audio-thumb(); }
+  &:disabled { cursor: default; }
+  &:disabled::-webkit-slider-thumb { opacity: 0; }
+  &:disabled::-moz-range-thumb { opacity: 0; }
+}
+
+// 组件按需加载，深色变量与控件一起切换。
+[data-theme="dark"] .audio-player {
+  --audio-bg: fade(@color-bg-white, 5%);
+  --audio-fg: @color-bg-light;
+  --audio-icon: @search-bg-dark;
+  --audio-muted: @color-reading-dark;
+  --audio-rail: fade(@color-bg-white, 22%);
+  --audio-accent: @color-accent-dark;
+  .audio-versions:not([hidden]) { background: @search-bg-dark; }
+  .audio-version[aria-pressed="true"] { background: fade(@color-bg-white, 14%); }
+}
+
+.respond-below(@breakpoint-sm, {
+  .audio-player { padding: @spacing-md; }
+  .audio-player .audio-versions { width: 100%; }
+  .audio-player .audio-volume { display: none; }
+});
+@media (pointer: coarse) {
+  .audio-player .audio-volume { display: none; }
+}

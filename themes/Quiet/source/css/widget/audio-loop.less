@@ -1,0 +1,106 @@
+@import (reference) "../public/_variables";
+@import (reference) "../public/_mixins";
+
+.audio-player:has(.audio-loop) {
+  --loop-tint: fade(@color-primary, 10%);
+  --loop-text: darken(@color-primary, 7%);
+  .audio-heading { column-gap: @spacing-sm; }
+  .audio-versions { margin-left: auto; }
+  .audio-timeline { position: relative; }
+  .audio-play { position: relative; z-index: @z-element; }
+  .audio-play:disabled, .audio-version:disabled { cursor: default; }
+  .audio-position:disabled { cursor: default; }
+}
+[data-theme="dark"] .audio-player:has(.audio-loop) {
+  --loop-tint: fade(@color-accent-dark, 14%);
+  --loop-text: @color-accent-dark;
+}
+
+.audio-loop:not([hidden]) {
+  .flex-center();
+  width: @touch-target;
+  height: @touch-target;
+  padding: 0;
+  color: var(--audio-muted);
+  background: transparent;
+  border: none;
+  border-radius: @border-radius-md;
+  cursor: pointer;
+  &:hover { color: var(--audio-fg); }
+  &[aria-pressed="true"] {
+    color: var(--loop-text);
+    background: var(--loop-tint);
+  }
+  &:disabled { cursor: default; }
+}
+.audio-selection {
+  --reach: @reading-gap;
+  position: absolute;
+  inset-block: 0;
+  z-index: @z-card-overlay;
+  background: var(--loop-tint);
+  pointer-events: none;
+}
+// 命中区域在选区中点分开，极窄的选区仍能从两侧各自拉开。
+.audio-boundary {
+  position: absolute;
+  inset-block: 0;
+  width: ~"calc(var(--reach) + min(50%, var(--reach)))";
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: @audio-handle;
+    border-radius: @border-radius-xs;
+    background: var(--audio-accent);
+  }
+  &:first-child {
+    left: calc(-1 * var(--reach));
+    &::before { right: calc(100% - var(--reach)); }
+    &::after { left: var(--reach); transform: translateX(-50%); }
+  }
+  &:last-child {
+    right: calc(-1 * var(--reach));
+    &::before { left: calc(100% - var(--reach)); }
+    &::after { right: var(--reach); transform: translateX(50%); }
+  }
+  &:hover::before, &[data-dragging]::before { width: @spacing-xs; }
+  &[data-dragging]::after, &:focus-visible::after {
+    content: attr(data-time);
+    position: absolute;
+    bottom: 100%;
+    padding: (@spacing-xs / 2) @spacing-sm;
+    border-radius: @border-radius-sm;
+    color: var(--audio-icon);
+    background: var(--audio-fg);
+    font-size: @font-size-xs;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+.audio-loop-text {
+  color: var(--audio-muted);
+  &:not([data-notice]) {
+    position: absolute;
+    width: @audio-cursor-width;
+    height: @audio-cursor-width;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.respond-below(@breakpoint-sm, {
+  .audio-player:has(.audio-loop) {
+    .audio-heading:has(.audio-versions) .audio-title { flex-basis: 100%; }
+    .audio-versions:not([hidden]) { flex: 1; width: auto; min-width: 0; }
+    .audio-version { padding-inline: @spacing-xs; }
+  }
+});
+@media (pointer: coarse) {
+  .audio-selection { --reach: calc(@touch-target / 2); }
+}

@@ -110,18 +110,80 @@ function videoObject(page, seo) {
   return data;
 }
 
+const audioFormats = new Map([
+  ['mp3', 'audio/mpeg'], ['wav', 'audio/wav'], ['m4a', 'audio/mp4'], ['aac', 'audio/aac'],
+  ['ogg', 'audio/ogg'], ['opus', 'audio/ogg'], ['flac', 'audio/flac'], ['webm', 'audio/webm']
+]);
+
+function audioDuration(value) {
+  // 资源解析已校验 MM:SS 或 HH:MM:SS。未知时长不从播放器选区或页面时长推断。
+  if (!value) return;
+  const [s, m, h] = value.split(':').reverse().map(Number);
+  if (s || m || h) return 'PT' + (h ? h + 'H' : '') + (m ? m + 'M' : '') + (s ? s + 'S' : '');
+}
+
+function publicLink(value) {
+  if (!/^(?:\/(?!\/)|https:\/\/[^/])/i.test(value) || /[\s\\<>"]/.test(value)) return;
+  const href = resource(value);
+  if (!href) return;
+  const url = new URL(href);
+  if (/(^|\.)localhost\.?$|^127\.|^0\.0\.0\.0$|^\[::1\]$/i.test(url.hostname)) return;
+  return url;
+}
+
+// 仅展开最终正文中的可用单条音频。重复引用可补齐缺项，已知值以首次为准。
+function audioObjects(page, seo) {
+  if (!(page.__post || page.__showreel_post) || !Array.isArray(page.audioParts) ||
+      page.published === false || page.date > Date.now()) return [];
+  const objects = new Map();
+  let merged = 0;
+  let skipped = 0;
+  for (const part of page.audioParts) {
+    if (part?.unavailable) skipped++;
+    if (!part?.src && !part?.variants) continue;
+    for (const track of part.variants || [part]) {
+      const url = publicLink(track.src);
+      if (!url) {
+        skipped++;
+        hexo.log.warn('[audio] %s · 无法生成公开音频地址，已略过 %s', seo.canonical, track.title);
+        continue;
+      }
+      // 同一文件的片段共用实体，查询串可能决定实际文件，必须保留。
+      url.hash = '';
+      const contentUrl = url.href;
+      let item = objects.get(contentUrl);
+      if (!item) {
+        const extension = /\.([a-z0-9]+)$/i.exec(url.pathname)?.[1].toLowerCase();
+        item = {
+          '@type': 'AudioObject', '@id': contentUrl + '#audio', name: track.title,
+          contentUrl, encodingFormat: audioFormats.get(extension)
+        };
+        objects.set(contentUrl, item);
+      } else merged++;
+      item.description ||= track.description || undefined;
+      item.duration ||= audioDuration(track.duration);
+      if (track.creator) item.creator ||= { '@type': 'Person', name: track.creator };
+      if (track.license) item.license ||= publicLink(track.license)?.href;
+    }
+  }
+  if (preview && (objects.size || skipped)) seo.audio = { merged, skipped };
+  return [...objects.values()];
+}
+
 function structuredData(page, seo) {
   const url = seo.canonical;
   const graph = [];
   if (page.__index && !page.prev) {
     graph.push({ '@type': 'WebSite', name: seo.brand, url, description: seo.description, inLanguage: hexo.config.language });
   } else {
+    const objects = audioObjects(page, seo);
+    const audio = objects.length ? objects.map(item => ({ '@id': item['@id'] })) : undefined;
     if (page.__post) {
       graph.push({
         '@type': 'BlogPosting', headline: seo.title, url, mainEntityOfPage: url,
         description: seo.description, image: seo.image,
         author: { '@type': 'Person', name: clean(page.aubot) || hexo.config.author, url: absolute('about/') },
-        datePublished: page.date.format(), dateModified: seo.updated
+        datePublished: page.date.format(), dateModified: seo.updated, audio
       });
     } else if (page.layout === 'about') {
       // 仅选取公开资料，不序列化邮箱和项目链接。
@@ -131,9 +193,16 @@ function structuredData(page, seo) {
       });
     } else if (page.__showreel_post) {
       const video = videoObject(page, seo);
+      if (audio) {
+        if (video) video['@id'] = url + '#video';
+        graph.push({
+          '@type': 'WebPage', '@id': url, url, name: seo.title, audio,
+          video: video ? { '@id': video['@id'] } : undefined
+        });
+      }
       if (video) graph.push(video);
     }
-    graph.push(breadcrumbs(page, seo));
+    graph.push(...objects, breadcrumbs(page, seo));
   }
   // 防止字段中的标签提前结束 JSON 数据岛。
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
@@ -161,7 +230,7 @@ function metadata(page, path) {
     title = 'SHOWREEL · 游戏音频作品集';
     description = '观看 DocX 的游戏音频作品，了解每部作品的声音设计思路、制作过程和使用的工具。';
   } else if (page.__post || page.__showreel_post) {
-    description = summary(page.excerpt) || summary(page.content);
+    description = summary(page.excerpt) || summary(page.summaryContent ?? page.content);
   } else {
     const pages = {
       about: ['关于 DocX', '了解 DocX 的游戏音频工作经历、技术方向与参与作品。'],
@@ -206,12 +275,12 @@ hexo.extend.filter.register('template_locals', locals => {
       : page.__index ? '首页' : page.archive ? '归档'
         : page.category || page.tag || ['categories', 'tags'].includes(page.layout) ? '分类与标签' : '其他';
     preview.set(locals.path, {
-      ...seo, file: locals.path, type, video: Boolean(page.__showreel_post),
+      ...seo, file: locals.path, type, video: Boolean(page.__showreel_post && page.video?.type !== 'none'),
       missingUpload: Boolean(page.__showreel_post && !page.video?.upload_date)
     });
   }
   return locals;
-});
+}, 40); // 在 audio.js 的正文拆分与公开性校验（优先级 30）之后生成 JSON-LD。
 
 function sitemap() {
   const entries = [...urls].sort().map(url =>

@@ -1,0 +1,78 @@
+@import (reference) "../public/_variables";
+
+.audio-timeline {
+  --wave-rest: @audio-wave-light;
+  position: relative;
+  min-height: @touch-target;
+}
+[data-theme="dark"] .audio-timeline { --wave-rest: @audio-wave-dark; }
+
+// 为悬停时间留一行，避免遮住音频标题和上方标记。
+.audio-player .audio-controls:has(.audio-wave) { margin-top: @spacing-md + @spacing-xs; }
+
+// 波形在原生滑块下方绘制，加载期间保留进度条的尺寸和交互。
+.audio-wave {
+  position: absolute;
+  inset: 0;
+  height: @audio-wave-height;
+  margin: auto 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.audio-timeline.has-wave {
+  .audio-wave { visibility: visible; }
+  .audio-position {
+    position: relative;
+    z-index: @z-content;
+    background: transparent;
+    cursor: crosshair;
+    &::-webkit-slider-thumb { opacity: 0; }
+    &::-moz-range-thumb { opacity: 0; }
+  }
+}
+
+.audio-mark {
+  position: absolute;
+  top: -@spacing-xs;
+  height: @audio-marker-height;
+  border-radius: @border-radius-xs;
+  background: var(--audio-muted);
+  opacity: .42;
+  &.is-point {
+    width: @spacing-xs;
+    height: @spacing-xs;
+    transform: translateX(-50%);
+    border-radius: @border-radius-xl;
+    opacity: 1;
+  }
+}
+.audio-guide {
+  position: absolute;
+  z-index: @z-card-overlay;
+  inset-block: 0;
+  width: @audio-cursor-width;
+  background: var(--audio-fg);
+  pointer-events: none;
+}
+.audio-tip {
+  position: absolute;
+  z-index: @z-element;
+  bottom: calc(100% + @spacing-xs);
+  display: flex;
+  gap: @spacing-xs;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: (@spacing-xs / 2) @spacing-sm;
+  border-radius: @border-radius-sm;
+  color: var(--audio-icon);
+  background: var(--audio-fg);
+  font-size: @font-size-xs;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  .audio-tip-label { overflow: hidden; text-overflow: ellipsis; }
+  .audio-tip-label:empty { display: none; }
+  .audio-tip-time { flex-shrink: 0; }
+}

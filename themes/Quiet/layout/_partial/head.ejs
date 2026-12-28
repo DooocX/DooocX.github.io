@@ -56,6 +56,21 @@ if (page.tags && page.tags.data.length) {
 <%- css('css/plugin/giscus.css') %>
 <% } %>
 <%- css('css/index.css') %>
+<% if (page.hasAudio) { %>
+<%- css('css/widget/audio.css') %>
+<% if (page.hasSyncAudio || page.hasLoopAudio) { %>
+<script defer src="<%- url_for('js/audio-sync.js') %>"></script>
+<% } -%>
+<% if (page.hasLoopAudio) { %>
+<%- css('css/widget/audio-loop.css') %>
+<script defer src="<%- url_for('js/audio-loop.js') %>"></script>
+<% } -%>
+<% if (page.hasWaveform) { %>
+<%- css('css/widget/audio-wave.css') %>
+<script defer src="<%- url_for('js/audio-wave.js') %>"></script>
+<% } -%>
+<script defer src="<%- url_for('js/audio.js') %>"></script>
+<% } -%>
 <%# JS - 全局脚本（defer 非阻塞加载） %>
 <script defer src="<%- url_for('js/index.js') %>"></script>
 <script defer src="<%- url_for('js/search.js') %>"></script>

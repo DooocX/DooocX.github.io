@@ -24,7 +24,7 @@
   </nav>
   <% } %>
   <div id="article" class="post-content-info">
-    <%- page.content %>
+    <%- page.audioParts ? partial('_partial/audio') : page.content %>
   </div>
   <div class="post-share">
     <button type="button" class="post-share-link" data-url="<%= full_url_for(page.path.replace(/\/index\.html$/, '/')) %>">

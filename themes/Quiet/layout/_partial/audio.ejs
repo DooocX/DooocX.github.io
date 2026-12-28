@@ -1,0 +1,77 @@
+<%# 字符串是已经渲染的 Markdown。资源表中的标题、地址和说明一律转义。 %>
+<% for (const track of page.audioParts) { %>
+  <% if (typeof track === 'string') { %>
+    <%- track %>
+  <% } else if (track?.unavailable) { %>
+    <p>这段音频暂时无法试听。</p>
+  <% } else if (track) { %>
+    <% const sources = track.variants || [track]; %>
+    <div class="audio-player" role="group" aria-label="<%= track.title %>">
+      <div class="audio-heading">
+        <div class="audio-title"><%= track.title %></div>
+        <% if (track.variants) { %>
+          <div class="audio-versions" role="group" data-mode="<%= track.mode %>"
+            aria-label="<%= track.mode === 'sync' ? '切换版本，保持播放位置' : '切换版本，从头试听' %>" hidden>
+            <% for (const variant of sources) { %>
+              <button type="button" class="audio-version" aria-pressed="false"><%= variant.label %></button>
+            <% } %>
+          </div>
+        <% } %>
+        <% if (track.loop) { %>
+          <button type="button" class="audio-loop" data-loop="<%= JSON.stringify(track.loop) %>" aria-label="循环播放" aria-pressed="false" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m16 2 4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4m-4 4h12a5 5 0 0 0 5-5"/>
+            </svg>
+          </button>
+        <% } %>
+      </div>
+      <% for (const source of sources) { %>
+        <% if (track.variants) { %>
+          <div class="audio-native-label"><%= source.label %></div>
+        <% } %>
+        <audio controls preload="none" aria-label="<%= track.variants ? source.label : track.title %>" src="<%= source.src %>"
+          data-duration="<%= source.duration %>"
+          <% if (source.peaks) { %>data-peaks="<%= source.peaks %>" data-markers="<%= JSON.stringify(source.markers) %>"<% } %>></audio>
+      <% } %>
+      <div class="audio-controls" hidden>
+        <button class="audio-play" type="button" aria-label="播放 <%= track.title %>">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="audio-start" d="M6 4a1 1 0 0 1 1.52-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20Z"/>
+            <path class="audio-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            <path class="audio-retry" d="M20 10a8 8 0 1 0 0 5M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="audio-timeline">
+          <% if (sources.some(source => source.peaks)) { %>
+            <div class="audio-wave" aria-hidden="true"></div>
+          <% } %>
+          <input class="audio-range audio-position" type="range" min="0" max="0" step="any" value="0" disabled aria-label="<%= track.title %> 播放进度">
+          <% if (track.loop) { %>
+            <div class="audio-selection" hidden>
+              <span class="audio-boundary" role="slider" tabindex="0" aria-label="循环起点" hidden></span>
+              <span class="audio-boundary" role="slider" tabindex="0" aria-label="循环终点" hidden></span>
+            </div>
+          <% } %>
+        </div>
+        <div class="audio-time"><span class="audio-elapsed">00:00</span> / <span class="audio-total"><%= sources[0].duration || '--:--' %></span></div>
+        <div class="audio-volume">
+          <button class="audio-mute" type="button" aria-label="静音">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path class="audio-on" d="M16 9a5 5 0 0 1 0 6m3-9a9.5 9.5 0 0 1 0 12"/>
+              <path class="audio-off" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </button>
+          <input class="audio-range audio-level" type="range" min="0" max="100" value="100" aria-label="<%= track.title %> 音量">
+        </div>
+      </div>
+      <% if (track.loop) { %>
+        <div class="audio-loop-text" role="status"></div>
+      <% } %>
+      <div class="audio-status" role="status"></div>
+      <% if (track.description) { %>
+        <div class="audio-description"><%= track.description %></div>
+      <% } %>
+    </div>
+  <% } %>
+<% } %>

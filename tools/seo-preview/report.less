@@ -107,6 +107,19 @@ small { display: block; font-size: @font-size-xs; color: var(--muted); }
   article { padding: @spacing-md 0; border-top: 1px solid var(--line); }
   h2 { margin-top: 0; font-size: @font-size-lg; }
   .types { margin: @reading-gap 0; gap: @spacing-sm; }
+  .audio-stats { margin-top: @spacing-sm; }
+  .audio-files {
+    margin: @reading-gap 0;
+    padding: @spacing-xs @spacing-md;
+    list-style: none;
+    background: var(--panel);
+    border-radius: @border-radius-md;
+    font-size: @font-size-sm;
+    li { padding: @spacing-sm 0; }
+    li + li { border-top: 1px solid var(--line); }
+    div { display: flex; justify-content: space-between; gap: @spacing-xs @reading-gap; flex-wrap: wrap; }
+    span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  }
   code { color: var(--body); }
   summary { cursor: pointer; margin-top: @reading-gap; color: var(--accent); font-size: @font-size-sm; }
   pre { padding: @spacing-md; background: var(--panel); white-space: pre-wrap; font-size: @font-size-sm; }

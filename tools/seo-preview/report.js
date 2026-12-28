@@ -61,6 +61,43 @@ function shareCard(page) {
   return card;
 }
 
+function durationLabel(value) {
+  if (!value) return '时长未填';
+  const parts = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(value);
+  if (!parts) return '时长格式异常';
+  return parts.slice(1).map((n, i) => n ? n + ' ' + ['小时', '分', '秒'][i] : '').filter(Boolean).join(' ');
+}
+
+// 直接核对最终图谱，预览页只展示地址，不请求或解码音频。
+function audioReport(card, page, graph) {
+  const tracks = graph.filter(item => item['@type'] === 'AudioObject');
+  if (!tracks.length && !page.audio) return;
+  const { merged = 0, skipped = 0 } = page.audio || {};
+  const parent = graph.find(item => ['BlogPosting', 'WebPage'].includes(item['@type']));
+  const refs = Array.isArray(parent?.audio) ? parent.audio : [];
+  const ids = new Set(refs.map(ref => ref['@id']));
+  const files = new Set(tracks.map(item => item.contentUrl));
+  const linked = tracks.length === refs.length && ids.size === refs.length && files.size === tracks.length &&
+    tracks.every(item => item.name && /^https:\/\//.test(item.contentUrl) &&
+      item['@id'] === item.contentUrl + '#audio' && ids.has(item['@id']));
+  const missing = tracks.filter(item => !item.duration || !item.encodingFormat).length;
+  const stats = [tracks.length + ' 个音频文件', '合并 ' + merged + ' 次重复引用'];
+  if (tracks.length) stats.push(linked ? '页面关联正常' : '请核对地址、名称与引用');
+  if (missing) stats.push(missing + ' 个文件缺少可选信息');
+  card.append(element('p', stats.join(' · '), linked ? 'audio-stats' : 'notice'));
+  if (skipped) card.append(element('p', '已跳过 ' + skipped + ' 项不可用资源，请检查构建日志。', 'notice'));
+  if (!tracks.length) return;
+  const list = element('ul', '', 'audio-files');
+  for (const item of tracks) {
+    const row = element('li');
+    const label = element('div', item.name || '缺少名称');
+    label.append(element('span', [durationLabel(item.duration), item.encodingFormat || '格式未知'].join(' · ')));
+    row.append(label, element('small', item.contentUrl || '缺少地址'));
+    list.append(row);
+  }
+  card.append(list);
+}
+
 function dataCard(page) {
   const card = element('article');
   const heading = element('h2');
@@ -77,9 +114,10 @@ function dataCard(page) {
   const trail = graph.find(item => item['@type'] === 'BreadcrumbList');
   const types = graph.map(item => item['@type']);
   const tags = element('div', '', 'types');
-  for (const type of types) tags.append(element('code', type));
+  for (const type of new Set(types)) tags.append(element('code', type));
   card.append(tags);
   if (trail) card.append(element('p', trail.itemListElement.map(item => item.name).join('  ›  ')));
+  audioReport(card, page, graph);
   if (page.video && !types.includes('VideoObject')) {
     card.append(element('p', page.missingUpload
       ? '未生成 VideoObject。请补充视频首次发布时间 video.upload_date。'
@@ -92,15 +130,22 @@ function dataCard(page) {
 }
 
 function render() {
-  const view = ['#share', '#data'].includes(location.hash) ? location.hash.slice(1) : 'search';
+  const audioOnly = location.hash === '#audio';
+  const view = audioOnly ? 'data' : ['#share', '#data'].includes(location.hash) ? location.hash.slice(1) : 'search';
   for (const tab of document.querySelectorAll('.views a')) {
     tab.setAttribute('aria-current', tab.hash === '#' + view ? 'page' : 'false');
   }
-  for (const btn of filters.children) btn.setAttribute('aria-pressed', String(filter === btn.textContent));
-  const selected = pages.filter(page => (filter === '全部' || filter === page.type) && (view === 'search' || page.canonical));
+  for (const btn of filters.children) {
+    const audio = btn.textContent === '含音频';
+    if (audio) btn.hidden = view !== 'data';
+    btn.setAttribute('aria-pressed', String(audioOnly ? audio : filter === btn.textContent));
+  }
+  const selected = pages.filter(page => (audioOnly ? page.audio : filter === '全部' || filter === page.type) &&
+    (view === 'search' || page.canonical));
   const priority = page => {
     if (view === 'share' && page.image) return page.type === '文章' ? 0 : 1;
-    if (view === 'data' && page.video) return 0;
+    if (view === 'data' && page.audio) return 0;
+    if (view === 'data' && page.video) return 1;
     if (page.type === '首页' || page.file === 'about/index.html') return 2;
     return 3 + groups.indexOf(page.type);
   };
@@ -110,7 +155,7 @@ function render() {
     share: '按当前分享元数据模拟，实际呈现由分享平台决定。',
     data: '本地检查 JSON-LD 与导航层级，展开可查阅具体字段。'
   };
-  count.textContent = selected.length + ' 个页面 · ' + caption[view];
+  count.textContent = audioOnly && !selected.length ? '当前没有引用音频的页面。' : selected.length + ' 个页面 · ' + caption[view];
   list.className = view;
   list.replaceChildren(...selected.map({ search: searchCard, share: shareCard, data: dataCard }[view]));
 }
@@ -118,9 +163,17 @@ function render() {
 fetch('/__seo/cards.json').then(response => response.json()).then(data => {
   pages = data;
   document.getElementById('status').textContent = pages.some(page => page.indexable) ? '已允许收录' : '暂不收录';
-  for (const name of groups) {
+  for (const name of [...groups, '含音频']) {
     const btn = element('button', name);
-    btn.onclick = () => { filter = name; render(); };
+    btn.onclick = () => {
+      if (name === '含音频') {
+        location.hash = 'audio';
+        return;
+      }
+      filter = name;
+      if (location.hash === '#audio') location.hash = 'data';
+      else render();
+    };
     filters.append(btn);
   }
   window.addEventListener('hashchange', render);

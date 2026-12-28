@@ -1,0 +1,13 @@
+# 正文写法 {% audio sword-swing %}，详见 docs/runbooks/new-post.md。
+# 添加第一条资源时替换末尾的空表，示例文件不随站点提供。
+# sword-swing:
+#   title: 剑刃挥动
+#   src: /audio/sfx/sword-swing.mp3
+#   description: 注意金属摩擦后的短尾音。
+#   duration: "00:08"
+#   published: true
+#   peaks: /audio/sfx/sword-swing.peaks.json
+#   markers:
+#     - { start: 0.70, label: 金属碰撞 }
+#     - { start: 0.95, end: 2.20, label: 余响 }
+{}

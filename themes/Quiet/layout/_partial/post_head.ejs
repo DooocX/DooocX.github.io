@@ -40,7 +40,7 @@
                 <p><time datetime="<%= page.date.format() %>"><%- date(page.date, "YYYY-MM-DD HH:mm:ss") %></time></p>
             </div>
             <%
-              var plainText = strip_html(page.content);
+              var plainText = strip_html(page.summaryContent ?? page.content);
               var chineseCount = (plainText.match(/[\u4e00-\u9fff]/g) || []).length;
               var englishWords = plainText.replace(/[\u4e00-\u9fff]/g, '').split(/\s+/).filter(function(w) { return w.length > 0; }).length;
               var totalWords = chineseCount + englishWords;

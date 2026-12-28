@@ -43,6 +43,7 @@ DooocX.github.io/
 ├── specs/                       # 功能规格文档
 │   ├── README.md                #   spec 索引
 │   ├── _template/spec.md        #   标准 spec 模板
+│   ├── audio-v1.3.0/spec.md     #   正文音频、波形、A/B 对比、循环方案与验收记录
 │   ├── reading-v1.2.0/spec.md   #   相关阅读、系列目录与续读
 │   ├── search-v1.2.0/spec.md    #   全站搜索入口、索引与键盘操作
 │   ├── seo-v1.2.0/spec.md       #   搜索、分享、结构化数据、页面语义与收录控制
@@ -52,6 +53,7 @@ DooocX.github.io/
 ├── .github/                     # GitHub 配置
 │   └── dependabot.yml           #   自动依赖更新
 │
+├── tools/audio-peaks.js         # 本地 WAV 转峰值 JSON，使用 Node 内置模块分块处理
 ├── tools/local-preview.js       # 两个工具共用的本机访问检查与资源白名单
 ├── tools/mobile-preview/        # 移动端布局预览，仅通过 hexo s 访问
 │   ├── server.js                #   页面列表及工具资源
@@ -61,7 +63,7 @@ DooocX.github.io/
 ├── tools/seo-preview/           # 仅本机 hexo s 使用的预览工具
 │   ├── server.js                #   SEO 预览数据接口
 │   ├── index.html               #   三个预览区的入口
-│   ├── report.js                #   筛选页面、模拟分享卡片、检查 JSON-LD
+│   ├── report.js                #   筛选页面、模拟分享卡片、检查 JSON-LD 与音频引用
 │   └── report.less              #   预览工具的深浅主题与响应式布局
 ├── scaffolds/                   # hexo new 使用的模板
 │   ├── post.md                  #   新文章模板
@@ -70,11 +72,13 @@ DooocX.github.io/
 │   └── showreel.md              #   新作品模板
 │
 ├── scripts/                     # Hexo 扩展脚本（自动加载）
+│   ├── audio.js                 #   音频标记、对比组与循环预设、波形资源与许可、索引文本和本地分段请求
 │   ├── search.js                #   生成 search.json，收录文章及 SHOWREEL 作品
-│   ├── seo.js                   #   搜索与分享元数据、JSON-LD、robots.txt 和可选的 sitemap.xml
+│   ├── seo.js                   #   搜索与分享元数据、JSON-LD、音频去重与关联、robots.txt 和可选站点地图
 │   └── showreel.js              #   SHOWREEL Generator：扫描 _showreel/ → 生成列表页与详情页
 │
 ├── source/                      # 内容源文件
+│   ├── _data/audio.yml          #   文章和作品共用的单条音频与对比组
 │   ├── _posts/                  #   博客文章
 │   ├── _showreel/               #   作品（下划线目录，由 generator 处理）
 │   ├── about/index.md           #   关于页（front-matter 驱动：experiences / works / skills / email）
@@ -108,6 +112,7 @@ DooocX.github.io/
     │   │   ├── cover.ejs        #       首页、文章和分类卡片共用的可选封面，未配置时不输出图片
     │   │   ├── post_head.ejs    #       文章头部（字数、阅读时间、手填更新日期）
     │   │   ├── post_content.ejs #       文章目录、正文、复制文章链接与评论
+    │   │   ├── audio.ejs        #       在文章和作品正文中插入可回退的音频控件
     │   │   ├── post_paging.ejs  #       上下篇或系列上下章
     │   │   ├── post_series.ejs  #       折叠式系列目录与当前章节
     │   │   ├── post_related.ejs #       相关阅读封面卡片或纯文字列表
@@ -137,11 +142,18 @@ DooocX.github.io/
         │   ├── pages/           #     页面级样式（home / post / about / archive / categories / tags / tag / links / showreel / showreel_post）
         │   │   └── reading.less #       系列目录、续读、翻页与相关阅读
         │   ├── widget/          #     组件样式（header / footer / sidebar / gotop / grouping / header_body / toc）
+        │   │   ├── audio.less   #       按需加载的音频控件、深浅主题和触屏布局
+        │   │   ├── audio-wave.less #    波形、作者标记和时间提示
+        │   │   ├── audio-loop.less #    循环图标、选区高亮、拖动边界与时间提示
         │   │   ├── gallery.less #       灯箱安全区、关闭与重试
         │   │   └── search.less  #       搜索入口、结果和深浅模式
         │   ├── highlight/       #     代码高亮（Atom One Dark）
         │   └── plugin/          #     第三方插件样式（Fancybox / Giscus）
         ├── js/
+        │   ├── audio.js         #     A/B 从头切换、播放互斥、定位、音量与共享时间轴接口
+        │   ├── audio-sync.js    #     Web Audio 同位置切换、交叉淡化、短音频循环与资源释放
+        │   ├── audio-loop.js    #     选区编辑、版本间范围记忆与原生分段回绕
+        │   ├── audio-wave.js    #     波形延迟加载、峰值复用、换版清理与降级
         │   ├── index.js         #     主脚本（文章分享、代码复制、Toast、暗色模式等）
         │   ├── gallery.js       #     正文图片灯箱绑定、触摸操作和图片重试
         │   ├── reading.js       #     文章页本地续读与推荐封面加载失败处理
@@ -167,6 +179,7 @@ DooocX.github.io/
 | `hexo-renderer-less` | Less CSS 编译 |
 | `hexo-renderer-marked` | Markdown 渲染（含图片懒加载） |
 | `hexo-server` | 本地开发服务器 |
+| `wavesurfer.js` | 8.1.7，使用已计算的峰值绘制正文波形，复用原生音频 |
 
 ---
 
@@ -211,6 +224,7 @@ DooocX.github.io/
 - 默认关闭外部收录。根配置 `seo.indexing` 为布尔值 `true` 时才输出正式站点地图，详见[收录控制](./docs/runbooks/deploy.md#搜索引擎收录)。
 - 文章与作品支持可选 `seo_title`、`description`，原始标题和站内链接保持独立。
 - 启动 `hexo s` 后在本机访问 [SEO 预览](http://localhost:4000/__seo/)，可查看搜索结果、分享卡片与 JSON-LD。使用自定义端口时，保留 `/__seo/` 路径即可。此工具不写入 `public`。
+- 音频解析完成后，SEO 从公开的 `page.audioParts` 生成 AudioObject。可直接访问[含音频页面](http://localhost:4000/__seo/#audio)检查去重、时长、格式及关联。
 - `<html lang="zh-CN">` 语言标识
 - Open Graph / Twitter Card meta 标签
 - 语义化 viewport（允许用户缩放）

@@ -19,6 +19,7 @@ specs/
 
 | 版本 | 功能 | 状态 | 文档 |
 | --- | --- | --- | --- |
+| v1.3.0 | 音频系统（播放器、波形、A/B 对比、区间循环、AudioObject 与整体验收） | A～F 已验收，[G～H 本地验收记录](./audio-v1.3.0/spec.md#125-第四批本地验收记录)，真机与 CDN 待验 | [audio-v1.3.0/spec.md](./audio-v1.3.0/spec.md) |
 | v1.2.0 | 移动端专项检查两批（全站适配、作品集、关于页、性能、图片、本机预览） | 本地预览，浏览器模拟验证 | [mobile-v1.2.0/spec.md](./mobile-v1.2.0/spec.md) |
 | v1.2.0 | SEO 两批（搜索、分享、结构化数据、页面语义、收录控制） | 本地预览，收录关闭 | [seo-v1.2.0/spec.md](./seo-v1.2.0/spec.md) |
 | v1.2.0 | 全站搜索（文章与 SHOWREEL） | 本地预览 | [search-v1.2.0/spec.md](./search-v1.2.0/spec.md) |

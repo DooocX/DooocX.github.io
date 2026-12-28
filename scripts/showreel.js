@@ -197,6 +197,7 @@ async function parseShowreelFile(hexo, filePath) {
   let content = '';
   try {
     content = await hexo.render.render({ text: _content, engine: 'markdown' });
+    content = hexo.execFilterSync('showreel_content', content);
   } catch (err) {
     hexo.log.warn(`[showreel] Markdown 渲染失败：${filePath} - ${err.message}`);
     content = _content; // 失败时降级输出原文

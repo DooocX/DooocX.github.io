@@ -17,6 +17,7 @@ hexo.extend.generator.register('search', async function (locals) {
   function add(item, type, keywords) {
     const date = item.date.valueOf();
     if (date > Date.now()) return;
+    const content = hexo.execFilterSync('audio_search_text', item.content || '', { args: [locals.data.audio] });
     entries.push({
       type,
       title: String(item.title || ''),
@@ -24,7 +25,7 @@ hexo.extend.generator.register('search', async function (locals) {
       date: Number.isFinite(date) ? dates.format(date) : '',
       keywords: [...new Set(keywords)].join(' · '),
       // 文章的 description 用于外部搜索摘要，作品的 description 则是公开展示的简介。
-      text: plainText(type === 'post' ? item.content : [item.description, item.content].filter(Boolean).join(' '))
+      text: plainText(type === 'post' ? content : [item.description, content].filter(Boolean).join(' '))
     });
   }
   for (const post of locals.posts.toArray()) {

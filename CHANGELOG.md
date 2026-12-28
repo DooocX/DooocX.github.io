@@ -21,6 +21,19 @@
 
 ---
 
+## [1.3.0] - 第四批 G～H 本地验收
+
+- 完成 [G 音频结构化数据与 H 本地验收](./specs/audio-v1.3.0/spec.md#12-第四批-音频结构化数据与整体验收)。文章和作品自动关联公开音频，支持同页去重和[本机检查](./docs/runbooks/new-post.md#检查音频结构化数据)，修复[纯音频作品的视频提示](./docs/troubleshooting.md#4-纯音频作品误报缺少视频发布日期)。
+
+- [循环交互简化](./specs/audio-v1.3.0/spec.md#114-f--循环与选区)。用纯图标开关替代文字按钮，桌面和触屏直接拖动两端，松手生效，保留键盘微调和[边界附近的点按定位](./docs/troubleshooting.md#12-拖动循环边界时误触波形)。
+- 完成 [F 区间循环](./specs/audio-v1.3.0/spec.md#1110-f-本地验收记录)，支持[整段、预设与自定义选区](./docs/runbooks/new-post.md#循环试听)，同步换版保持循环位置，从头换版分开记忆。修复[波形重复与游标滞后](./docs/troubleshooting.md#11-开启循环后波形重复或游标滞后)。
+- 完成 [E2 同位置切换](./specs/audio-v1.3.0/spec.md#119-e2-本地验收记录)，支持[对齐短音频](./docs/runbooks/new-post.md#在同一位置切换)的共享时钟和 8 毫秒交叉淡化，加入[原生回退](./docs/troubleshooting.md#9-同步试听退回从头切换)并修复[波形闪动](./docs/troubleshooting.md#10-同步切换时波形短暂变成细线)。
+- 完成 [E1 从头切换](./specs/audio-v1.3.0/spec.md#118-e1-本地验收记录)，文章和作品支持[对比两个版本](./docs/runbooks/new-post.md#对比两个版本)，共用音量、切换波形，支持单侧失败重试与[无脚本回退](./docs/troubleshooting.md#8-禁用脚本后出现多余的播放控件)。
+- 完成[交互波形 D](./specs/audio-v1.3.0/spec.md#10-第二批-d-交互波形)，支持悬停读时、拖动定位、时间点与区间标注，附带 [WAV 峰值生成工具](./docs/runbooks/new-post.md#给音频添加波形)和[波形降级说明](./docs/troubleshooting.md#7-音频可播放但只显示细进度条)。
+- 完成[音频系统 A～C](./specs/audio-v1.3.0/spec.md)，文章与作品共用正文播放器、Markdown 标记和资源表，支持[本机分段播放](./docs/troubleshooting.md#6-本机音频可以播放但无法定位)。
+
+---
+
 ## [1.2.1] - 本地预览
 
 - 修复[未发布作品和未来内容提前展示](./docs/troubleshooting.md#4-未发布的作品仍出现在列表和搜索中)，完善[存储容错、系统主题跟随和键盘切换](./docs/troubleshooting.md#4-禁用存储后菜单和目录失效)。
